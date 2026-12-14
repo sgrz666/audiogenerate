@@ -1,0 +1,8 @@
+/home/shangguanrz/miniconda3/envs/minicpmo/lib/python3.12/site-packages/torch/cuda/__init__.py:829: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+You are using a model of type dense to instantiate a model of type bailingmm. This is not supported for all configurations of models and can yield errors.
+flash-attn is not installed; 2 attention pin(s) in this checkpoint were switched to SDPA. Results are unchanged; install flash-attn for throughput.
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+{"trainable_parameters": 1081344, "samples": 2, "steps": 1, "world_size": 1}
+{"step": 1, "epoch": 0, "loss": 0.5306702852249146, "flow_loss": 0.5219640135765076, "stop_loss": 0.8706282377243042, "gradient_norm": 0.14308446645736694, "learning_rate": 1e-05}
+Saved runs/regression/checkpoints/step_00000001.pt

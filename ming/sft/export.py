@@ -17,6 +17,8 @@ def export_network(network, model_dir, output, *, dtype=torch.bfloat16):
         raise ValueError('Export directory must differ from the base model directory')
     if hasattr(network.model, 'merge_and_unload'):
         network.model = network.model.merge_and_unload()
+    if hasattr(network.flowloss.cfm.model, 'merge_and_unload'):
+        network.flowloss.cfm.model = network.flowloss.cfm.model.merge_and_unload()
     network.eval().to(dtype=dtype)
     network.model.config.use_cache = True
     network.save_pretrained(output, safe_serialization=True, max_shard_size='4GB')

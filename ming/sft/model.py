@@ -38,6 +38,9 @@ def load_network(model_path, device):
 
 def configure_training(network, config):
     mode = config.get('mode', 'full')
+    if config.get('training_mode') == 'rl':
+        from sft.rl.policy import configure_policy
+        return configure_policy(network, config)
     if mode == 'lora':
         from peft import LoraConfig, get_peft_model
         network.model = get_peft_model(network.model, LoraConfig(
@@ -115,20 +118,22 @@ class DenseSFT(nn.Module):
             embedding = torch.zeros_like(embedding)
         return embedding
 
-    def forward(self, rows):
+    def forward_acoustic_conditions(self, rows):
         net = self.network
         patch, history_size = net.patch_size, net.history_patch_size
         if history_size < patch or history_size % patch:
             raise ValueError('history_patch_size must be a positive multiple of patch_size')
         sequences, targets, histories, starts, counts, valid_masks = [], [], [], [], [], []
         for row in rows:
-            target = self.encode(row['_waveform'])
+            target = row['_latent'] if '_latent' in row else self.encode(row['_waveform'])
             valid_length = target.size(0)
             target = F.pad(target, (0, 0, 0, (-valid_length) % patch))
             n = target.size(0) // patch
             if n < 5:
                 raise ValueError(f'{row["_id"]}: too few audio steps for stop supervision')
-            reference = self.encode(row['_reference']) if '_reference' in row else None
+            reference = row.get('_prompt_latent')
+            if reference is None and '_reference' in row:
+                reference = self.encode(row['_reference'])
             if reference is not None:
                 reference = F.pad(reference, (0, 0, 0, (-reference.size(0)) % patch))
                 if reference.size(0) // patch != row['_reference_steps']:
@@ -140,7 +145,7 @@ class DenseSFT(nn.Module):
             if len(ids) != start + row['_steps']:
                 raise ValueError(f'{row["_id"]}: actual audio length differs from the indexed length')
             embedding = net.get_input_embeddings()(torch.tensor(ids, device=self.device))
-            speaker = self.speaker(row)
+            speaker = row['_speaker'] if '_speaker' in row else self.speaker(row)
             if speaker is not None:
                 value = net.spk_head(speaker)
                 # Match native condition dropout, including the projection bias.
@@ -176,9 +181,17 @@ class DenseSFT(nn.Module):
         hidden = output.last_hidden_state
         conditions = torch.cat([hidden[i, start-1:start-1+n]
                                 for i, (start, n) in enumerate(zip(starts, counts))])[:, None]
-        flow_sum, flow_count = net.flowloss.cfm(
-            cond=conditions, target=torch.cat(targets), latent_history=torch.cat(histories),
-            mask=torch.cat(valid_masks), patch_size=patch, reduction='sum_and_count')
+        flow = dict(cond=conditions, target=torch.cat(targets), latent_history=torch.cat(histories),
+                    mask=torch.cat(valid_masks), patch_size=patch)
+        return flow, hidden, starts, counts, lengths
+
+    def forward(self, rows, *, replay=False, **shared):
+        net = self.network
+        flow, hidden, starts, counts, lengths = self.forward_acoustic_conditions(rows)
+        if replay:
+            result = net.flowloss.cfm(**flow, reduction='details', **shared)
+            return dict(result, counts=counts, target=flow['target'])
+        flow_sum, flow_count = net.flowloss.cfm(**flow, reduction='sum_and_count')
         # Native stop targets include <audio> (or the final reference frame),
         # ignore the three pre-terminal positions, and stop after the last input.
         stop_hidden = pad_sequence([hidden[i, start-1:start+n]

@@ -39,11 +39,15 @@ class CFM(nn.Module):
         mask,
         patch_size,
         reduction="mean",
+        *, noise=None, time=None,
     ):
         x1 = target
         batch, dtype = x1.shape[0], x1.dtype
-        x0 = torch.randn_like(x1)
-        time = torch.rand((batch,), dtype=dtype, device=self.device)
+        x0 = torch.randn_like(x1) if noise is None else noise
+        if time is None:
+            time = torch.rand((batch,), dtype=dtype, device=self.device)
+        if x0.shape != target.shape or time.shape != (batch,):
+            raise ValueError("Expected one noise tensor per target and one time per patch")
         # sample xt (φ_t(x) in the paper)
         t = time.unsqueeze(-1).unsqueeze(-1)
         x = (1 - t) * x0 + t * x1
@@ -54,6 +58,9 @@ class CFM(nn.Module):
 
         loss = F.mse_loss(pred.float(), flow.float(), reduction="none")
         mask = (mask == 1)
+        if reduction == "details":
+            return dict(prediction=pred, target_velocity=flow, noise=x0, time=time,
+                        x_t=x, valid_mask=mask, frame_error=loss.mean(-1))
         loss = loss[mask]
 
         if reduction == "sum_and_count":
