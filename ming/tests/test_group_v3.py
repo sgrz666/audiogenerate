@@ -296,3 +296,68 @@ def test_prepare_reviewed_focus_rejects_wrong_audio(tmp_path):
             SimpleNamespace(rows=[dict(_id="x", text="行", audio=audio)]),
             {"weight": 2.0, "annotations": labels},
         )
+
+
+def test_group_edit_boundaries():
+    from dataclasses import asdict
+    from sft.rl.rewards import minimum_edits
+    from sft.rl.group_credit import insertion_slots
+
+    def score(hyp):
+        return dict(
+            reference_normalized="甲乙丙",
+            duration_s=4.0,
+            stopped=True,
+            character_timestamps=[
+                dict(start_s=i + 0.1, end_s=i + 0.9, confidence=0.9) for i in range(len(hyp))
+            ],
+            edits=[asdict(e) for e in minimum_edits("甲乙丙", hyp)],
+        )
+
+    omitted = score("甲丙")
+    deletion = [u for u in units_for(omitted, 40, {}, 0.35) if u.defect]
+    assert len(deletion) == 1 and deletion[0].key == ("content", 1, 2)
+    assert (deletion[0].first, deletion[0].last) == (9, 11)
+    omitted["character_timestamps"][1] = None
+    assert not any(u.defect for u in units_for(omitted, 40, {}, 0.35))
+    repeated = score("甲乙乙丙")
+    slots = set(insertion_slots(repeated))
+    batch = [units_for(sc, 40, {}, 0.35, insertion_boundaries=slots) for sc in (score("甲乙丙"), repeated)]
+    z = compare_units(batch, 2, {})
+    assert [[v for u, v, _ in group if u.dimension == "content" and u.start == u.end] for group in z] == [
+        [1.0],
+        [-1.0],
+    ]
+    repeated["character_timestamps"][next(iter(insertion_slots(repeated).values()))[0]] = None
+    assert not any(u.defect for u in units_for(repeated, 40, {}, 0.35, insertion_boundaries=slots))
+
+
+def test_paired_insertions_still_count_after_all_candidates_corrected():
+    raw = SimpleNamespace(
+        quality=torch.zeros(4, 2),
+        valid_mask=torch.ones(4, 2, dtype=torch.bool),
+        confidence=torch.ones(4, 2),
+    )
+    bundle = SimpleNamespace(per_dim={"content": raw}, counts=[2, 2])
+    before = [[dict(dimension="content", start=1, end=1, quality=0.0, defect=True)], []]
+    _, traces, _ = apply_group_credit(bundle, [scored(4), scored(4)], [4, 4], 2, {}, 0.35, before=before)
+    change = paired_improvement(before, traces)["content"]
+    assert change["improved_defects"] == 1 and change["missing"] == 0
+
+
+def test_pilot_pairing_requires_same_transcript_seed_and_reference():
+    from sft.rl.eval_v3 import require_pairs, local_summary
+
+    item = dict(sample_id="x", text="你好", reference_id="A", seed=101)
+    manifest = [dict(id="x", text="你好", reference_id="A")]
+    require_pairs([item], manifest, [101])
+    for rows in (
+        [item, item],
+        [],
+        [dict(item, text="再见")],
+        [dict(item, seed=91)],
+        [dict(item, reference_id="B")],
+    ):
+        with pytest.raises(ValueError, match="mismatched"):
+            require_pairs(rows, manifest, [101])
+    assert local_summary([])["mean_over_steps"]["error_region_gradient_ratio"]["mean"] is None

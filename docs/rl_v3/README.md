@@ -63,3 +63,17 @@ done
 从上述目录执行 "$PY" -m sft.train --config configs/rl_v3/文件名.yaml。A0 仅评测，A1 Quality-First GROW，A2 句内多奖励 LoCA，A3 组相对 LoCA，A4 加全局发音，A5 加局部发音，A6 再从发音 SFT 适配器初始化。a3_ar_dit、a3_temporal 用于分离联合训练和时序监督。A1–A6 各 16 步、每步一组四候选，seed=42。控制实验 A1–A3 使用 DiT LoRA。A4–A6 需补齐上面的人工标签、声学模型与划分，缺少时程序停止。正式 A0–A6 尚未跑完。
 
 独立三阶段路线依次使用 pron_sft.yaml、stage2_grow.yaml、stage3_group.yaml。在 A_best 上叠加发音 SFT，再用质量 GROW 更新，最后以合并后的策略作为组相对 LoCA 的初始冻结参考。阶段 2 和 3 的设置有意区别于从共同初始点出发的消融。完整三阶段仍待经校准数据验证。
+
+## 长句对照与复核
+
+服务器 18a9765 增加了跨候选插入/重复边界及漏字定位。可靠删除优先用前后锚点之间的间隙，首尾按 LoCA 的 80 毫秒边界启发式降权，内部缺少任一锚点则未知。插入串按目标文本边界合并，未重复的候选只在相邻匹配可靠时提供对照。后续版本另保留更新前出现过的边界，以便全组重复消失后仍能做配对。已启动的 CPU 对照使用 18a9765，若某插入在整组重生成后消失，该版本的局部统计可能计入缺失。此差异不改变训练梯度。
+
+以下为当前 CPU 对照的复核命令。A0 仅按种子 71 和 101 对 10 条留出题评测。A1–A3 固定选清单前 16 条训练题，每题 4 个候选，包含 60 字长句，A3 每 4 次更新额外重生成。评估按句子聚类重采样，缺失或重复的评测配对、不同输入或训练预算均拒绝比较。所有报告写完后才能得到对照结果。正式发音实验仍依赖独立人工校准。
+
+```bash
+D="$JOB/runs/rl_v3/cpu-pilot"
+"$PY" tools/pilot_progress.py "$D" a0_sft=272605 a1_quality_grow=275235 a2_multireward=275237 a3_group=275239
+CUDA_VISIBLE_DEVICES="" "$PY" -m sft.rl.eval_v3 --root "$D" --eval-data calibration/eval.jsonl
+```
+
+工具根据 /proc 的 PID、工作目录、训练入口和配置共同判定是否存活。最后观测到的 patch 是进度信息，不代表成功更新。扩展后的测试记录见 [65 项结果](evidence/v3-suite-extended.log)。

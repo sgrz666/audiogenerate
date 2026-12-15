@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from dataclasses import asdict, dataclass
+from itertools import groupby
 from math import ceil, exp, floor, isfinite
 from statistics import fmean, pstdev
 
@@ -45,7 +46,86 @@ def aligned(score, threshold):
     return result
 
 
-def units_for(score, frames, fields, threshold, phrase=4):
+def insertion_slots(score):
+    """One insertion run per normalized reference boundary, even for repetitions."""
+    slots = defaultdict(list)
+    cursor = 0
+    for e in score["edits"]:
+        if e["operation"] == "insert":
+            slots[cursor].append(e["hypothesis_index"])
+        elif e["reference_index"] is not None:
+            cursor = e["reference_index"] + 1
+    return slots
+
+
+def edit_evidence(score, spans, threshold, boundaries, emit):
+    from sft.rl.local_alignment import deletion_boundary_span
+    from sft.rl.rewards import TimeSpan
+
+    n = len(score["reference_normalized"])
+    if not spans:
+        return
+
+    def neighbors(a, b):
+        # Interior omissions need both anchors. No interpolation across unknown neighbors.
+        if (a and a - 1 not in spans) or (b < n and b not in spans):
+            return None
+        left = TimeSpan(*spans[a - 1][:3]) if a else None
+        right = TimeSpan(*spans[b][:3]) if b < n else None
+        return deletion_boundary_span(left, right)
+
+    for op, edits in groupby(score["edits"], key=lambda e: e["operation"]):
+        if op != "delete":
+            continue
+        ids = [e["reference_index"] for e in edits]
+        location = neighbors(ids[0], ids[-1] + 1)
+        if location is not None:
+            for i in ids:
+                emit(
+                    "content",
+                    i,
+                    i + 1,
+                    location.start_s,
+                    location.end_s,
+                    location.confidence * 0.5,
+                    0.0,
+                    True,
+                )
+
+    inserts = insertion_slots(score)
+    times = score["character_timestamps"]
+    for pos in sorted(boundaries):
+        if pos not in inserts:
+            if (pos and spans.get(pos - 1, (None,) * 5)[4] != "match") or (
+                pos < n and spans.get(pos, (None,) * 5)[4] != "match"
+            ):
+                continue
+            anchor = neighbors(pos, pos)
+            if anchor is not None:
+                emit("content", pos, pos, anchor.start_s, anchor.end_s, anchor.confidence * 0.5, 1.0)
+            continue
+        indices = inserts[pos]
+        if any(j is None or not 0 <= j < len(times) or not times[j] for j in indices):
+            continue
+        region = [times[j] for j in indices]
+        if any(
+            not (
+                threshold <= t["confidence"] <= 1 and 0 <= t["start_s"] < t["end_s"] <= score["duration_s"]
+            )
+            for t in region
+        ):
+            continue
+        if any(left["end_s"] > right["start_s"] for left, right in zip(region, region[1:])):
+            continue
+        a, b = region[0]["start_s"], region[-1]["end_s"]
+        if (pos and (pos - 1 not in spans or spans[pos - 1][1] > a)) or (
+            pos < n and (pos not in spans or spans[pos][0] < b)
+        ):
+            continue
+        emit("content", pos, pos, a, b, min(t["confidence"] for t in region), 0.0, True)
+
+
+def units_for(score, frames, fields, threshold, phrase=4, insertion_boundaries=()):
     if not score["stopped"] or score["duration_s"] <= 0 or not frames:
         return []
     spans = aligned(score, threshold)
@@ -69,6 +149,7 @@ def units_for(score, frames, fields, threshold, phrase=4):
         if isfinite(q) and 0 < conf <= 1:
             result.append(Unit(dim, i, j, lo, hi, q, conf, defect))
 
+    edit_evidence(score, spans, threshold, insertion_boundaries, emit)
     pauses = {x["after_char"]: x for x in score.get("pause_observations", [])}
     for i, (a, b, c, h, op) in spans.items():
         emit("content", i, i + 1, a, b, c, float(op == "match"), op != "match")
@@ -151,7 +232,7 @@ def compare_units(batch, group_size, floors):
     return relative
 
 
-def apply_group_credit(bundle, scores, lengths, group_size, options, threshold):
+def apply_group_credit(bundle, scores, lengths, group_size, options, threshold, *, before=None):
     if not len(scores) == len(lengths) == len(bundle.counts):
         raise ValueError("Inconsistent number of candidates")
     for start in range(0, len(scores), group_size):
@@ -168,7 +249,21 @@ def apply_group_credit(bundle, scores, lengths, group_size, options, threshold):
     shape = next(iter(bundle.per_dim.values())).quality.shape
     width = shape[1]
     units, offsets = [], [0]
-    for sc, n, count in zip(scores, lengths, bundle.counts):
+    for idx, (sc, n, count) in enumerate(zip(scores, lengths, bundle.counts)):
+        if idx % group_size == 0:
+            boundaries = set().union(
+                *(insertion_slots(x) for x in scores[idx : idx + group_size] if x["stopped"])
+            )
+            # Once all candidates stop repeating, the old slot is still a real comparison.
+            if before is not None:
+                if len(before) != len(scores):
+                    raise ValueError("Missing original candidate")
+                boundaries.update(
+                    u["start"]
+                    for group in before[idx : idx + group_size]
+                    for u in group
+                    if u["dimension"] == "content" and u["start"] == u["end"]
+                )
         if not (count - 1) * width < n <= count * width:
             raise ValueError("Frame count disagrees with packed replay")
         start = offsets[-1]
@@ -176,7 +271,7 @@ def apply_group_credit(bundle, scores, lengths, group_size, options, threshold):
             k: tuple(x.flatten()[start : start + n] for x in (v.quality, v.valid_mask, v.confidence))
             for k, v in bundle.per_dim.items()
         }
-        units.append(units_for(sc, n, fields, threshold, options.get("phrase_size", 4)))
+        units.append(units_for(sc, n, fields, threshold, options.get("phrase_size", 4), boundaries))
         offsets.append(start + count * width)
     relative = compare_units(units, group_size, options.get("floors", {}))
     defects = torch.zeros(shape, dtype=torch.bool)

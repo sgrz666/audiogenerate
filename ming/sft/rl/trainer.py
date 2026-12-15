@@ -1055,8 +1055,10 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                 raise RuntimeError("Regeneration mismatch")
             lengths = [r["_valid_frames"] for r in build_replay_rows(post, pm.current, replay_mode=config["replay_mode"])]
             bundle = local_engine.extract_batch(post, measurements, lengths, patch_size=patch_size)
-            _, after_units, _ = apply_group_credit(bundle, measurements, lengths, group_size, relative,
-                                                    config["loca"]["timing_confidence"])
+            _, after_units, _ = apply_group_credit(
+                bundle, measurements, lengths, group_size, relative, config["loca"]["timing_confidence"],
+                before=unit_trace,
+            )
             multireward_diag["post_update_local_improvement"] = paired_improvement(unit_trace, after_units)
             multireward_diag["post_stop_count"] = sum(int(r.stopped) for r in post)
             if config["save_local_traces"]:
