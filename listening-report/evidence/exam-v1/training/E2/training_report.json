@@ -1,0 +1,12 @@
+{
+  "checkpoint": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E2/sft_adapter.pt",
+  "checkpoint_sha256": "6b49ddac0fb731ca568c1b1965f08ac61bc630ccb5047ba7e1917c35a4b0214f",
+  "upstream_resume_checkpoint": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E2/upstream-run/checkpoints/step_00000067.pt",
+  "steps": 67,
+  "retained_rows": 723,
+  "trainable_tensors": 437,
+  "gpu": {
+    "peak_tensor_bytes": 9086456832,
+    "peak_reserved_bytes": 14359199744
+  }
+}

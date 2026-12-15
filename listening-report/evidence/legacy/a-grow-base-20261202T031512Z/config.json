@@ -1,0 +1,38 @@
+{
+  "role": "A",
+  "use_adapter": false,
+  "train_ids": [
+    "HSK1-1_Q06_U03",
+    "HSK1-3_Q06_U03",
+    "HSK1-5_Q09_U02",
+    "HSK1-1_Q19_U02"
+  ],
+  "validation_ids": [
+    "HSK1-2_Q09_U02",
+    "HSK2-2_Q18_U02",
+    "HSK3-5_Q23_U04"
+  ],
+  "reference_id": "HSK4-1_Q01_U03",
+  "manifest_sha256": "36ea1385663d847ff6557655771dba650beaaeda63fff6a784c86eeb8a18cbb9",
+  "reference_sha256": "2ba234c212822ace5447dea81e3e53bc54041349d0d9a3667b863447aa5fb0a3",
+  "adapter_sha256": null,
+  "base_sha256": "45c4d78d8ad6b1d942e3da86ba035fece02de569f7b2ca7e9d121dfaf18d674c",
+  "group_size": 4,
+  "lr": 1e-05,
+  "beta": 0.025,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA RTX 6000D",
+  "weights": {
+    "one_minus_cer": 0.7,
+    "speaker_cosine": 0.3
+  },
+  "std_floor": {
+    "one_minus_cer": 0.05,
+    "speaker_cosine": 0.02
+  },
+  "source_sha256": {
+    "ming_policy.py": "2ca70130ed218326b1ed9c815585b680121f65db36b2cce4e349e72c93285cc7",
+    "rewards.py": "6c940749cd7a05375872a91aaa7d8a9e728aa786fce7e1619af51cf33ca492da",
+    "train.py": "317e3575feddb545445e93e04ed0c2348bdf758202b19949a90574bfaf28fc83"
+  }
+}

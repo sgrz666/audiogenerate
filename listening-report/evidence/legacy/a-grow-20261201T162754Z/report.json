@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "substitutions": 1,
+    "deletions": 0,
+    "insertions": 0,
+    "characters": 66,
+    "cer": 0.015151515151515152,
+    "sim": 0.7879408717561596,
+    "mean_seconds": 3.52,
+    "clips": 6
+  },
+  "candidate": {
+    "substitutions": 0,
+    "deletions": 0,
+    "insertions": 0,
+    "characters": 66,
+    "cer": 0.0,
+    "sim": 0.7897808532837916,
+    "mean_seconds": 3.52,
+    "clips": 6
+  },
+  "delta_cer": -0.015151515151515152,
+  "delta_sim": 0.0018399815276319842,
+  "candidate_sha256": "3adccfdb3d686d453beac03aa3229a3c58e25e218f07e21ce0f137448ee263eb",
+  "peak_gpu_bytes": 3073494528
+}

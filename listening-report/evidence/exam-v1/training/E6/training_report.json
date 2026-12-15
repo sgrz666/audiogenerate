@@ -1,0 +1,14 @@
+{
+  "updates": 250,
+  "groups": 1000,
+  "rollouts": 4000,
+  "groups_with_content_signal": 62,
+  "lora_parameters": 1081344,
+  "lora_delta_l2": 0.03889953257896734,
+  "checkpoint_sha256": "82e7ff9a302dbe2444673612826dc6c700921f629f643e93fdba8be5d75e41f6",
+  "checkpoint_reloaded": true,
+  "gpu": {
+    "peak_tensor_bytes": 3970411008,
+    "peak_reserved_bytes": 4248829952
+  }
+}

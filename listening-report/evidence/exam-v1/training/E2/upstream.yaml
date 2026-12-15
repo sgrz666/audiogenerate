@@ -1,0 +1,35 @@
+epochs: 1
+gradient_checkpointing: true
+gradient_clip: 1.0
+keep_last_checkpoints: 2
+learning_rate: 5.0e-06
+log_every_steps: 1
+lora:
+  lora_alpha: 16
+  lora_dropout: 0.05
+  r: 8
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+max_duration: 30.0
+max_sequence_length: 1024
+max_steps: 67
+max_tokens_per_batch: 2048
+min_duration: 1.0
+min_learning_rate: 1.0e-06
+mode: lora
+model_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b
+output_dir: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E2/upstream-run
+save_every_steps: 10
+seed: 42
+speaker_dropout: 0.5
+train_data: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E2/prepared.jsonl
+train_heads:
+- linear_proj_audio
+- flowloss
+- stop_head
+- spk_head
+warmup_steps: 20
+weight_decay: 0.01
