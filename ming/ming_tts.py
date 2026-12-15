@@ -14,7 +14,10 @@ import torch
 import torchaudio
 
 import tts_tasks
-from frontend.audio_processing import trim_trailing_silence
+from frontend.audio_processing import (
+    concat_chunks_with_pauses,
+    trim_trailing_silence,
+)
 from frontend.text_processing import prepare_text, split_text
 from frontend.toolkit import normalize_text_kit
 from modeling_bailingmm import BailingMMNativeForConditionalGeneration
@@ -204,15 +207,22 @@ class MingTTS:
         raw_text=False,
         output_path=None,
         pronunciation=None,
+        pause_mode="hsk",
+        exam_type=None,
     ):
         """Synthesize ``text`` and return a ``(1, samples)`` waveform.
 
         By default the text is split into fragments of about ``max_length``
-        and normalized. Split Voice Design and Freeform requests reuse the
-        first generated fragment as the reference for all later fragments.
+        and normalized, each fragment is synthesized from the same clean
+        ``prompt_latent`` (resetting ``latent_history`` and KV cache), and
+        multi-fragment audio is stitched with HSK punctuation pauses
+        (``pause_mode="hsk"``). Split Voice Design and Freeform requests reuse
+        the first generated fragment as the reference for all later fragments.
         ``raw_text=True`` sends the text as given, in one piece, which is how
         the published benchmarks were run.
         """
+        if pause_mode not in {"hsk", "none"}:
+            raise ValueError(f"Unsupported pause_mode: {pause_mode!r}")
         request = tts_tasks.build_task_generation_kwargs(
             task,
             text=text,
@@ -258,6 +268,7 @@ class MingTTS:
         chunks = []
         if pronunciation and (not raw_text or fragments != [text]):
             raise ValueError("Explicit pronunciation requires unchanged raw_text=True")
+        use_hsk_pauses = pause_mode == "hsk" and len(fragments) > 1
         for index, fragment in enumerate(fragments):
             chunk = self.model.generate(
                 prompt=request["prompt"],
@@ -273,19 +284,31 @@ class MingTTS:
                 temperature=request["temperature"],
                 use_zero_spk_emb=use_zero_spk_emb,
             )
-            # Applied per fragment, not once at the end: the reference
-            # implementation trims inside each synthesis job, so on split text
-            # the trailing silence of every fragment is bounded before the
-            # pieces are joined.
-            if trim_silence:
+            # In HSK pause mode, edge trimming and pause insertion happen once
+            # across all fragments so boundary silences match punctuation norms.
+            if trim_silence and not use_hsk_pauses:
                 chunk = trim_trailing_silence(chunk, self.sample_rate)
             chunks.append(chunk)
             if reference_first_fragment and index == 0:
-                prompt_latent, spk_emb = self._prepare_generated_prompt(chunk)
+                ref_chunk = (
+                    trim_trailing_silence(chunk, self.sample_rate)
+                    if trim_silence and use_hsk_pauses
+                    else chunk
+                )
+                prompt_latent, spk_emb = self._prepare_generated_prompt(ref_chunk)
                 prompt_text = fragment
                 use_zero_spk_emb = False
 
-        waveform = torch.cat(chunks, dim=-1) if len(chunks) > 1 else chunks[0]
+        if use_hsk_pauses:
+            waveform = concat_chunks_with_pauses(
+                chunks,
+                fragments,
+                self.sample_rate,
+                exam_type=exam_type,
+                trim_edges=trim_silence,
+            )
+        else:
+            waveform = torch.cat(chunks, dim=-1) if len(chunks) > 1 else chunks[0]
         if output_path is not None:
             directory = os.path.dirname(os.path.abspath(output_path))
             os.makedirs(directory, exist_ok=True)

@@ -84,6 +84,11 @@ def parse_args():
                         help="send the text as given: no splitting or normalization")
     parser.add_argument("--no_trim_silence", action="store_true",
                         help="keep the trailing silence the model emits")
+    parser.add_argument("--pause_mode", choices=("hsk", "none"), default="hsk",
+                        help="how multi-fragment outputs are stitched (default: HSK punctuation pauses)")
+    parser.add_argument("--exam_type",
+                        choices=("dialogue", "listening_question", "monologue"),
+                        help="optional HSK exam profile scaling inter-segment pauses")
     return parser.parse_args()
 
 
@@ -120,6 +125,8 @@ def main():
         trim_silence=not args.no_trim_silence,
         raw_text=args.raw_text,
         output_path=args.output,
+        pause_mode=args.pause_mode,
+        exam_type=args.exam_type,
     )
     duration = waveform.shape[-1] / model.sample_rate
     print(f"saved={args.output} sample_rate={model.sample_rate} "

@@ -1,0 +1,187 @@
+[
+  {
+    "unit_id": "u003",
+    "question": "开场",
+    "section": "开场",
+    "role": "男声",
+    "issue": "有电流声",
+    "tags": [
+      "电流声"
+    ],
+    "text": "大家好！欢迎参加HSK（四级）考试。",
+    "original_file": "151_u003_global_male1_speech_v2（有电流声）.mp3",
+    "audio": "audio/issue_01.mp3"
+  },
+  {
+    "unit_id": "u016",
+    "question": "第1题",
+    "section": "第一部分",
+    "role": "女2",
+    "issue": "最后一个音 不完整",
+    "tags": [
+      "断句收尾"
+    ],
+    "text": "其他人没小高翻译得好。",
+    "original_file": "097_u016_hsk4-01_female2_speech（最后一个音 不完整）.mp3",
+    "audio": "audio/issue_02.mp3"
+  },
+  {
+    "unit_id": "u024",
+    "question": "第4题",
+    "section": "第一部分",
+    "role": "男声",
+    "issue": "有电流声",
+    "tags": [
+      "电流声"
+    ],
+    "text": "生活中我们往往会遇到一些伤心事。有的人习惯把这些事放在心里，不对别人说。其实写写日记或者跟朋友聊聊天儿，都能让自己不那么难受。",
+    "original_file": "155_u024_hsk4-04_male1_speech（有电流声）.mp3",
+    "audio": "audio/issue_03.mp3"
+  },
+  {
+    "unit_id": "u027",
+    "question": "第5题",
+    "section": "第一部分",
+    "role": "男声",
+    "issue": "声音不稳",
+    "tags": [
+      "发音稳定"
+    ],
+    "text": "前面的山路有点儿危险，大家走的时候要小心一些。走过这段山路，就到目的地了。大家再坚持一下。",
+    "original_file": "156_u027_hsk4-05_male1_speech（声音不稳）.mp3",
+    "audio": "audio/issue_04.mp3"
+  },
+  {
+    "unit_id": "u051",
+    "question": "第11题",
+    "section": "第二部分",
+    "role": "男声",
+    "issue": "发音不稳 毫无情绪",
+    "tags": [
+      "语气韵律",
+      "发音稳定"
+    ],
+    "text": "这趟植物园真是没白来，学到了很多知识。",
+    "original_file": "162_u051_hsk4-11_male1_speech（发音不稳 毫无情绪）.mp3",
+    "audio": "audio/issue_05.mp3"
+  },
+  {
+    "unit_id": "u055",
+    "question": "第12题",
+    "section": "第二部分",
+    "role": "女2",
+    "issue": "没读出询问的语气",
+    "tags": [
+      "语气韵律"
+    ],
+    "text": "听说楼下新开的那家云南餐厅菜挺好的，而且最近有打折活动，我们中午去尝尝？",
+    "original_file": "108_u055_hsk4-12_female2_speech（没读出询问的语气）.mp3",
+    "audio": "audio/issue_06.mp3"
+  },
+  {
+    "unit_id": "u063",
+    "question": "第14题",
+    "section": "第二部分",
+    "role": "女2",
+    "issue": "问句读成了陈述句",
+    "tags": [
+      "语气韵律"
+    ],
+    "text": "你们学校今年寒假放到什么时候？",
+    "original_file": "110_u063_hsk4-14_female2_speech（问句读成了陈述句）.mp3",
+    "audio": "audio/issue_07.mp3"
+  },
+  {
+    "unit_id": "u071",
+    "question": "第16题",
+    "section": "第二部分",
+    "role": "女2",
+    "issue": "这些是什么花  这句切分不自然",
+    "tags": [
+      "断句收尾"
+    ],
+    "text": "这些是什么花？叶子竟然这么厚。",
+    "original_file": "112_u071_hsk4-16_female2_speech（这些是什么花  这句切分不自然）.mp3",
+    "audio": "audio/issue_08.mp3"
+  },
+  {
+    "unit_id": "u076",
+    "question": "第17题",
+    "section": "第二部分",
+    "role": "女2",
+    "issue": "宾馆旁边 这几个字不稳",
+    "tags": [
+      "发音稳定"
+    ],
+    "text": "对面就有一家复印店，在那家宾馆旁边。看见了吗？",
+    "original_file": "113_u076_hsk4-17_female2_speech（宾馆旁边 这几个字不稳）.mp3",
+    "audio": "audio/issue_09.mp3"
+  },
+  {
+    "unit_id": "u083",
+    "question": "第19题",
+    "section": "第二部分",
+    "role": "男声",
+    "issue": "断句不自然",
+    "tags": [
+      "断句收尾"
+    ],
+    "text": "上午的会议九点一刻开始，我们现在去来不及了吧？",
+    "original_file": "170_u083_hsk4-19_male1_speech（断句不自然）.mp3",
+    "audio": "audio/issue_10.mp3"
+  },
+  {
+    "unit_id": "u099",
+    "question": "第23题",
+    "section": "第二部分",
+    "role": "男声",
+    "issue": "发音不稳",
+    "tags": [
+      "发音稳定"
+    ],
+    "text": "电梯怎么一直停在七层不动？",
+    "original_file": "174_u099_hsk4-23_male1_speech（发音不稳）.mp3",
+    "audio": "audio/issue_11.mp3"
+  },
+  {
+    "unit_id": "u107",
+    "question": "第25题",
+    "section": "第二部分",
+    "role": "男声",
+    "issue": "发音不稳",
+    "tags": [
+      "发音稳定"
+    ],
+    "text": "你怎么又在看租房广告？你不是刚租好房子吗？",
+    "original_file": "176_u107_hsk4-25_male1_speech（发音不稳）.mp3",
+    "audio": "audio/issue_12.mp3"
+  },
+  {
+    "unit_id": "u134",
+    "question": "第28题",
+    "section": "第三部分",
+    "role": "女2",
+    "issue": "没有询问的语气",
+    "tags": [
+      "语气韵律"
+    ],
+    "text": "你昨天睡得很晚？",
+    "original_file": "127_u134_hsk4-28_female2_speech（没有询问的语气）.mp3",
+    "audio": "audio/issue_13.mp3"
+  },
+  {
+    "unit_id": "u192",
+    "question": "第42—43题",
+    "section": "第三部分",
+    "role": "男声",
+    "issue": "语速太均衡，太没有起伏了，另外有电流声",
+    "tags": [
+      "电流声",
+      "语气韵律",
+      "语速"
+    ],
+    "text": "有些人可以很容易原谅别人，却很难原谅自己。这些人一般对自己要求十分严格，总想把事情做到最好，否则就会怀疑自己的能力。其实，任何人都不可能把每件事都做得很好。不要给自己太大压力，这样你才会获得更多快乐。",
+    "original_file": "198_u192_hsk4-42-43_male1_speech（语速太均衡，太没有起伏了，另外有电流声）.mp3",
+    "audio": "audio/issue_14.mp3"
+  }
+]

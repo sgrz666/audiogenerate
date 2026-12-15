@@ -21,6 +21,8 @@ import soundfile as sf
 import torch
 import torchaudio
 
+from frontend.audio_processing import concat_chunks_with_pauses
+from frontend.text_processing import split_text
 from spkemb_extractor import SpkembExtractor
 import tts_tasks
 
@@ -66,6 +68,23 @@ class RolloutSample:
     failure_reason: str | None
     elapsed_s: float
     pronunciation: list | None = None
+
+
+@dataclass
+class SegmentedSynthesisResult:
+    sample_id: str
+    text: str
+    fragments: list[str]
+    waveform: np.ndarray
+    sample_rate: int
+    pauses_s: list[float]
+    segments: list[RolloutSample]
+    stopped: bool
+    failure_reason: str | None
+    elapsed_s: float
+    max_length: int
+    raw_text: bool
+    pause_mode: str
 
 
 def _load_mono_waveform(path: str, target_sr: int) -> tuple[torch.Tensor, torch.Tensor]:
@@ -295,4 +314,93 @@ def rollout_utterance(
         failure_reason=failure_reason,
         elapsed_s=time.perf_counter() - t0,
         pronunciation=case.get("pronunciation"),
+    )
+
+
+def synthesize_segmented_utterance(
+    network: torch.nn.Module,
+    prompt_cache: PromptCache,
+    case: dict[str, Any],
+    seed: int,
+    *,
+    policy_version: int = 0,
+    cfg: float = 2.0,
+    sigma: float = 0.25,
+    temperature: float = 0.0,
+    flow_steps: int | None = None,
+    max_decode_steps: int = 256,
+    max_length: int = 24,
+    raw_text: bool = False,
+    pause_mode: str = "hsk",
+    exam_type: str | None = None,
+    trim_edges: bool = True,
+) -> SegmentedSynthesisResult:
+    """Synthesize long text by sentence/clause splitting with clean prompt resets.
+
+    Each fragment is synthesized independently from the same clean cached
+    ``prompt_latent`` (resetting ``latent_history`` and KV cache) and stitched
+    with HSK punctuation pauses to avoid long-utterance acoustic drift.
+    """
+    if pause_mode not in {"hsk", "none"}:
+        raise ValueError(f"Unsupported pause_mode: {pause_mode!r}")
+
+    t0 = time.perf_counter()
+    text = str(case["text"])
+    sample_id = str(case.get("id") or case.get("sample_id") or case.get("_id") or "sample")
+    fragments = [text] if raw_text else split_text(text, max_length=max_length)
+    if case.get("pronunciation") and (not raw_text or fragments != [text]):
+        raise ValueError("Explicit pronunciation requires unchanged raw_text=True")
+
+    segments: list[RolloutSample] = []
+    chunks: list[torch.Tensor] = []
+    for idx, fragment in enumerate(fragments):
+        seg_case = dict(case, id=f"{sample_id}_seg{idx:02d}", text=fragment)
+        seg = rollout_utterance(
+            network,
+            prompt_cache,
+            seg_case,
+            int(seed) + idx,
+            policy_version=policy_version,
+            cfg=cfg,
+            sigma=sigma,
+            temperature=temperature,
+            flow_steps=flow_steps,
+            max_decode_steps=max_decode_steps,
+        )
+        segments.append(seg)
+        chunks.append(torch.from_numpy(seg.waveform).float())
+
+    if len(chunks) > 1 and pause_mode == "hsk":
+        stitched, applied_pauses = concat_chunks_with_pauses(
+            chunks,
+            fragments,
+            prompt_cache.sample_rate,
+            exam_type=exam_type,
+            trim_edges=trim_edges,
+            return_pauses=True,
+        )
+    elif len(chunks) > 1:
+        stitched = torch.cat(chunks, dim=-1)
+        applied_pauses = [0.0] * (len(chunks) - 1)
+    else:
+        stitched = chunks[0]
+        applied_pauses = []
+
+    waveform = stitched.detach().float().cpu().numpy().reshape(-1).copy()
+    stopped = all(s.stopped for s in segments)
+    reasons = [f"seg{i}:{s.failure_reason}" for i, s in enumerate(segments) if s.failure_reason]
+    return SegmentedSynthesisResult(
+        sample_id=sample_id,
+        text=text,
+        fragments=fragments,
+        waveform=waveform,
+        sample_rate=prompt_cache.sample_rate,
+        pauses_s=applied_pauses,
+        segments=segments,
+        stopped=stopped,
+        failure_reason=";".join(reasons) if reasons else None,
+        elapsed_s=time.perf_counter() - t0,
+        max_length=int(max_length),
+        raw_text=bool(raw_text),
+        pause_mode=pause_mode,
     )
