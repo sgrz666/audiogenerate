@@ -1,0 +1,7 @@
+/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/.venv/lib/python3.12/site-packages/transformers/configuration_utils.py:306: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+  warnings.warn(
+{"id": "HSK1-1_Q08_U02", "original": "天", "condition": {"start": 3, "end": 4, "text": "田", "pinyin": "tian1", "source": "counterfactual", "confidence": 0.85}, "margin": 3.3970587253570557, "reviewed": false}
+{"id": "HSK1-1_Q19_U02", "original": "坐", "condition": {"start": 1, "end": 2, "text": "走", "pinyin": "zuo4", "source": "counterfactual", "confidence": 0.85}, "margin": 2.5932979583740234, "reviewed": false}
+{"id": "HSK1-3_Q07_U02", "original": "买", "condition": {"start": 5, "end": 6, "text": "卖", "pinyin": "mai3", "source": "counterfactual", "confidence": 0.85}, "margin": 3.3199238777160645, "reviewed": false}
+{"id": "HSK1-3_Q13_U02", "original": "去", "condition": {"start": 3, "end": 4, "text": "住", "pinyin": "qu4", "source": "counterfactual", "confidence": 0.85}, "margin": 3.4438648223876953, "reviewed": false}
+Accepted 4 out of 74

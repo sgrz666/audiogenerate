@@ -1,0 +1,36 @@
+{
+  "identical_original_tensors": 192,
+  "mpa": {
+    "steps": 16,
+    "parameters": 154017,
+    "half_to_final_l2": {
+      "pronunciation_adapter.": 0.02054552175104618
+    }
+  },
+  "joint": {
+    "steps": 16,
+    "parameters": 1235361,
+    "half_to_final_l2": {
+      "pronunciation_adapter.": 0.019509121775627136,
+      "model.": 0.07151304185390472
+    }
+  },
+  "conflict": {
+    "steps": 16,
+    "parameters": 1235361,
+    "half_to_final_l2": {
+      "pronunciation_adapter.": 0.01752447336912155,
+      "model.": 0.06444638222455978
+    }
+  },
+  "controlled": {
+    "steps": 2,
+    "parameters": 1759649,
+    "half_to_final_l2": {
+      "pronunciation_adapter.": 0.0014692655531689525,
+      "model.": 0.0027041523717343807,
+      "flowloss.": 0.0023052236065268517
+    }
+  },
+  "restored_rl_tensors": 264
+}

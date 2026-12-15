@@ -60,8 +60,26 @@ def schema(options):
     return dict(version=1, vocab=VOCAB, dropout=p, data_version=options.get("data_version", "unspecified"))
 
 
+def surface_sequence(word, syllables):
+    """Opt-in, within a caller-segmented word. Explicit surface tones take precedence."""
+    if len(word) != len(syllables):
+        raise ValueError("Word and syllables disagree")
+    result = list(syllables)
+    for i, (char, base, nxt) in enumerate(zip(word, syllables, syllables[1:])):
+        if base.endswith("3") and nxt.endswith("3"):
+            result[i] = base[:-1] + "2"
+        elif char == "不" and base == "bu4" and nxt.endswith("4"):
+            result[i] = "bu2"
+        elif char == "一" and base == "yi1" and (not i or word[i - 1] != "第"):
+            if nxt.endswith("4"):
+                result[i] = "yi2"
+            elif nxt[-1] in "123":
+                result[i] = "yi4"
+    return result
+
+
 def align_controls(text, tokenizer, ids, start, controls):
-    """Project normalized offsets onto the exact original target bytes and BPE order."""
+    """Project normalized offsets onto original target characters in BPE order."""
     from unicodedata import normalize
 
     chars = [(i, c) for i, ch in enumerate(text) for c in normalize("NFKC", ch).casefold() if c.isalnum()]
@@ -77,6 +95,8 @@ def align_controls(text, tokenizer, ids, start, controls):
         labels = item["pinyin"].split()
         if not 0 <= a < b <= len(chars) or norm[a:b] != item["text"] or len(labels) != b - a:
             raise ValueError("Stale MPA offset, text or syllable count")
+        if item.get("lexical_tones", False):
+            labels = surface_sequence(item["text"], labels)
         gain = float(item.get("strength", 1.0))
         conf = float(item.get("confidence", 1.0))
         if not math.isfinite(gain) or gain < 0 or not 0 <= conf <= 1:

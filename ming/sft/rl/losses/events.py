@@ -10,7 +10,8 @@ from torch.nn import functional as F
 def split_credit(inputs, traces, dimensions, group_size, severe=None):
     """Route a sparse channel exclusively to the event objective.
 
-    Only include positions with a detected defect in at least one valid candidate.
+    Explicit pronunciation targets always compete. Other event types need a defect
+    in at least one valid candidate.
     A correct alternative is part of the same comparison. No cross-prompt pooling.
     """
     dense = {key: value for key, value in inputs.items() if key not in dimensions}
@@ -27,7 +28,9 @@ def split_credit(inputs, traces, dimensions, group_size, severe=None):
             key(u)
             for trace in batch
             for u in trace
-            if u["dimension"] in dimensions and u["defect"] and u["support"] >= 2
+            if u["dimension"] in dimensions
+            and (u["dimension"] == "phoneme" or u["defect"])
+            and u["support"] >= 2
         }
         for i, trace in enumerate(batch, start):
             for u in trace:

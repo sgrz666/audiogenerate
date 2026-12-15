@@ -305,3 +305,32 @@ def test_ordered_multichar_no_leak_into_prompt():
     assert base == result
     assert layout["ids"] == [6] and layout["start"] == base[0].index(6) + 1
     assert layout["start"] < base[2]
+
+
+def test_surface_tones_opt_in():
+    from pronunciation_adapter import surface_sequence
+
+    assert surface_sequence("你好", ["ni3", "hao3"]) == ["ni2", "hao3"]
+    assert surface_sequence("不对", ["bu4", "dui4"]) == ["bu2", "dui4"]
+    assert surface_sequence("一共", ["yi1", "gong4"]) == ["yi2", "gong4"]
+    assert surface_sequence("东西", ["dong1", "xi5"]) == ["dong1", "xi5"]
+
+
+def test_pronunciation_only_preserves_relative_positive_margins():
+    from sft.rl.local_rewards.aggregator import MultiLocalRewardBundle
+
+    bundle = MultiLocalRewardBundle({}, [2, 2], diagnostics={"patch_size": 2})
+    scores = [
+        dict(
+            stopped=True,
+            reference_normalized="行",
+            duration_s=1.0,
+            edits=[],
+            character_timestamps=[],
+            pronunciation_units=[dict(start=0, end=1, a=0.25, b=0.75, margin=q, confidence=1.0)],
+        )
+        for q in (2.0, 1.0)
+    ]
+    inputs, traces, _ = apply_group_credit(bundle, scores, [4, 4], 2, {"local_pronunciation": True}, 0.35)
+    dense, events = split_credit(inputs, traces, {"phoneme": 1}, 2)
+    assert not dense and [e["credit"] for e in events] == [1.0, -1.0]

@@ -1,0 +1,363 @@
+{
+  "sparse_off": {
+    "steps": 16,
+    "updates": 16,
+    "training_candidates": 64,
+    "summary": {
+      "clips": 20,
+      "micro_cer": 0.0,
+      "macro_cer": 0.0,
+      "eres2net_sim": 0.8162527600375888,
+      "campplus_sim": 0.8252015830958989,
+      "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+      "overall_cpm": 196.38056342753924,
+      "active_cpm": 213.27499204595756,
+      "pause_score": 0.9008458401927261,
+      "prosody_v2_score": 0.9801691680385453,
+      "speaking_rate_v2_score": 0.9641282351393861,
+      "naturalness_mos": 4.56218113899231,
+      "naturalness_mos_is_machine_proxy": true,
+      "acoustic_defect_free_score": 0.998008526661757,
+      "number_accuracy": 1.0,
+      "number_cases": 8,
+      "polyphone_missing_rate": null,
+      "polyphone_accuracy": null,
+      "polyphone_requested": 0,
+      "polyphone_covered": 0,
+      "stop_rate": 1.0,
+      "severe_rate": 0.0,
+      "mean_duration_s": 6.544,
+      "mean_rtf": 1.4402741316354415,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 0,
+      "characters": 412
+    },
+    "local": {
+      "mean_over_steps": {
+        "local_activation_rate": {
+          "steps": 16,
+          "mean": 0.9262841530144215
+        },
+        "advantage_sign_flip_rate": {
+          "steps": 16,
+          "mean": 0.09128707344643772
+        },
+        "local_gradient_difference": {
+          "steps": 16,
+          "mean": 1.5444965242750186e-05
+        },
+        "error_region_gradient_ratio": {
+          "steps": 13,
+          "mean": 0.10051341727375984
+        }
+      },
+      "training_regeneration": {
+        "content": {
+          "total": 604,
+          "paired": 604,
+          "missing": 0,
+          "defects": 4,
+          "paired_defects": 4,
+          "improved_defects": 0,
+          "change": 0.0,
+          "defect_change": 0.0
+        },
+        "speaker": {
+          "total": 152,
+          "paired": 152,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": 0.004594508362443824,
+          "defect_change": null
+        },
+        "pause": {
+          "total": 588,
+          "paired": 588,
+          "missing": 0,
+          "defects": 9,
+          "paired_defects": 9,
+          "improved_defects": 8,
+          "change": 0.0007116523304824176,
+          "defect_change": 0.2120203160827825
+        },
+        "naturalness": {
+          "total": 152,
+          "paired": 152,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": 0.0014777799185953643,
+          "defect_change": null
+        },
+        "speaking_rate": {
+          "total": 152,
+          "paired": 152,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": 0.0064189845794125604,
+          "defect_change": null
+        }
+      }
+    },
+    "event_count": 0,
+    "event_gradient_steps": 0,
+    "guard_triggers": 0,
+    "local_camplus": {
+      "paired_windows": 152,
+      "mean_delta": 0.011105621678223852,
+      "note": "overlapping windows, descriptive only; CAM++ also conditions the base"
+    },
+    "transitions": {
+      "content": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 600,
+        "paired_defects": 4,
+        "missing": 0,
+        "repair_rate": 0.0,
+        "degradation_rate": 0.0
+      },
+      "speaker": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 152,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      },
+      "pause": {
+        "repaired": 7,
+        "degraded": 6,
+        "paired_normal": 579,
+        "paired_defects": 9,
+        "missing": 0,
+        "repair_rate": 0.7777777777777778,
+        "degradation_rate": 0.010362694300518135
+      },
+      "naturalness": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 152,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      },
+      "speaking_rate": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 152,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      }
+    }
+  },
+  "sparse_on": {
+    "steps": 16,
+    "updates": 16,
+    "training_candidates": 64,
+    "summary": {
+      "clips": 20,
+      "micro_cer": 0.0,
+      "macro_cer": 0.0,
+      "eres2net_sim": 0.8190714267740182,
+      "campplus_sim": 0.8234495798819326,
+      "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+      "overall_cpm": 196.88139387560523,
+      "active_cpm": 213.1907167895888,
+      "pause_score": 0.8753493053076417,
+      "prosody_v2_score": 0.9637595878692515,
+      "speaking_rate_v2_score": 0.9672563920486675,
+      "naturalness_mos": 4.536517000198364,
+      "naturalness_mos_is_machine_proxy": true,
+      "acoustic_defect_free_score": 0.9863774569336281,
+      "number_accuracy": 1.0,
+      "number_cases": 8,
+      "polyphone_missing_rate": null,
+      "polyphone_accuracy": null,
+      "polyphone_requested": 0,
+      "polyphone_covered": 0,
+      "stop_rate": 1.0,
+      "severe_rate": 0.0,
+      "mean_duration_s": 6.5280000000000005,
+      "mean_rtf": 1.3639946879811629,
+      "substitutions": 0,
+      "deletions": 0,
+      "insertions": 0,
+      "characters": 412
+    },
+    "local": {
+      "mean_over_steps": {
+        "local_activation_rate": {
+          "steps": 16,
+          "mean": 0.7924961559474468
+        },
+        "advantage_sign_flip_rate": {
+          "steps": 16,
+          "mean": 0.06037569307954982
+        },
+        "local_gradient_difference": {
+          "steps": 16,
+          "mean": 2.9165830540023308e-05
+        },
+        "error_region_gradient_ratio": {
+          "steps": 14,
+          "mean": 0.23129623702594213
+        }
+      },
+      "training_regeneration": {
+        "content": {
+          "total": 604,
+          "paired": 604,
+          "missing": 0,
+          "defects": 5,
+          "paired_defects": 5,
+          "improved_defects": 1,
+          "change": 0.0016556291390728477,
+          "defect_change": 0.2
+        },
+        "speaker": {
+          "total": 151,
+          "paired": 151,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": -0.0036804032641530827,
+          "defect_change": null
+        },
+        "pause": {
+          "total": 588,
+          "paired": 588,
+          "missing": 0,
+          "defects": 10,
+          "paired_defects": 10,
+          "improved_defects": 9,
+          "change": 0.003382189636583087,
+          "defect_change": 0.2652478105476471
+        },
+        "naturalness": {
+          "total": 151,
+          "paired": 151,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": 0.002620698995148109,
+          "defect_change": null
+        },
+        "speaking_rate": {
+          "total": 151,
+          "paired": 151,
+          "missing": 0,
+          "defects": 0,
+          "paired_defects": 0,
+          "improved_defects": 0,
+          "change": 0.006138224475431126,
+          "defect_change": null
+        }
+      }
+    },
+    "event_count": 180,
+    "event_gradient_steps": 14,
+    "guard_triggers": 0,
+    "local_camplus": {
+      "paired_windows": 151,
+      "mean_delta": 0.0010882668527817385,
+      "note": "overlapping windows, descriptive only; CAM++ also conditions the base"
+    },
+    "transitions": {
+      "content": {
+        "repaired": 1,
+        "degraded": 0,
+        "paired_normal": 599,
+        "paired_defects": 5,
+        "missing": 0,
+        "repair_rate": 0.2,
+        "degradation_rate": 0.0
+      },
+      "speaker": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 151,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      },
+      "pause": {
+        "repaired": 7,
+        "degraded": 2,
+        "paired_normal": 578,
+        "paired_defects": 10,
+        "missing": 0,
+        "repair_rate": 0.7,
+        "degradation_rate": 0.0034602076124567475
+      },
+      "naturalness": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 151,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      },
+      "speaking_rate": {
+        "repaired": 0,
+        "degraded": 0,
+        "paired_normal": 151,
+        "paired_defects": 0,
+        "missing": 0,
+        "repair_rate": null,
+        "degradation_rate": 0.0
+      }
+    }
+  },
+  "on_minus_off": {
+    "pairs": 20,
+    "clusters": 10,
+    "draws": 1500,
+    "interval_95pct": {
+      "delta_micro_cer": [
+        0.0,
+        0.0
+      ],
+      "delta_eres2net_sim": [
+        -0.00483,
+        0.00921
+      ],
+      "delta_campplus_sim": [
+        -0.00661,
+        0.00368
+      ],
+      "delta_prosody": [
+        -0.05129,
+        0.00744
+      ],
+      "delta_speaking_rate": [
+        -0.00966,
+        0.01822
+      ],
+      "delta_mos_proxy": [
+        -0.04086,
+        -0.00935
+      ],
+      "delta_severe_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "content_non_inferior_to_base": true,
+    "cer_non_inferiority_margin": 0.005
+  }
+}

@@ -20,10 +20,16 @@ from sft.rl.rollout import PromptCache, rollout_utterance
 
 def main():
     d = Path(os.environ["JOB"]) / "runs/rl_v4"
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--polyphone", action="store_true")
+    args = parser.parse_args()
+    text, label, idx = ("他在银行工作", "xing2", 3) if args.polyphone else ("明天再来", "tian1", 1)
     candidates = [
         r
         for r in map(json.loads, (d / "conflict_probes/probes.jsonl").read_text().splitlines())
-        if r["text"] == "明天再来" and r["requested"] == "tian1"
+        if r["text"] == text and r["requested"] == label
     ]
     net, base = load_network(os.environ["BASE"], "cuda")
     apply_sft_checkpoint(net, os.environ["ADAPTER"])
@@ -37,7 +43,11 @@ def main():
     scorer = RewardScorer()
     batch, units = [], []
     for c in candidates:
-        case = dict(prompt, text=c["text"], pronunciation=[dict(start=1, end=2, text="天", pinyin="tian1")])
+        case = dict(
+            prompt,
+            text=c["text"],
+            pronunciation=[dict(start=idx, end=idx + 1, text=text[idx], pinyin=label)],
+        )
         r = rollout_utterance(net, cache, case, c["seed"])
         samples, sr = sf.read(d / "conflict_probes" / c["wav"], dtype="float32")
         if r.sample_rate != sr or not np.array_equal(samples, r.waveform):
@@ -45,10 +55,12 @@ def main():
         batch.append(r)
         sc = scorer.score(samples, sr, c["text"], r.prompt_wav)
         spans = aligned(sc, 0.35)
-        a, b = excerpt(spans, 1, 2, sc["duration_s"])
+        a, b = excerpt(spans, idx, idx + 1, sc["duration_s"])
         first, last = project_span_to_frames(a, b, duration_s=sc["duration_s"], valid_frames=r.valid_frames)
-        margin = c["uncalibrated_acoustics"]["margin"]
-        units.append([Unit("phoneme", 1, 2, first, last, margin, spans[1][2], margin < 0)])
+        evidence = c["uncalibrated_acoustics"]
+        assert len(evidence["choices"]) == 2
+        margin = evidence["margin"] * (1 if evidence["choices"].index(label) == 0 else -1)
+        units.append([Unit("phoneme", idx, idx + 1, first, last, margin, spans[idx][2], margin < 0)])
     from dataclasses import asdict
 
     traces = [
@@ -95,7 +107,8 @@ def main():
         offline_only=True,
         post_hoc_contrast=True,
         optimizer_steps=0,
-        example="明天再来",
+        example=text,
+        requested=label,
         events=events,
         stats=stats,
         centered_norm=float(centered.norm()),
@@ -104,7 +117,7 @@ def main():
         mpa_up_norm=float(adapter.norm()),
     )
     print(json.dumps(out, ensure_ascii=False))
-    with (d / "event_probe.json").open("x") as f:
+    with (d / ("polyphone_probe.json" if args.polyphone else "event_probe.json")).open("x") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
 
 

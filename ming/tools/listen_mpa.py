@@ -1,5 +1,6 @@
 """Create a local paired listening page from recorded MPA probes. Audio remains local."""
 
+import base64
 import html
 import json
 import sys
@@ -7,7 +8,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-def page(root):
+def page(root, embed=False):
     variants = {
         "joint_probes": "联合训练",
         "conflict_probes": "冲突增强",
@@ -34,6 +35,9 @@ def page(root):
             for row in rows:
                 name = html.escape(row["requested"] or "关闭条件")
                 source = quote(directory + "/" + row["wav"])
+                if embed:
+                    data = (root / directory / row["wav"]).read_bytes()
+                    source = "data:audio/wav;base64," + base64.b64encode(data).decode("ascii")
                 evidence = row["uncalibrated_acoustics"]
                 label = html.escape(evidence["predicted"]) if evidence else "未知"
                 body.append(
@@ -67,5 +71,7 @@ if(a!==e.target)a.pause()},true)</script></html>"""
 
 if __name__ == "__main__":
     root = Path(sys.argv[1])
-    with (root / "listen.html").open("x", encoding="utf8") as stream:
-        stream.write(page(root))
+    embed = "--embed" in sys.argv
+    contents = page(root, embed)
+    with (root / ("listen-offline.html" if embed else "listen.html")).open("x", encoding="utf8") as stream:
+        stream.write(contents)

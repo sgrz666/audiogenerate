@@ -1,0 +1,417 @@
+{
+  "total_pairs": 14,
+  "measured_pairs": 14,
+  "proxy_matches": 14,
+  "switches": 0,
+  "both_followed": 0,
+  "non_target_asr_regressions": 0,
+  "human_calibrated": false,
+  "pairs": [
+    {
+      "text": "他在银行工作",
+      "index": 3,
+      "seed": 71,
+      "choices": [
+        "hang2",
+        "xing2"
+      ],
+      "predictions": [
+        "hang2",
+        "hang2"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        7.517879486083984,
+        8.379070281982422
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.01274652222851691,
+        "prosody": 0.0,
+        "speaking_rate": 0.060641723387223845,
+        "mos": 0.07904815673828125
+      }
+    },
+    {
+      "text": "他在银行工作",
+      "index": 3,
+      "seed": 101,
+      "choices": [
+        "hang2",
+        "xing2"
+      ],
+      "predictions": [
+        "hang2",
+        "hang2"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        7.819488525390625,
+        10.708391189575195
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.0027130597225776265,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.09761977195739746
+      }
+    },
+    {
+      "text": "我们一起听音乐",
+      "index": 6,
+      "seed": 71,
+      "choices": [
+        "yue4",
+        "le4"
+      ],
+      "predictions": [
+        "yue4",
+        "yue4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        13.597755432128906,
+        15.241509437561035
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.026334422251506062,
+        "prosody": 0.0,
+        "speaking_rate": -0.009511054879895675,
+        "mos": 0.09520530700683594
+      }
+    },
+    {
+      "text": "我们一起听音乐",
+      "index": 6,
+      "seed": 101,
+      "choices": [
+        "yue4",
+        "le4"
+      ],
+      "predictions": [
+        "yue4",
+        "yue4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        11.740330696105957,
+        14.212150573730469
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.006547742900707143,
+        "prosody": 0.0,
+        "speaking_rate": -0.008207802269534104,
+        "mos": -0.06753432750701904
+      }
+    },
+    {
+      "text": "今天的书很贵",
+      "index": 3,
+      "seed": 71,
+      "choices": [
+        "shu1",
+        "shu4"
+      ],
+      "predictions": [
+        "shu4",
+        "shu4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        -1.1460797786712646,
+        -2.803657293319702
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.00673590036806615,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.011696100234985352
+      }
+    },
+    {
+      "text": "今天的书很贵",
+      "index": 3,
+      "seed": 101,
+      "choices": [
+        "shu1",
+        "shu4"
+      ],
+      "predictions": [
+        "shu4",
+        "shu4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        -2.579317569732666,
+        -2.81075119972229
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.010168487975070195,
+        "prosody": 0.0,
+        "speaking_rate": 0.06909624983401552,
+        "mos": 0.04707956314086914
+      }
+    },
+    {
+      "text": "请你坐下",
+      "index": 2,
+      "seed": 71,
+      "choices": [
+        "zuo4",
+        "zou3"
+      ],
+      "predictions": [
+        "zuo4",
+        "zuo4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        12.55419635772705,
+        12.330131530761719
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.013081256413692288,
+        "prosody": 0.0,
+        "speaking_rate": -0.022720001632072995,
+        "mos": 0.1560685634613037
+      }
+    },
+    {
+      "text": "请你坐下",
+      "index": 2,
+      "seed": 101,
+      "choices": [
+        "zuo4",
+        "zou3"
+      ],
+      "predictions": [
+        "zuo4",
+        "zuo4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        12.130462646484375,
+        10.726747512817383
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.003925254662267896,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": 0.02148759365081787
+      }
+    },
+    {
+      "text": "他准备买车",
+      "index": 3,
+      "seed": 71,
+      "choices": [
+        "mai3",
+        "mai4"
+      ],
+      "predictions": [
+        "mai3",
+        "mai3"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        3.0179524421691895,
+        3.065629482269287
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.0010727053023960043,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.21762657165527344
+      }
+    },
+    {
+      "text": "他准备买车",
+      "index": 3,
+      "seed": 101,
+      "choices": [
+        "mai3",
+        "mai4"
+      ],
+      "predictions": [
+        "mai3",
+        "mai3"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        2.767449378967285,
+        1.087087631225586
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.0004167241368830954,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.42303431034088135
+      }
+    },
+    {
+      "text": "我想去北京",
+      "index": 2,
+      "seed": 71,
+      "choices": [
+        "qu4",
+        "zhu4"
+      ],
+      "predictions": [
+        "qu4",
+        "qu4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        7.812038898468018,
+        10.334098815917969
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.013844343854186869,
+        "prosody": 0.0,
+        "speaking_rate": -0.00021183740999108913,
+        "mos": 0.03570103645324707
+      }
+    },
+    {
+      "text": "我想去北京",
+      "index": 2,
+      "seed": 101,
+      "choices": [
+        "qu4",
+        "zhu4"
+      ],
+      "predictions": [
+        "qu4",
+        "qu4"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": false,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        7.780867576599121,
+        7.888785362243652
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": 0.002127175999013131,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.2308804988861084
+      }
+    },
+    {
+      "text": "明天再来",
+      "index": 1,
+      "seed": 71,
+      "choices": [
+        "tian1",
+        "tian2"
+      ],
+      "predictions": [
+        "tian2",
+        "tian2"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        -2.168173313140869,
+        -1.805448293685913
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.004121500529189026,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.12208724021911621
+      }
+    },
+    {
+      "text": "明天再来",
+      "index": 1,
+      "seed": 101,
+      "choices": [
+        "tian1",
+        "tian2"
+      ],
+      "predictions": [
+        "tian2",
+        "tian2"
+      ],
+      "switched": false,
+      "both_followed": false,
+      "tone_only": true,
+      "non_target_asr_regressions": 0,
+      "proxy_matches": 1,
+      "margins": [
+        -3.024430274963379,
+        -2.922377109527588
+      ],
+      "delta": {
+        "cer": 0.0,
+        "sim": -0.00298469746106933,
+        "prosody": 0.0,
+        "speaking_rate": 0.0,
+        "mos": -0.020136237144470215
+      }
+    }
+  ]
+}

@@ -154,6 +154,11 @@ class MultiLocalRewardEngine:
         dims: Sequence[str] | None = None,
     ) -> MultiLocalRewardBundle:
         active_dims = list(dims) if dims is not None else list(self.enabled_dims)
+        if not active_dims:
+            # A pronunciation-only ablation has no dense extractors.
+            counts=[(int(n)+patch_size-1)//patch_size for n in valid_frames_list]
+            return MultiLocalRewardBundle(per_dim={},counts=counts,
+                diagnostics={"patch_size":patch_size})
         chunks: dict[str, list[LocalRewardResult]] = {d: [] for d in active_dims}
         counts: list[int] = []
         per_utt_events: list[list[LocalEvent]] = []

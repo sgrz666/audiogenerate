@@ -246,7 +246,8 @@ def apply_group_credit(bundle, scores, lengths, group_size, options, threshold, 
             != 1
         ):
             raise ValueError("Cross-prompt comparison")
-    shape = next(iter(bundle.per_dim.values())).quality.shape
+    shape = (next(iter(bundle.per_dim.values())).quality.shape if bundle.per_dim
+             else (sum(bundle.counts),bundle.diagnostics["patch_size"]))
     width = shape[1]
     units, offsets = [], [0]
     for idx, (sc, n, count) in enumerate(zip(scores, lengths, bundle.counts)):

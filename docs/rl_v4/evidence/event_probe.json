@@ -1,0 +1,48 @@
+{
+  "offline_only": true,
+  "post_hoc_contrast": true,
+  "optimizer_steps": 0,
+  "example": "明天再来",
+  "events": [
+    {
+      "dimension": "phoneme",
+      "start": 1,
+      "end": 2,
+      "first": 3,
+      "last": 8,
+      "quality": 0.10386443138122559,
+      "confidence": 0.9999770522117615,
+      "defect": false,
+      "z": 1.0,
+      "support": 2,
+      "candidate": 0,
+      "credit": 0.9999770522117615
+    },
+    {
+      "dimension": "phoneme",
+      "start": 1,
+      "end": 2,
+      "first": 3,
+      "last": 8,
+      "quality": -3.0204904079437256,
+      "confidence": 0.9999828934669495,
+      "defect": true,
+      "z": -1.0,
+      "support": 2,
+      "candidate": 1,
+      "credit": -0.9999828934669495
+    }
+  ],
+  "stats": {
+    "events": 2,
+    "event_frames": 10,
+    "active_events": 2,
+    "dimensions": {
+      "phoneme": 2
+    }
+  },
+  "centered_norm": 0.0,
+  "event_norm": 0.03297771140933037,
+  "outside_norm": 0.0,
+  "mpa_up_norm": 0.5408127903938293
+}

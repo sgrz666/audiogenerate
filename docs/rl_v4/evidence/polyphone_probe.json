@@ -1,0 +1,49 @@
+{
+  "offline_only": true,
+  "post_hoc_contrast": true,
+  "optimizer_steps": 0,
+  "example": "他在银行工作",
+  "requested": "xing2",
+  "events": [
+    {
+      "dimension": "phoneme",
+      "start": 3,
+      "end": 4,
+      "first": 11,
+      "last": 15,
+      "quality": -12.959030151367188,
+      "confidence": 0.9996871948242188,
+      "defect": true,
+      "z": -1.0,
+      "support": 2,
+      "candidate": 0,
+      "credit": -0.9996871948242188
+    },
+    {
+      "dimension": "phoneme",
+      "start": 3,
+      "end": 4,
+      "first": 12,
+      "last": 16,
+      "quality": -10.047470092773438,
+      "confidence": 0.9996891617774963,
+      "defect": true,
+      "z": 1.0,
+      "support": 2,
+      "candidate": 1,
+      "credit": 0.9996891617774963
+    }
+  ],
+  "stats": {
+    "events": 2,
+    "event_frames": 8,
+    "active_events": 2,
+    "dimensions": {
+      "phoneme": 2
+    }
+  },
+  "centered_norm": 0.0,
+  "event_norm": 0.036529283970594406,
+  "outside_norm": 0.0,
+  "mpa_up_norm": 0.11950744688510895
+}

@@ -1,0 +1,24 @@
+{
+  "sparse_on": {
+    "pairs": 16,
+    "error_sites": 1,
+    "repaired": 1,
+    "new_error_sites": 4,
+    "normal_sites": 1223,
+    "holdout_clips": 20,
+    "edits": 2,
+    "characters": 412,
+    "cer": 0.0048543689320388345
+  },
+  "sparse_off": {
+    "pairs": 16,
+    "error_sites": 0,
+    "repaired": 0,
+    "new_error_sites": 0,
+    "normal_sites": 1224,
+    "holdout_clips": 20,
+    "edits": 3,
+    "characters": 412,
+    "cer": 0.007281553398058253
+  }
+}

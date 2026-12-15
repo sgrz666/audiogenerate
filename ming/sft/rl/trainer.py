@@ -501,7 +501,7 @@ def evaluate_policy(
             if backend is not None:
                 from sft.rl.pronunciation import annotate
                 annotate(backend,case,sc,r,config["loca"]["timing_confidence"])
-            if scorer.content_guard_cfg.critical_content:
+            if config.get("content_guard",{}).get("critical_content",False):
                 from sft.rl.rewards import apply_critical_guard
                 apply_critical_guard(sc,scorer.content_guard_cfg)
             camp_sim = None

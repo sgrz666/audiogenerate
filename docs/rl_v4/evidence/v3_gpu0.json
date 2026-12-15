@@ -1,0 +1,503 @@
+{
+  "arms": {
+    "a0_sft": {
+      "steps": 0,
+      "updates": 0,
+      "training_candidates": 0,
+      "summary": {
+        "clips": 20,
+        "micro_cer": 0.0,
+        "macro_cer": 0.0,
+        "eres2net_sim": 0.8128845730086873,
+        "campplus_sim": 0.8219989887982624,
+        "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+        "overall_cpm": 197.71483968329844,
+        "active_cpm": 213.61898857884518,
+        "pause_score": 0.9181297491178189,
+        "prosody_v2_score": 0.9785175577350497,
+        "speaking_rate_v2_score": 0.9636727355682332,
+        "naturalness_mos": 4.540117502212524,
+        "naturalness_mos_is_machine_proxy": true,
+        "acoustic_defect_free_score": 0.9771260167140309,
+        "number_accuracy": 1.0,
+        "number_cases": 8,
+        "polyphone_missing_rate": null,
+        "polyphone_accuracy": null,
+        "polyphone_requested": 0,
+        "polyphone_covered": 0,
+        "stop_rate": 1.0,
+        "severe_rate": 0.0,
+        "mean_duration_s": 6.492,
+        "mean_rtf": 1.8334899311121398,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "characters": 412
+      },
+      "local": {
+        "mean_over_steps": {
+          "local_activation_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "advantage_sign_flip_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "local_gradient_difference": {
+            "steps": 0,
+            "mean": null
+          },
+          "error_region_gradient_ratio": {
+            "steps": 0,
+            "mean": null
+          }
+        },
+        "training_regeneration": {}
+      }
+    },
+    "a1_quality_grow": {
+      "steps": 16,
+      "updates": 16,
+      "training_candidates": 64,
+      "summary": {
+        "clips": 20,
+        "micro_cer": 0.0,
+        "macro_cer": 0.0,
+        "eres2net_sim": 0.8185051737830615,
+        "campplus_sim": 0.8200142104619577,
+        "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+        "overall_cpm": 195.31158443566468,
+        "active_cpm": 212.9394785454595,
+        "pause_score": 0.9054726646421928,
+        "prosody_v2_score": 0.9774312890502745,
+        "speaking_rate_v2_score": 0.965860017226866,
+        "naturalness_mos": 4.550226521492005,
+        "naturalness_mos_is_machine_proxy": true,
+        "acoustic_defect_free_score": 0.9777115195883919,
+        "number_accuracy": 1.0,
+        "number_cases": 8,
+        "polyphone_missing_rate": null,
+        "polyphone_accuracy": null,
+        "polyphone_requested": 0,
+        "polyphone_covered": 0,
+        "stop_rate": 1.0,
+        "severe_rate": 0.0,
+        "mean_duration_s": 6.58,
+        "mean_rtf": 1.826677623978581,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "characters": 412
+      },
+      "local": {
+        "mean_over_steps": {
+          "local_activation_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "advantage_sign_flip_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "local_gradient_difference": {
+            "steps": 0,
+            "mean": null
+          },
+          "error_region_gradient_ratio": {
+            "steps": 0,
+            "mean": null
+          }
+        },
+        "training_regeneration": {}
+      }
+    },
+    "a2_multireward": {
+      "steps": 16,
+      "updates": 16,
+      "training_candidates": 64,
+      "summary": {
+        "clips": 20,
+        "micro_cer": 0.0024271844660194173,
+        "macro_cer": 0.004166666666666667,
+        "eres2net_sim": 0.8155836202485928,
+        "campplus_sim": 0.8185956035103354,
+        "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+        "overall_cpm": 196.78786936611456,
+        "active_cpm": 214.2223176734513,
+        "pause_score": 0.9162906653793156,
+        "prosody_v2_score": 0.9772077484331643,
+        "speaking_rate_v2_score": 0.9713469103937602,
+        "naturalness_mos": 4.549003720283508,
+        "naturalness_mos_is_machine_proxy": true,
+        "acoustic_defect_free_score": 0.990064381557293,
+        "number_accuracy": 1.0,
+        "number_cases": 8,
+        "polyphone_missing_rate": null,
+        "polyphone_accuracy": null,
+        "polyphone_requested": 0,
+        "polyphone_covered": 0,
+        "stop_rate": 1.0,
+        "severe_rate": 0.0,
+        "mean_duration_s": 6.523999999999999,
+        "mean_rtf": 1.3606583021622924,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "characters": 412
+      },
+      "local": {
+        "mean_over_steps": {
+          "local_activation_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "advantage_sign_flip_rate": {
+            "steps": 0,
+            "mean": null
+          },
+          "local_gradient_difference": {
+            "steps": 0,
+            "mean": null
+          },
+          "error_region_gradient_ratio": {
+            "steps": 0,
+            "mean": null
+          }
+        },
+        "training_regeneration": {}
+      }
+    },
+    "a3_group": {
+      "steps": 16,
+      "updates": 16,
+      "training_candidates": 64,
+      "summary": {
+        "clips": 20,
+        "micro_cer": 0.0,
+        "macro_cer": 0.0,
+        "eres2net_sim": 0.8162527600375888,
+        "campplus_sim": 0.8252015830958989,
+        "campplus_coupling_note": "CAM++ is held out from training rewards, but Ming-3.0-TTS base uses campplus.onnx as its internal reference-speaker condition encoder.",
+        "overall_cpm": 196.38056342753924,
+        "active_cpm": 213.27499204595756,
+        "pause_score": 0.9008458401927261,
+        "prosody_v2_score": 0.9801691680385453,
+        "speaking_rate_v2_score": 0.9641282351393861,
+        "naturalness_mos": 4.56218113899231,
+        "naturalness_mos_is_machine_proxy": true,
+        "acoustic_defect_free_score": 0.998008526661757,
+        "number_accuracy": 1.0,
+        "number_cases": 8,
+        "polyphone_missing_rate": null,
+        "polyphone_accuracy": null,
+        "polyphone_requested": 0,
+        "polyphone_covered": 0,
+        "stop_rate": 1.0,
+        "severe_rate": 0.0,
+        "mean_duration_s": 6.544,
+        "mean_rtf": 1.879561761650077,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "characters": 412
+      },
+      "local": {
+        "mean_over_steps": {
+          "local_activation_rate": {
+            "steps": 16,
+            "mean": 0.9262841530144215
+          },
+          "advantage_sign_flip_rate": {
+            "steps": 16,
+            "mean": 0.09128707344643772
+          },
+          "local_gradient_difference": {
+            "steps": 16,
+            "mean": 1.5444965242750186e-05
+          },
+          "error_region_gradient_ratio": {
+            "steps": 13,
+            "mean": 0.10051341727375984
+          }
+        },
+        "training_regeneration": {
+          "content": {
+            "total": 604,
+            "paired": 604,
+            "missing": 0,
+            "defects": 4,
+            "paired_defects": 4,
+            "improved_defects": 0,
+            "change": 0.0,
+            "defect_change": 0.0
+          },
+          "speaker": {
+            "total": 152,
+            "paired": 152,
+            "missing": 0,
+            "defects": 0,
+            "paired_defects": 0,
+            "improved_defects": 0,
+            "change": 0.004594508362443824,
+            "defect_change": null
+          },
+          "pause": {
+            "total": 588,
+            "paired": 588,
+            "missing": 0,
+            "defects": 9,
+            "paired_defects": 9,
+            "improved_defects": 8,
+            "change": 0.0007116523304824176,
+            "defect_change": 0.2120203160827825
+          },
+          "naturalness": {
+            "total": 152,
+            "paired": 152,
+            "missing": 0,
+            "defects": 0,
+            "paired_defects": 0,
+            "improved_defects": 0,
+            "change": 0.0014777799185953643,
+            "defect_change": null
+          },
+          "speaking_rate": {
+            "total": 152,
+            "paired": 152,
+            "missing": 0,
+            "defects": 0,
+            "paired_defects": 0,
+            "improved_defects": 0,
+            "change": 0.0064189845794125604,
+            "defect_change": null
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "a1_quality_grow minus a0_sft": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          0.0,
+          0.0
+        ],
+        "delta_eres2net_sim": [
+          0.00185,
+          0.01082
+        ],
+        "delta_campplus_sim": [
+          -0.01137,
+          0.00751
+        ],
+        "delta_prosody": [
+          -0.01058,
+          0.01049
+        ],
+        "delta_speaking_rate": [
+          -0.00203,
+          0.00622
+        ],
+        "delta_mos_proxy": [
+          -0.01467,
+          0.03906
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": true,
+      "cer_non_inferiority_margin": 0.005
+    },
+    "a2_multireward minus a0_sft": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          0.0,
+          0.00833
+        ],
+        "delta_eres2net_sim": [
+          -0.00362,
+          0.00988
+        ],
+        "delta_campplus_sim": [
+          -0.01054,
+          0.00474
+        ],
+        "delta_prosody": [
+          -0.02024,
+          0.01615
+        ],
+        "delta_speaking_rate": [
+          0.00063,
+          0.01602
+        ],
+        "delta_mos_proxy": [
+          -0.01311,
+          0.03988
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": false,
+      "cer_non_inferiority_margin": 0.005
+    },
+    "a2_multireward minus a1_quality_grow": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          0.0,
+          0.00833
+        ],
+        "delta_eres2net_sim": [
+          -0.00762,
+          0.00131
+        ],
+        "delta_campplus_sim": [
+          -0.01052,
+          0.00613
+        ],
+        "delta_prosody": [
+          -0.01357,
+          0.01428
+        ],
+        "delta_speaking_rate": [
+          -0.00204,
+          0.01434
+        ],
+        "delta_mos_proxy": [
+          -0.02206,
+          0.01972
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": false,
+      "cer_non_inferiority_margin": 0.005
+    },
+    "a3_group minus a0_sft": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          0.0,
+          0.0
+        ],
+        "delta_eres2net_sim": [
+          -0.00251,
+          0.01038
+        ],
+        "delta_campplus_sim": [
+          -0.00137,
+          0.00798
+        ],
+        "delta_prosody": [
+          -0.01685,
+          0.01889
+        ],
+        "delta_speaking_rate": [
+          -0.00224,
+          0.00291
+        ],
+        "delta_mos_proxy": [
+          -0.00416,
+          0.05787
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": true,
+      "cer_non_inferiority_margin": 0.005
+    },
+    "a3_group minus a1_quality_grow": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          0.0,
+          0.0
+        ],
+        "delta_eres2net_sim": [
+          -0.00668,
+          0.00183
+        ],
+        "delta_campplus_sim": [
+          -0.00312,
+          0.01298
+        ],
+        "delta_prosody": [
+          -0.01165,
+          0.01823
+        ],
+        "delta_speaking_rate": [
+          -0.00698,
+          0.00383
+        ],
+        "delta_mos_proxy": [
+          -0.00276,
+          0.02841
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": true,
+      "cer_non_inferiority_margin": 0.005
+    },
+    "a3_group minus a2_multireward": {
+      "pairs": 20,
+      "clusters": 10,
+      "draws": 1500,
+      "interval_95pct": {
+        "delta_micro_cer": [
+          -0.00833,
+          0.0
+        ],
+        "delta_eres2net_sim": [
+          -0.00166,
+          0.00309
+        ],
+        "delta_campplus_sim": [
+          0.00259,
+          0.0099
+        ],
+        "delta_prosody": [
+          -0.02456,
+          0.03081
+        ],
+        "delta_speaking_rate": [
+          -0.01744,
+          0.00083
+        ],
+        "delta_mos_proxy": [
+          -0.00945,
+          0.03348
+        ],
+        "delta_severe_rate": [
+          0.0,
+          0.0
+        ]
+      },
+      "content_non_inferior_to_base": true,
+      "cer_non_inferiority_margin": 0.005
+    }
+  }
+}
