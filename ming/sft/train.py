@@ -1,5 +1,5 @@
 # Copyright (c) Ant Group. All rights reserved.
-"""Single-GPU or torchrun/DDP supervised fine-tuning of Ming-3.0-tts-0.5b."""
+"""Single-GPU or torchrun/DDP supervised fine-tuning and RL post-training of Ming-3.0-tts-0.5b."""
 import argparse
 import json
 import math
@@ -27,13 +27,19 @@ DEFAULTS = dict(mode='full', seed=42, epochs=1, max_steps=None, learning_rate=1e
                 speaker_dropout=0.5, gradient_checkpointing=True,
                 num_workers=0, save_every_steps=100, keep_last_checkpoints=2,
                 log_every_steps=10)
-EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads'}
+EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads', 'training_mode'}
 
 
 def read_config(filename):
-    config = yaml.safe_load(Path(filename).read_text())
+    config = yaml.safe_load(Path(filename).read_text(encoding='utf-8'))
     if not isinstance(config, dict):
         raise ValueError('Expected a YAML mapping')
+    training_mode = config.get('training_mode', 'sft')
+    if training_mode == 'rl':
+        from sft.rl.trainer import validate_rl_config
+        return validate_rl_config(config)
+    if training_mode != 'sft':
+        raise ValueError(f'Unknown training_mode: {training_mode!r}')
     unknown = set(config) - set(DEFAULTS) - EXTRA_KEYS
     if unknown:
         raise ValueError(f'Unknown training options: {sorted(unknown)}')
@@ -66,6 +72,10 @@ def main():
     parser.add_argument('--resume', help='training .pt checkpoint, or latest')
     args = parser.parse_args()
     config = read_config(args.config)
+    if config.get('training_mode') == 'rl':
+        from sft.rl.trainer import run_rl_training
+        run_rl_training(config, resume=args.resume)
+        return
     if not torch.cuda.is_available():
         raise RuntimeError('Training requires a CUDA GPU')
     world = int(os.environ.get('WORLD_SIZE', 1))
@@ -134,7 +144,6 @@ def main():
     wrapped = DistributedDataParallel(model, device_ids=[local_rank], find_unused_parameters=True) if world > 1 else model
     while step < target_steps:
         plan = dataset.batch_plan(epoch=epoch, **plan_args)
-        # A dedicated DataLoader generator leaves the model RNG unchanged on resume.
         generator = torch.Generator().manual_seed(config['seed'] + epoch + rank)
         loader = DataLoader(dataset, batch_sampler=plan[next_batch:], collate_fn=identity_collate,
                             num_workers=config['num_workers'], generator=generator)

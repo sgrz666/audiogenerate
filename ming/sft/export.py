@@ -1,5 +1,5 @@
 # Copyright (c) Ant Group. All rights reserved.
-"""Export a full or LoRA training checkpoint for the existing infer.py API."""
+"""Export a full, LoRA, or RL training checkpoint for the existing infer.py API."""
 import argparse
 import json
 from pathlib import Path
@@ -38,14 +38,21 @@ def main():
     args = parser.parse_args()
     saved = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
     if saved.get('format_version') != FORMAT_VERSION:
-        raise ValueError('Unsupported SFT checkpoint format')
-    network, directory = load_network(args.model_path or saved['config']['model_path'], 'cpu')
-    configure_training(network, saved['config'])
+        raise ValueError('Unsupported SFT/RL checkpoint format')
+    cfg = saved['config']
+    network, directory = load_network(args.model_path or cfg['model_path'], 'cpu')
+    if cfg.get('init_adapter_path'):
+        from sft.rl.policy import apply_sft_checkpoint
+        apply_sft_checkpoint(network, cfg['init_adapter_path'])
+    configure_training(network, cfg)
     restore_parameters(network, saved['trainable'])
     output = export_network(network, directory, args.output)
+    mode = cfg.get('trainable', {}).get('mode') if cfg.get('training_mode') == 'rl' else cfg.get('mode')
     (output / 'sft_provenance.json').write_text(json.dumps(
-        {'base_model': saved['config']['model_path'], 'mode': saved['config']['mode'],
-         'step': saved['progress']['step']}, indent=2))
+        {'base_model': cfg['model_path'], 'init_adapter_path': cfg.get('init_adapter_path'),
+         'training_mode': cfg.get('training_mode', 'sft'),
+         'rl_algorithm': cfg.get('rl_algorithm'),
+         'mode': mode, 'step': saved['progress']['step']}, indent=2, ensure_ascii=False))
     print(f'Exported inference model to {output}')
 
 

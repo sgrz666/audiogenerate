@@ -1,0 +1,110 @@
+training_mode: rl
+rl_algorithm: loca
+credit_assignment: multireward_loca
+reward_scheduler: quality_first
+reward_profile: quality_first
+weight_mode: fixed
+replay_mode: latent_replay
+loss_reduction: frame_mean
+std_mode: robust_quality
+rm_method: grpo
+adv_clip_max: 3.0
+model_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b
+init_adapter_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt
+train_data: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_train.jsonl
+eval_data: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_eval.jsonl
+eval_seeds:
+- 71
+- 101
+run_eval_before: false
+output_dir: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/runs/rl_v2/ablation_local_only_speaker
+seed: 42
+max_steps: 16
+prompts_per_step: 1
+learning_rate: 1.0e-05
+min_learning_rate: 1.0e-06
+warmup_steps: 0
+weight_decay: 0.0
+gradient_clip: 1.0
+save_every_steps: 8
+keep_last_checkpoints: 0
+log_every_steps: 1
+save_rollout_audio: false
+save_local_traces: true
+use_vad: true
+use_mos: true
+eval_with_campplus: true
+rollout:
+  group_size: 4
+  flow_steps: 10
+  max_decode_steps: 256
+  cfg: 2.0
+  sigma: 0.25
+  temperature: 0.0
+  prompt_seed: 17
+trainable:
+  mode: dit_lora
+  lora_rank: 8
+  lora_alpha: 16
+reward:
+  cer: 0.05
+  speaker: 0.35
+  prosody: 0.25
+  naturalness: 0.2
+  speaking_rate: 0.15
+  phoneme: 0.0
+  number: 0.0
+std_floors:
+  cer: 0.05
+  speaker: 0.02
+  prosody: 0.04
+  naturalness: 0.03
+  speaking_rate: 0.04
+content_guard:
+  enabled: true
+  severe_penalty: true
+  number_error_penalty: true
+  omission_penalty: true
+  repetition_penalty: true
+  abnormal_stop_penalty: true
+  boundary_missing_penalty: true
+  max_total_penalty: 1.5
+  severe_advantage_cap: 0.0
+grow:
+  beta: 0.025
+loca:
+  alpha: 0.2
+  m_plus: 0.1
+  m_minus: 0.1
+  rho: 0.5
+  beta: 0.025
+  use_local_credit: true
+  use_thresholds: true
+  timing_confidence: 0.35
+  delta_clip: null
+  allow_local_only_update: false
+local_credit:
+  content:
+    enabled: false
+    alpha: 0.2
+    lambda_weight: 1.0
+  speaker:
+    enabled: true
+    alpha: 0.1
+    lambda_weight: 1.0
+  pause:
+    enabled: false
+    alpha: 0.2
+    lambda_weight: 1.0
+  naturalness:
+    enabled: false
+    alpha: 0.1
+    lambda_weight: 1.0
+  speaking_rate:
+    enabled: false
+    alpha: 0.15
+    lambda_weight: 1.0
+local_reward_options:
+  speaker_window_s: 2.4
+  speaker_hop_s: 0.5
+  speaker_min_active_s: 1.2

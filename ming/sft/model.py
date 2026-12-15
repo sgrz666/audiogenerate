@@ -118,7 +118,7 @@ class DenseSFT(nn.Module):
             embedding = torch.zeros_like(embedding)
         return embedding
 
-    def forward_acoustic_conditions(self, rows):
+    def forward_acoustic_conditions(self, rows, *, require_stop_length=True):
         net = self.network
         patch, history_size = net.patch_size, net.history_patch_size
         if history_size < patch or history_size % patch:
@@ -129,7 +129,7 @@ class DenseSFT(nn.Module):
             valid_length = target.size(0)
             target = F.pad(target, (0, 0, 0, (-valid_length) % patch))
             n = target.size(0) // patch
-            if n < 5:
+            if require_stop_length and n < 5:
                 raise ValueError(f'{row["_id"]}: too few audio steps for stop supervision')
             reference = row.get('_prompt_latent')
             if reference is None and '_reference' in row:
@@ -187,7 +187,8 @@ class DenseSFT(nn.Module):
 
     def forward(self, rows, *, replay=False, **shared):
         net = self.network
-        flow, hidden, starts, counts, lengths = self.forward_acoustic_conditions(rows)
+        flow, hidden, starts, counts, lengths = self.forward_acoustic_conditions(
+            rows, require_stop_length=not replay)
         if replay:
             result = net.flowloss.cfm(**flow, reduction='details', **shared)
             return dict(result, counts=counts, target=flow['target'])
