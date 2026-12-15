@@ -1,0 +1,697 @@
+{
+  "first_step_pcm_rate_sha256": {
+    "step0001_p0_g0_HSK1-1_Q06_U03_s1042.wav": "2a9446c5f31f57a4d67b7e040b58a5c3b82f29ceb1594e250ece8dbb33ecd053",
+    "step0001_p0_g1_HSK1-1_Q06_U03_s1043.wav": "a7931ed38a0726cf8a901b04bb112c3b29087ab7de3323821e166fffc6d5ff01"
+  },
+  "runs": {
+    "smoke_dit": {
+      "report": {
+        "algorithm": "loca",
+        "credit_assignment": "multireward_loca",
+        "reward_profile": "quality_first",
+        "std_mode": "robust_quality",
+        "mode": "dit_lora",
+        "replay_mode": "latent_replay",
+        "loss_reduction": "frame_mean",
+        "reward_scheduler": "quality_first",
+        "steps": 2,
+        "updates_applied": 2,
+        "policy_version": 2,
+        "old_policy_version": 0,
+        "param_deltas": {
+          "ar": 0.0,
+          "dit": 0.006671064225422912,
+          "head": 0.0,
+          "duration_head": 0.0,
+          "boundary_head": 0.0,
+          "stop_head": 0.0,
+          "other_head": 0.0,
+          "other": 0.0,
+          "total": 0.006671064225422912
+        },
+        "invariants": {
+          "reference_unchanged": true,
+          "frozen_unchanged": true,
+          "reference_no_grad": true
+        },
+        "peak_gpu_gb": null,
+        "eval_before": null,
+        "eval_after": null
+      },
+      "steps": [
+        {
+          "step": 1,
+          "cer": 0.0,
+          "duration_change": [
+            0.0,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.0,
+            "dit": 0.011056520039559528,
+            "head": 0.0,
+            "duration_head": 0.0,
+            "boundary_head": 0.0,
+            "stop_head": 0.0,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.011056520039559528
+          },
+          "loss": {
+            "loss": 0.024815183132886887,
+            "weighted_loss": 0.024815183132886887,
+            "kl_loss": 0.0,
+            "pred_mse": 0.31512483954429626,
+            "ref_mse": 0.31512483954429626,
+            "pos_active_ratio": 0.5074626803398132,
+            "neg_active_ratio": 0.49253731966018677,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.019708657637238503,
+            "valid_frames": 67.0
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.7611940503120422,
+            "advantage_sign_flip_rate": 0.0,
+            "local_gradient_difference": 3.695846680784598e-05,
+            "error_region_gradient_ratio": null,
+            "error_frames": 0,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0008967816829681396,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 14,
+                "paired": 14,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": -8.940696716308594e-08,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              }
+            },
+            "max_mean_conservation_err": 2.9802322387695312e-08
+          }
+        },
+        {
+          "step": 2,
+          "cer": 0.0,
+          "duration_change": [
+            0.16000000000000014,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.0,
+            "dit": 0.006051029641380619,
+            "head": 0.0,
+            "duration_head": 0.0,
+            "boundary_head": 0.0,
+            "stop_head": 0.0,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.006051029641380619
+          },
+          "loss": {
+            "loss": 0.011981919407844543,
+            "weighted_loss": 0.011981919407844543,
+            "kl_loss": 1.693101303601452e-08,
+            "pred_mse": 0.3163903057575226,
+            "ref_mse": 0.3163818120956421,
+            "pos_active_ratio": 0.5131579041481018,
+            "neg_active_ratio": 0.4868420958518982,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.029128218069672585,
+            "valid_frames": 76.0
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.6578947305679321,
+            "advantage_sign_flip_rate": 0.0,
+            "local_gradient_difference": 5.310066626407206e-05,
+            "error_region_gradient_ratio": 0.19658894836902618,
+            "error_frames": 11,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 18,
+                "paired": 18,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": -0.03131242096424103,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": -0.010402247309684753,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.035484425723552704,
+                "defects": 1,
+                "paired_defects": 1,
+                "improved_defects": 1,
+                "defect_change": 0.14193609356880188
+              }
+            },
+            "max_mean_conservation_err": 1.4901161193847656e-08
+          }
+        }
+      ],
+      "file_sha256": {
+        "step0001_p0_g0_HSK1-1_Q06_U03_s1042.wav": "1466fe81dee8b6adfdb99eed3d504aedcc9d8c0b5278d093c376b1e27c3a88bb",
+        "step0001_p0_g1_HSK1-1_Q06_U03_s1043.wav": "811a3c74bdec0f9c813781b77b0e46e7521df269804af2e08e35379f93658208"
+      }
+    },
+    "smoke_joint": {
+      "report": {
+        "algorithm": "loca",
+        "credit_assignment": "multireward_loca",
+        "reward_profile": "quality_first",
+        "std_mode": "robust_quality",
+        "mode": "ar_dit_lora",
+        "replay_mode": "latent_replay",
+        "loss_reduction": "frame_mean",
+        "reward_scheduler": "quality_first",
+        "steps": 2,
+        "updates_applied": 2,
+        "policy_version": 2,
+        "old_policy_version": 0,
+        "param_deltas": {
+          "ar": 0.007922899992180158,
+          "dit": 0.0065083080576936805,
+          "head": 0.0,
+          "duration_head": 0.0,
+          "boundary_head": 0.0,
+          "stop_head": 0.0,
+          "other_head": 0.0,
+          "other": 0.0,
+          "total": 0.010253312540829371
+        },
+        "invariants": {
+          "reference_unchanged": true,
+          "frozen_unchanged": true,
+          "reference_no_grad": true
+        },
+        "peak_gpu_gb": null,
+        "eval_before": null,
+        "eval_after": null
+      },
+      "steps": [
+        {
+          "step": 1,
+          "cer": 0.0,
+          "duration_change": [
+            0.0,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.010845905715030297,
+            "dit": 0.011279843438144237,
+            "head": 0.0,
+            "duration_head": 0.0,
+            "boundary_head": 0.0,
+            "stop_head": 0.0,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.01564827590402126
+          },
+          "loss": {
+            "loss": 0.024815183132886887,
+            "weighted_loss": 0.024815183132886887,
+            "kl_loss": 0.0,
+            "pred_mse": 0.31512483954429626,
+            "ref_mse": 0.31512483954429626,
+            "pos_active_ratio": 0.5074626803398132,
+            "neg_active_ratio": 0.49253731966018677,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.019708657637238503,
+            "valid_frames": 67.0
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.7611940503120422,
+            "advantage_sign_flip_rate": 0.0,
+            "local_gradient_difference": 3.695846680784598e-05,
+            "error_region_gradient_ratio": null,
+            "error_frames": 0,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.003069162368774414,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 14,
+                "paired": 14,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.010049745440483093,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": -4.470348358154297e-08,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              }
+            },
+            "max_mean_conservation_err": 2.9802322387695312e-08
+          }
+        },
+        {
+          "step": 2,
+          "cer": 0.0,
+          "duration_change": [
+            -0.08000000000000007,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.01676059110181787,
+            "dit": 0.01498341183474638,
+            "head": 0.0,
+            "duration_head": 0.0,
+            "boundary_head": 0.0,
+            "stop_head": 0.0,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.022481548974480254
+          },
+          "loss": {
+            "loss": 0.02659688889980316,
+            "weighted_loss": 0.026596887037158012,
+            "kl_loss": 6.370832750235422e-08,
+            "pred_mse": 0.3533056676387787,
+            "ref_mse": 0.353307843208313,
+            "pos_active_ratio": 0.5064935088157654,
+            "neg_active_ratio": 0.4935064911842346,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.004819999448955059,
+            "valid_frames": 77.0
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.6623376607894897,
+            "advantage_sign_flip_rate": 0.0,
+            "local_gradient_difference": 8.386292392970063e-06,
+            "error_region_gradient_ratio": null,
+            "error_frames": 0,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 18,
+                "paired": 18,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.006837666034698486,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0007126778364181519,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              }
+            },
+            "max_mean_conservation_err": 2.9802322387695312e-08
+          }
+        }
+      ],
+      "file_sha256": {
+        "step0001_p0_g0_HSK1-1_Q06_U03_s1042.wav": "1466fe81dee8b6adfdb99eed3d504aedcc9d8c0b5278d093c376b1e27c3a88bb",
+        "step0001_p0_g1_HSK1-1_Q06_U03_s1043.wav": "90e570c309c2d099b1e2234ac3a1765af97a082b5a9c4cea9886f32c09e33683"
+      }
+    },
+    "smoke_temporal": {
+      "report": {
+        "algorithm": "loca",
+        "credit_assignment": "multireward_loca",
+        "reward_profile": "quality_first",
+        "std_mode": "robust_quality",
+        "mode": "ar_dit_lora",
+        "replay_mode": "latent_replay",
+        "loss_reduction": "frame_mean",
+        "reward_scheduler": "quality_first",
+        "steps": 2,
+        "updates_applied": 2,
+        "policy_version": 2,
+        "old_policy_version": 0,
+        "param_deltas": {
+          "ar": 0.008535792134499759,
+          "dit": 0.006930195099837678,
+          "head": 0.0,
+          "duration_head": 0.00044738854084587146,
+          "boundary_head": 0.0004254094458552999,
+          "stop_head": 0.0005207570657567462,
+          "other_head": 0.0,
+          "other": 0.0,
+          "total": 0.011024503123036468
+        },
+        "invariants": {
+          "reference_unchanged": true,
+          "frozen_unchanged": true,
+          "reference_no_grad": true
+        },
+        "peak_gpu_gb": null,
+        "eval_before": null,
+        "eval_after": null
+      },
+      "steps": [
+        {
+          "step": 1,
+          "cer": 0.0,
+          "duration_change": [
+            0.0,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.015012399551091795,
+            "dit": 0.011279843438144237,
+            "head": 0.0,
+            "duration_head": 0.2379269220786315,
+            "boundary_head": 0.14335162562133902,
+            "stop_head": 0.0007016155242022249,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.27840978447372533
+          },
+          "loss": {
+            "loss": 0.03890105336904526,
+            "weighted_loss": 0.024815183132886887,
+            "kl_loss": 0.0,
+            "pred_mse": 0.31512483954429626,
+            "ref_mse": 0.31512483954429626,
+            "pos_active_ratio": 0.5074626803398132,
+            "neg_active_ratio": 0.49253731966018677,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.019708657637238503,
+            "valid_frames": 67.0,
+            "duration_loss": 0.012621918693184853,
+            "stop_loss": 0.0010543992975726724,
+            "boundary_loss": 0.6722115874290466,
+            "boundary_recordings": 1,
+            "duration_mae_patches": 9.401851654052734,
+            "auxiliary_loss": 0.01408587209880352,
+            "flow_rl_loss": 0.024815183132886887
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.7611940503120422,
+            "advantage_sign_flip_rate": 0.0,
+            "local_gradient_difference": 3.695846680784598e-05,
+            "error_region_gradient_ratio": null,
+            "error_frames": 0,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0005633533000946045,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 14,
+                "paired": 14,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.010049745440483093,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 4.470348358154297e-08,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              }
+            },
+            "max_mean_conservation_err": 2.9802322387695312e-08
+          }
+        },
+        {
+          "step": 2,
+          "cer": 0.0,
+          "duration_change": [
+            -0.08000000000000007,
+            0.0
+          ],
+          "gradients": {
+            "ar": 0.008143565414872612,
+            "dit": 0.0006173178756064214,
+            "head": 0.0,
+            "duration_head": 0.13108179791584404,
+            "boundary_head": 0.1362965521366517,
+            "stop_head": 0.0009604777769217721,
+            "other_head": 0.0,
+            "other": 0.0,
+            "total": 0.18927971134216948
+          },
+          "loss": {
+            "loss": 0.014106027781963348,
+            "weighted_loss": 0.0010763531317934394,
+            "kl_loss": 5.816230341793016e-08,
+            "pred_mse": 0.3467658758163452,
+            "ref_mse": 0.34676340222358704,
+            "pos_active_ratio": 0.48051947355270386,
+            "neg_active_ratio": 0.5194805264472961,
+            "pos_saturated_ratio": 0.0,
+            "neg_saturated_ratio": 0.0,
+            "delta_abs_mean": 0.01045503281056881,
+            "valid_frames": 77.0,
+            "duration_loss": 0.003831096226349473,
+            "stop_loss": 0.0010123747633770108,
+            "boundary_loss": 0.6413997411727905,
+            "boundary_recordings": 1,
+            "duration_mae_patches": 5.028736114501953,
+            "auxiliary_loss": 0.013029673136770725,
+            "flow_rl_loss": 0.0010763545287773013
+          },
+          "diagnostics": {
+            "local_activation_rate": 0.6623376607894897,
+            "advantage_sign_flip_rate": 0.2467532455921173,
+            "local_gradient_difference": 1.7845863112597726e-05,
+            "error_region_gradient_ratio": null,
+            "error_frames": 0,
+            "post_update_local_improvement": {
+              "content": {
+                "total": 18,
+                "paired": 18,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaker": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0034993886947631836,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "pause": {
+                "total": 16,
+                "paired": 16,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "naturalness": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": 0.0,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              },
+              "speaking_rate": {
+                "total": 4,
+                "paired": 4,
+                "missing": 0,
+                "mean_change": -0.07190026342868805,
+                "defects": 0,
+                "paired_defects": 0,
+                "improved_defects": 0,
+                "defect_change": null
+              }
+            },
+            "max_mean_conservation_err": 2.444721758365631e-09
+          }
+        }
+      ],
+      "file_sha256": {
+        "step0001_p0_g0_HSK1-1_Q06_U03_s1042.wav": "1466fe81dee8b6adfdb99eed3d504aedcc9d8c0b5278d093c376b1e27c3a88bb",
+        "step0001_p0_g1_HSK1-1_Q06_U03_s1043.wav": "7ec4f270709d46d0806d1cc228c0f2c738ca684ea3d14e5f4df697502af62c2a"
+      }
+    }
+  }
+}

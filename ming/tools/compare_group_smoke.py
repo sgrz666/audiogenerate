@@ -38,7 +38,7 @@ def inspect(folder):
             "max_steps",
         )
     ]
-    first_audio = {}
+    first_audio, file_hashes = {}, {}
     stats = []
     for step, record in enumerate(records, 1):
         check(record["updated"] and record["step"] == step and record["rollout_version"] == step - 1)
@@ -57,7 +57,12 @@ def inspect(folder):
         for g, seed in enumerate(trace["seeds"]):
             audio = folder / "rollouts" / f"step{step:04d}_p0_g{g}_{record['sample_ids'][0]}_s{seed}.wav"
             if step == 1:
-                first_audio[audio.name] = hashlib.sha256(audio.read_bytes()).hexdigest()
+                # Float WAV may have a timestamp in the PEAK chunk. Compare exact PCM + rate.
+                samples, sr = sf.read(audio, dtype="float64")
+                first_audio[audio.name] = hashlib.sha256(
+                    sr.to_bytes(4, "little") + samples.astype("<f8").tobytes()
+                ).hexdigest()
+                file_hashes[audio.name] = hashlib.sha256(audio.read_bytes()).hexdigest()
             pair = [sf.read(path) for path in (audio, audio.with_name("after_" + audio.name))]
             check(all(len(x) > 0 and np.isfinite(x).all() and np.std(x) > 1e-7 for x, _ in pair))
             duration_change.append(len(pair[1][0]) / pair[1][1] - len(pair[0][0]) / pair[0][1])
@@ -88,7 +93,7 @@ def inspect(folder):
                 },
             )
         )
-    return identity, first_audio, dict(report=report, steps=stats)
+    return identity, first_audio, dict(report=report, steps=stats, file_sha256=file_hashes)
 
 
 if __name__ == "__main__":
@@ -101,4 +106,6 @@ if __name__ == "__main__":
             control = (config, inputs)
         check(control == (config, inputs))
         experiments[name] = results
-    print(json.dumps(dict(first_step_sha256=control[1], runs=experiments), indent=2, allow_nan=False))
+    print(
+        json.dumps(dict(first_step_pcm_rate_sha256=control[1], runs=experiments), indent=2, allow_nan=False)
+    )
