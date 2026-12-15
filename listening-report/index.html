@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>语音实验档案 · Ming HSK</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="report.js"></script>
+</head>
+<body>
+  <a class="skip" href="#listen">跳到试听</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>语音实验档案</a>
+      <nav aria-label="页面目录"><a href="#listen">配对试听</a><a href="#matrix">结果与配置</a><a href="#engineering">工程验证</a><a href="#history">历史实验</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Ming 0.5B <span></span> HSK 听力</p>
+        <h1 id="title">同一句话，<br class="hero-break">听训练前后</h1>
+        <p class="intro">以 HSK 听力的 A 音色为参考，逐句对照零样本克隆、SFT 和在线强化学习。每条录音保留原始 WAV。</p>
+        <div class="hero-actions"><a class="action" href="#listen">开始试听 <span aria-hidden="true">↓</span></a><a href="#matrix">查看实验配置</a></div>
+      </div>
+      <aside class="note" aria-labelledby="finding">
+        <p class="eyebrow">本轮结果</p>
+        <h2 id="finding">识别错误少了一个字，RL 后持平。</h2>
+        <p>Base 有 3 个字符错误，SFT 降到 2 个。六组 RL 都是 2 个。GROW 的训练用声纹指标有提升，独立 CAM++ 复测的区间仍跨过零。</p>
+        <div class="sample-size"><span>14 句配对</span><span>296 字符</span><span>固定 seed 71</span></div>
+      </aside>
+    </section>
+
+    <section id="listen" class="section">
+      <div class="section-heading"><div><p class="eyebrow">最新一轮</p><h2>配对试听</h2></div><p>14 句 × 12 个版本，含 8 条同句真人录音</p></div>
+      <div class="reference">
+        <div><p class="eyebrow">克隆参考 · 音色 A</p><p>不好意思，房间有点乱，我昨天刚搬过来，还没来得及收拾。</p><span class="meta">HSK4-1_Q01_U03 · 所有最新组共用</span></div>
+        <audio controls preload="none" src="../wyr/audio/references/HSK4-1_Q01_U03.wav" aria-label="播放 A 音色克隆参考"></audio>
+      </div>
+      <div id="latest-listen"></div>
+    </section>
+
+    <section id="matrix" class="section">
+      <div class="section-heading"><div><p class="eyebrow">最新一轮</p><h2>结果与配置</h2></div><p>E0–E7 和 4 组消融</p></div>
+      <p>训练池 36 句。评测含 8 条按试卷留出的句子和 6 条编写难句。RL 均从 A_best 起步，使用 DiT LoRA（rank 8、alpha 16、524,288 参数），学习率 1e−5。E2–E6 每组 32 条 rollout，E7 为 36 条，消融各 16 条。</p>
+      <div id="latest-table"></div>
+      <p class="fine">Micro CER 按总字符计算。ERes2Net 是训练用声纹，CAM++ 是独立复测，Ming 的原生条件提取另用基座目录中的 CAM++。Distill-MOS 为机器估计。数字准确率分母为 4 句，全部通过。各组均正常停止，自动严重错误为 0。多音字指标缺失率 100%，人工盲听和大规模训练尚无结果。</p>
+      <details><summary>逐组配置、训练日志和原始结果</summary><div id="latest-configs" class="details-body"></div></details>
+      <details><summary>相对基线的配对 95% 置信区间</summary><div class="details-body" id="intervals"></div></details>
+      <div class="sources"><a href="evidence/latest/work/docs/rl/EXPERIMENTS.md">原始实验报告</a><a href="evidence/latest/work/docs/rl/REWARD_DESIGN.md">奖励设计</a><a href="evidence/latest/datasets/hsk_a/split_audit.json">试卷划分核验</a><a href="evidence/latest/runs/rl/comparison_e0_e7.json">完整配对结果</a></div>
+    </section>
+
+    <section id="engineering" class="section">
+      <div class="section-heading"><div><p class="eyebrow">最新一轮</p><h2>工程验证</h2></div><p>官方 SFT 回归 · 参数范围 · 续训与导出</p></div>
+      <p>RTX 6000D，PyTorch 2.8.0+cu128。官方 SFT 的两条训练录音、AR LoRA、seed 42 和一步 AdamW 回归得到相同日志。Loss 0.530670，Flow loss 0.521964，Stop loss 0.870628，梯度范数 0.143084。</p>
+      <p>历史 4×4 复现中，16 条训练候选 CER 均为 0。独立 CAM++ 留出结果由 0.8079 到 0.8098（3 句 × 2 种子）。AR + DiT 从第 1 步续到第 2 步，与不中断运行的参数最大绝对差小于 1e−5。NFT 恢复至第 5 步时，当前与旧策略版本均为 5。</p>
+      <div class="reference compact"><div><strong>合并导出后的原生推理</strong><p class="meta">AR + DiT LoRA · 2.72 秒 WAV</p></div><audio controls preload="none" aria-label="合并导出原生推理试听" src="evidence/latest/runs/rl/exported_ar_dit_lora/native_infer_check.wav"></audio></div>
+      <div id="engineering-content"></div>
+      <div class="sources"><a href="evidence/latest/runs/recheck.G5fIiXGs/config.yaml">SFT 回归配置</a><a href="evidence/latest/runs/original/train.jsonl">原版日志</a><a href="evidence/latest/runs/regression/train.jsonl">重构后日志</a><a href="evidence/latest/work/docs/rl/STATUS.md">验收记录</a></div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="section-heading"><div><h2>历史实验</h2></div><p>按各轮自己的评测集和编号查看</p></div>
+      <article class="history-block" id="exam">
+        <h3>Exam-v1 · A/B/C 听力后训练</h3>
+        <p>各组评测 216 条，含 P1 的 180 条及 36 条独立困难句。P1 中 20 个文本编号与既有 SFT 规范化文本重合，另列排除同题及同源后的 87 条子集。E2 试读 1,050 个训练文本，2,100 条候选经筛选保留 723 条，训练 67 步。</p>
+        <p>从旧实验的实际落盘结果重算了 E0–E6。困难集 CER 由 Base 的 9.91% 降到 A/B/C SFT 的 1.64%。拒绝采样 SFT 升到 28.51%，其余在线组的逐组结果见下表。</p>
+        <div id="exam-results"></div>
+        <details><summary>组别配置与完整逐句记录</summary><div class="details-body" id="exam-configs"></div></details>
+        <details><summary>打开历史配对试听 · 36 道难句和 3 条 P1 对照</summary><div class="details-body"><p class="fine">克隆参考随 A/B/C 角色变化。试听覆盖这 39 个文本的全部 7 组；完整 216 条逐句结果在上方证据中。编写难句没有同句真人 GT。</p><div id="exam-refs"></div><div id="exam-listen"></div></div></details>
+        <div class="sources"><a href="evidence/exam-v1/README.md">历史实验说明</a><a href="evidence/exam-v1/inputs/data_report.json">原始数据口径</a><a href="evidence/exam-v1/sft_comparison.json">E0–E2 配对统计</a></div>
+      </article>
+
+      <article class="history-block" id="sft">
+        <h3>Ming 0.5B 与 Tiny · 音色克隆 SFT</h3>
+        <p>0.5B 的 A/B/C 验证覆盖 8 题、3 个种子及两种参考边界。CFG 2、σ 0.25、temperature 0，解码上限 1,000；机器转写完整 139/144，末三字完整 144/144，目标 ERes2Net 均值 0.598。</p>
+        <p>Tiny 对照仅更新声学输出投影、输出投影加 rank-8 条件残差，每种 1,056 个样本步。四套各 18 条人工盲听的可直接采用数为 Tiny LoRA 17、Tiny Base 18、Tiny SFT 18、Ming 0.5B 对照 14。</p>
+        <div id="sft-references" class="grid"></div>
+        <details><summary>同句克隆样例 · Tiny 与 Ming 0.5B</summary>
+          <div class="details-body"><p>银行旁边的展览馆不要求预约，但团体参观要提前登记。</p><div id="sft-clones" class="grid"></div></div>
+        </details>
+        <div class="sources"><a href="../wyr/index.html">打开 SFT 试听页 · 407 条录音和 A/B/C GT</a><a href="../wyr/README.md">配置与人工听评记录</a></div>
+      </article>
+
+      <article class="history-block"><h3>早期试跑 · 仅更新声学输出投影</h3><div id="legacy-content"></div></article>
+
+      <article class="history-block">
+        <h3>P0–P3 · 多模型零样本与可控性</h3>
+        <p>P0 为 10 条短句冒烟，P1 为 48 条 HSK 真题和 12 条发音专项，均用三种克隆音色。P2 测语速、停顿、语气、情绪和读音控制。P2b 修正标点停顿与拼音标注，P2plus 比较 IndexTTS 与 VoxCPM2 的后续控制设置。P3 重复生成，检查同题波动。</p>
+        <p>停顿 v2 中 FireRed Base 的逗号对照中位增加 0.38 秒，9/9 组为正；Instruct 为 0.48 秒，7/9 组为正。IndexTTS 原生情绪的留一分类准确率 58.33%。各版本的门槛、无接口情况和评分详见原报告。</p>
+        <div id="baseline-metrics"></div>
+        <details><summary>P2plus · 语速对照和 6 条同句 GT</summary><div id="plus-content" class="details-body"></div></details>
+        <details><summary>P3 · 重复采样的语速波动</summary><div id="repeat-content" class="details-body"></div></details>
+        <details><summary>零样本参考录音、各批次配置和试听</summary><div id="baseline-content" class="details-body"></div></details>
+        <div class="sources"><a href="../RESULTS.md">P0 / P1 结果</a><a href="../CONTROL.md">控制配置</a><a href="../RESULTS_P2.md">P2 v2 报告</a><a href="../results/P2plus/summary.json">P2plus 汇总</a><a href="../P2_听评包/index.html">P2 人工评听包</a></div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="#top">回到页首 ↑</a></footer>
+  <noscript><p class="wrap">启用 JavaScript 后可切换样本和查看汇总表。</p></noscript>
+</body>
+</html>

@@ -2,6 +2,7 @@ from collections import defaultdict
 from pathlib import Path
 import json
 import os
+from statistics import mean, pstdev
 from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parent
@@ -166,6 +167,9 @@ def exam_data():
             totals[key] = dict(count=len(scores), cer=edits / chars, deletions=sum(s["deletions"] for s in scores),
                                severe=sum(s["severe"] for s in scores), edits=edits, chars=chars)
         report = read(directory / "report.json")
+        train_dir = STUDY / "training" / code
+        train_report = train_dir / "training_report.json"
+        train_config = train_dir / "config.json"
         assert abs(report["micro_cer"] - totals["all"]["cer"]) < 1e-10
         for row in records:
             score = row["score"]
@@ -175,6 +179,8 @@ def exam_data():
                     seed=row["seed"], sec=row["seconds"], transcript=score["transcript"],
                     cer=score["cer"], sim=score.get("sim_cosine"), mos=score.get("mos")))
         arms.append(dict(code=code, title=title, result=totals, report=report,
+                         training=read(train_report) if train_report.is_file() else {},
+                         trainingConfig=read(train_config) if train_config.is_file() else {},
                          info=read(directory / "config.json"), evidence=links(directory, [
                              ("评测配置", "config.json"), ("完整逐条评测", "utterances.jsonl"),
                              ("汇总报告", "report.json")]) + links(STUDY / "training" / code, [
@@ -184,8 +190,7 @@ def exam_data():
     assert all(len(c["tracks"]) == len(arms) for c in playable)
     assert len(playable) == 39
     assert len(refs) == 3 and all(r["src"] for r in refs.values())
-    return dict(experiments=arms, references=list(refs.values()), cases=playable,
-                example=audio(ROOT / "experiments/ming_hsk_rl/evidence/exam-v1/E2-A-seed17.wav"))
+    return dict(experiments=arms, references=list(refs.values()), cases=playable)
 
 
 def legacy_data():
@@ -212,6 +217,7 @@ def legacy_data():
 
 def baseline_data():
     result = {}
+    repeats = []
     local_wav = {}
     for dir in (ROOT / "整理汇报/音频", ROOT / "audio"):
         for p in dir.rglob("*.wav"):
@@ -225,6 +231,7 @@ def baseline_data():
                 continue
             evaluated = rows(p)
             clips = []
+            repeat_cpm = defaultdict(list)
             for r in evaluated:
                 reference = str(r.get("out_wav") or r.get("wav") or "")
                 if "/audio/" in reference:
@@ -232,11 +239,35 @@ def baseline_data():
                     if key in local_wav:
                         clips.append(dict(label=f"{r.get('voice_id', '')} · {r.get('text_id', r.get('item_id', ''))}",
                                           transcript=r.get("text"), src=url(local_wav[key]), seed=r.get("seed"),
-                                          sec=r.get("duration_s")))
+                                          sec=r.get("duration_s", r.get("dur_s"))))
+                if dir.name == "P3" and r.get("status") == "ok":
+                    repeat_cpm[(r["text_id"], r["voice_id"])].append(r["chars_per_min"])
+            if repeat_cpm:
+                valid = [v for v in repeat_cpm.values() if len(v) > 1]
+                repeats.append(dict(id=p.stem, groups=len(valid), draws=sum(map(len, valid)),
+                                    avgStd=mean(pstdev(v) for v in valid)))
             groups.append(dict(id=p.stem, rows=len(evaluated), ok=sum(r.get("status") == "ok" for r in evaluated),
                                clips=clips, evidence=url(p)))
         result[dir.name] = groups
-    return dict(phases=result, metrics={phase: read(ROOT / "results" / f"metrics_{phase}.json")
+    plus = read(ROOT / "results/P2plus/summary.json")
+    plus_cases = {}
+    for r in plus["manifest"]:
+        def waveform(key):
+            return audio(local_wav[tuple(r[key].split("/audio/", 1)[1].split("/"))])
+        plus_cases[r["level"]] = dict(id=r["target_sample_id"], text=r["target_text"],
+                                     gt=waveform("target_gt_wav"), tracks=[
+                                         dict(label=f"克隆参考 · {r['ref_sample_id']}", src=waveform("ref_wav"),
+                                              transcript=r["ref_text"])])
+    for p in sorted((ROOT / "results/P2plus").glob("*.jsonl")):
+        if p.name.endswith(".eval.jsonl"):
+            continue
+        for r in rows(p):
+            if r.get("sub") == "baseline" and r.get("status") == "ok":
+                key = tuple(r["out_wav"].split("/audio/", 1)[1].split("/"))
+                plus_cases[r["level"]]["tracks"].append(dict(label=f"{p.stem} · 默认语速",
+                    src=audio(local_wav[key]), sec=r.get("dur_s"), seed=r.get("seed")))
+    return dict(phases=result, repeats=repeats, plusCases=list(plus_cases.values()),
+                plusRate=plus["02_rate"], metrics={phase: read(ROOT / "results" / f"metrics_{phase}.json")
                                         for phase in ("P0", "P1")},
                 refs=[dict(label=p.stem, src=audio(p)) for p in sorted((ROOT / "refs").glob("*.wav"))])
 
