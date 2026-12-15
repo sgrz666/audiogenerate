@@ -1,0 +1,122 @@
+{
+  "manifest_sha256": "36ea1385663d847ff6557655771dba650beaaeda63fff6a784c86eeb8a18cbb9",
+  "reference_id": "HSK4-1_Q01_U03",
+  "reference_wav": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/experimental_adaptation_native/audio/HSK4-1_Q01_U03.wav",
+  "reference_sha256": "2ba234c212822ace5447dea81e3e53bc54041349d0d9a3667b863447aa5fb0a3",
+  "overlaps": {
+    "pilot_train_vs_pilot_val": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "exam_key": 0,
+      "original_sha256": 0,
+      "near_duplicate_bigram_085": 0
+    },
+    "pilot_train_vs_pilot_hard": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "exam_key": 0,
+      "original_sha256": 0,
+      "near_duplicate_bigram_085": 0
+    },
+    "pilot_train_vs_test_pool": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "exam_key": 0,
+      "original_sha256": 0,
+      "near_duplicate_bigram_085": 0
+    },
+    "legacy_train_vs_legacy_val": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "exam_key": 0,
+      "original_sha256": 0,
+      "near_duplicate_bigram_085": 0
+    }
+  },
+  "splits": {
+    "smoke_train": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/smoke_train.jsonl",
+      "rows": 2,
+      "sha256": "0fddd88e168d8c59303b4c229d6e3fcce2fc35de5d92582d5510608b3d5a3582",
+      "exams": [
+        "HSK1-1",
+        "HSK1-3"
+      ]
+    },
+    "hard_smoke_train": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/hard_smoke_train.jsonl",
+      "rows": 4,
+      "sha256": "f59ad06be098c010fc735fdb69005c3a92938686cdfa7bf0de03d9f88cd53f59",
+      "exams": [
+        "HSK6-1",
+        "HSK6-2"
+      ]
+    },
+    "legacy_4x4_train": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/legacy_4x4_train.jsonl",
+      "rows": 4,
+      "sha256": "7b407c58030ef42c5fb59f420ef9abfa737e3003f641934155c35fab1e49fc85",
+      "exams": [
+        "HSK1-1",
+        "HSK1-3",
+        "HSK1-5"
+      ]
+    },
+    "legacy_3_val": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/legacy_3_val.jsonl",
+      "rows": 3,
+      "sha256": "e4250e737d8d116cb8ad96b31794ddd142049617b31f8b0b86a60e65f20e6274",
+      "exams": [
+        "HSK1-2",
+        "HSK2-2",
+        "HSK3-5"
+      ]
+    },
+    "pilot_train": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_train.jsonl",
+      "rows": 36,
+      "sha256": "2dc0a807376c40a907200432935d9bd482e4a700d6bef30127f1b01e69a3284c",
+      "exams": [
+        "HSK4-2",
+        "HSK4-5",
+        "HSK4-outline",
+        "HSK5-1",
+        "HSK5-3",
+        "HSK5-4",
+        "HSK5-5",
+        "HSK6-1",
+        "HSK6-2",
+        "HSK6-3",
+        "HSK6-outline"
+      ]
+    },
+    "pilot_val": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_val.jsonl",
+      "rows": 8,
+      "sha256": "35fb1e3c89817f0290a614bb87762454312276f1a9867b3cd888c85fec5f9843",
+      "exams": [
+        "HSK3-5",
+        "HSK4-3",
+        "HSK5-outline",
+        "HSK6-5"
+      ]
+    },
+    "pilot_hard": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_hard.jsonl",
+      "rows": 12,
+      "sha256": "c9645abd80d37fe50c9853810f9976a9c56f74f829c5159afdec1cc3755691a2",
+      "exams": []
+    },
+    "pilot_eval": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/pilot_eval.jsonl",
+      "rows": 14,
+      "sha256": "3ae49772f579d27c3f119f311442c26b8aa5dc432680ee01cdc500c032e98ca7",
+      "exams": [
+        "HSK3-5",
+        "HSK4-3",
+        "HSK5-outline",
+        "HSK6-5"
+      ]
+    }
+  }
+}

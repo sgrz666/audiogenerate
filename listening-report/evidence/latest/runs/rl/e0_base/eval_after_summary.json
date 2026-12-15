@@ -1,0 +1,22 @@
+{
+  "clips": 14,
+  "micro_cer": 0.010135135135135136,
+  "macro_cer": 0.011705685618729098,
+  "eres2net_sim": 0.8215402052158863,
+  "campplus_sim": 0.8277924249487446,
+  "overall_cpm": 186.46199602957884,
+  "active_cpm": 195.31236821539866,
+  "pause_score": 0.9696937114342964,
+  "naturalness_mos": 4.051001650946481,
+  "number_accuracy": 1.0,
+  "number_cases": 4,
+  "polyphone_missing_rate": 1.0,
+  "stop_rate": 1.0,
+  "severe_rate": 0.0,
+  "mean_duration_s": 7.068571428571429,
+  "mean_rtf": 0.8385585556606764,
+  "substitutions": 2,
+  "deletions": 0,
+  "insertions": 1,
+  "characters": 296
+}

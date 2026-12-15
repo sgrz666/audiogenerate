@@ -1,0 +1,7 @@
+max_steps: 1
+mode: lora
+model_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b
+output_dir: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/runs/recheck.G5fIiXGs/run
+train_data: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/smoke.jsonl
+train_heads: []
+warmup_steps: 0

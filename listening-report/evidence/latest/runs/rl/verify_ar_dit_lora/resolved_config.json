@@ -1,0 +1,108 @@
+{
+  "training_mode": "rl",
+  "rl_algorithm": "grow",
+  "credit_assignment": "sentence",
+  "reward_scheduler": "static",
+  "replay_mode": "latent_replay",
+  "loss_reduction": "frame_mean",
+  "std_mode": "grow_official",
+  "rm_method": "grpo",
+  "rm_alpha": 0.1,
+  "init_adapter_path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt",
+  "eval_data": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/legacy_3_val.jsonl",
+  "eval_seeds": [
+    71
+  ],
+  "default_prompt_wav": null,
+  "default_prompt_text": null,
+  "default_reference_id": null,
+  "prompts_per_step": 1,
+  "seed": 42,
+  "epochs": 1,
+  "max_steps": 2,
+  "learning_rate": 1e-05,
+  "min_learning_rate": 1e-06,
+  "warmup_steps": 0,
+  "weight_decay": 0.0,
+  "gradient_clip": 1.0,
+  "gradient_checkpointing": false,
+  "save_every_steps": 1,
+  "keep_last_checkpoints": 0,
+  "log_every_steps": 1,
+  "save_rollout_audio": true,
+  "use_vad": true,
+  "use_mos": false,
+  "skip_eval": false,
+  "eval_with_campplus": true,
+  "verify_step0_equivalence": true,
+  "verify_replay_consistency": true,
+  "reward_root": null,
+  "default_target_cpm": 225.0,
+  "model_path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b",
+  "train_data": [
+    "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/datasets/hsk_a/hard_smoke_train.jsonl"
+  ],
+  "output_dir": "/data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/runs/rl/verify_ar_dit_lora",
+  "rollout": {
+    "group_size": 2,
+    "flow_steps": 10,
+    "max_decode_steps": 220,
+    "cfg": 2.0,
+    "sigma": 0.25,
+    "temperature": 0.0,
+    "prompt_seed": 17
+  },
+  "trainable": {
+    "mode": "ar_dit_lora",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "ar_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "freeze_unused_heads": false
+  },
+  "reward": {
+    "cer": 0.7,
+    "speaker": 0.3,
+    "speaking_rate": 0.0,
+    "phoneme": 0.0,
+    "prosody": 0.0,
+    "naturalness": 0.0,
+    "number": 0.0
+  },
+  "grow": {
+    "beta": 0.025
+  },
+  "std_floors": {
+    "cer": 0.05,
+    "speaker": 0.02
+  },
+  "loca": {
+    "alpha": 0.2,
+    "m_plus": 0.1,
+    "m_minus": 0.1,
+    "rho": 0.5,
+    "beta": 0.025,
+    "use_local_credit": false,
+    "use_thresholds": false,
+    "timing_confidence": 0.35
+  },
+  "nft": {
+    "nft_beta": 0.5,
+    "kl_beta": 0.001,
+    "adv_clip_max": 5.0,
+    "adv_mode": "all",
+    "decay_type": 1,
+    "weight_eps": 1e-05,
+    "use_ema": false,
+    "ema_decay": 0.995
+  },
+  "scheduler": {
+    "joyai_switch_step": 200,
+    "joyai_normalize": true,
+    "hsk_stage_steps": null
+  }
+}

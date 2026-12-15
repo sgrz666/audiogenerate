@@ -1,0 +1,15 @@
+{
+  "checkpoint_path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt",
+  "checkpoint_sha256": "9be91bfd14278372dfd78457c0d13a96f096fd1bd17cbbdc06bf0f1cf1012a4b",
+  "merged_lora_layers": 96,
+  "copied_direct_tensors": 245,
+  "total_keys": 437,
+  "total_elements": 206114370,
+  "sft_progress": {
+    "step": 480,
+    "epoch": 9,
+    "next_batch": 45,
+    "world_size": 1,
+    "target_steps": 483
+  }
+}

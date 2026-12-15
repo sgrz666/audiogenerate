@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "seed": 20261113,
+  "normalized_text": "NFKC, casefold, alphanumeric",
+  "near_text_minimum_chars": 12,
+  "near_text_bigram_jaccard": 0.85,
+  "sources": {
+    "p1_run_texts": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/texts/all.jsonl",
+      "sha256": "e6ed574337644daa42da96eccba6e94fee30adc0d2838c365979b9df4b26b8f3"
+    },
+    "p1_csv": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/texts/p1.csv",
+      "sha256": "db0ac40314911611cb2e3e4341e7edaa591d6c6d9e30589c02ddfd5447aeeee2"
+    },
+    "p1_refs": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/refs.json",
+      "sha256": "02459469fb16576d1e1b249d73530f1402b9aa2feae94417251589f2ef9f4b06"
+    },
+    "native_manifest": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/experimental_adaptation_native/manifest.jsonl",
+      "sha256": "36ea1385663d847ff6557655771dba650beaaeda63fff6a784c86eeb8a18cbb9"
+    },
+    "hsk_audit_manifest": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/manifest.jsonl",
+      "sha256": "40ca18064ad4b0f5698ef5fbde30999ba431892c552e3a9150779eea930f1d17"
+    },
+    "native_split_protocol": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/research/experimental_adaptation_20261113/protocol.json",
+      "sha256": "ef8e7a755740ccd37c8fc7fbc842abb16a1cb88fae3eed0e2280ee5c85856d53"
+    },
+    "hard_bank": {
+      "path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/exam_rl/hard_cases.json",
+      "sha256": "2ccb67b09771554538253d678ccd05fd947997378eb4290f5928e5fdc47210b5"
+    }
+  },
+  "original_waveform_hashes_verified": true,
+  "archived_native_split_counts": {
+    "test": 57,
+    "train": 1059,
+    "validation": 60
+  },
+  "new_split_intersections": {
+    "train_dev": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    },
+    "train_benchmark": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    },
+    "train_hard": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    },
+    "dev_benchmark": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    },
+    "dev_hard": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    },
+    "benchmark_hard": {
+      "normalized_text": 0,
+      "question_key": 0,
+      "original_sha256": 0
+    }
+  },
+  "historical_p1_overlap_by_text_id": {
+    "exact_text_sample_ids": 18,
+    "normalized_text_sample_ids": 20,
+    "same_source_sample_ids": 18,
+    "same_question_sample_ids": 31,
+    "same_waveform_sample_ids": 18
+  },
+  "historical_p1_reference_overlap": {
+    "MALE": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [],
+      "same_waveform_sample_ids": []
+    },
+    "FEMALE": {
+      "exact_text_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "normalized_text_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "same_waveform_sample_ids": []
+    },
+    "NARRATOR": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [],
+      "same_waveform_sample_ids": []
+    }
+  },
+  "exam_partitions": {
+    "HSK1-4": "test",
+    "HSK1-2": "validation",
+    "HSK1-5": "train",
+    "HSK1-3": "train",
+    "HSK1-1": "train",
+    "HSK1-outline": "train",
+    "HSK2-1": "test",
+    "HSK2-2": "validation",
+    "HSK2-5": "train",
+    "HSK2-3": "train",
+    "HSK2-outline": "train",
+    "HSK2-4": "train",
+    "HSK3-outline": "test",
+    "HSK3-5": "validation",
+    "HSK3-4": "train",
+    "HSK3-1": "train",
+    "HSK3-3": "train",
+    "HSK3-2": "train",
+    "HSK4-4": "test",
+    "HSK4-3": "validation",
+    "HSK4-5": "train",
+    "HSK4-outline": "train",
+    "HSK4-2": "train",
+    "HSK4-1": "train",
+    "HSK5-2": "test",
+    "HSK5-outline": "validation",
+    "HSK5-4": "train",
+    "HSK5-1": "train",
+    "HSK5-3": "train",
+    "HSK5-5": "train",
+    "HSK6-4": "test",
+    "HSK6-5": "validation",
+    "HSK6-outline": "train",
+    "HSK6-3": "train",
+    "HSK6-2": "train",
+    "HSK6-1": "train"
+  },
+  "manifests": {
+    "train": {
+      "sha256": "e5d7813640f5bcae23c6aadc9a485446678388c6123b0b54fb42a9e0e79227d6",
+      "rows": 1200,
+      "normalized_texts": 1200,
+      "roles": {
+        "A": 570,
+        "C": 361,
+        "B": 269
+      },
+      "sources": {
+        "native_adaptation": 736,
+        "hsk_audit": 464
+      },
+      "pace_basis": {
+        "recorded_speech_span": 1200
+      }
+    },
+    "sft_train": {
+      "sha256": "40276e62e9149b2c12a2ade9550afc16176a167287e0e25fb5784ebd4a84665e",
+      "rows": 736,
+      "normalized_texts": 736,
+      "roles": {
+        "A": 464,
+        "C": 186,
+        "B": 86
+      },
+      "sources": {
+        "native_adaptation": 736
+      },
+      "pace_basis": {
+        "recorded_speech_span": 736
+      }
+    },
+    "dev": {
+      "sha256": "4dda3eb664b2d79b4a0d7a742a2a14c0726f75cdc2c02bbaa1f9f3833b038ecc",
+      "rows": 30,
+      "normalized_texts": 30,
+      "roles": {
+        "B": 11,
+        "C": 9,
+        "A": 10
+      },
+      "sources": {
+        "native_adaptation": 30
+      },
+      "pace_basis": {
+        "recorded_speech_span": 30
+      }
+    },
+    "benchmark": {
+      "sha256": "c7aaac013eecd31660019649157506664cb7d0f1c4ab58f78671a7167af567d1",
+      "rows": 180,
+      "normalized_texts": 59,
+      "roles": {
+        "A": 60,
+        "B": 60,
+        "C": 60
+      },
+      "sources": {
+        "p1_historical": 180
+      },
+      "pace_basis": {
+        "recorded_speech_span": 144,
+        "benchmark_corpus_median": 36
+      }
+    },
+    "benchmark_clean": {
+      "sha256": "d40d7ec41f90d8ba068b03e2f26c2ad2233f32dab7e1e3edf8543171324526dc",
+      "rows": 87,
+      "normalized_texts": 29,
+      "roles": {
+        "A": 29,
+        "B": 29,
+        "C": 29
+      },
+      "sources": {
+        "p1_historical": 87
+      },
+      "pace_basis": {
+        "recorded_speech_span": 51,
+        "benchmark_corpus_median": 36
+      }
+    },
+    "hard": {
+      "sha256": "4743bdbd43a3ea91eea7fb653bfe13e64302c9683192d2efea0aa58d6e932d96",
+      "rows": 36,
+      "normalized_texts": 36,
+      "roles": {
+        "C": 12,
+        "A": 12,
+        "B": 12
+      },
+      "sources": {
+        "authored_hard_cases": 36
+      },
+      "pace_basis": {
+        "manual_exam_target": 36
+      }
+    },
+    "eval": {
+      "sha256": "3d809a7358aead240e1a83257b42206206adaea48067b79faecb0f2dbe21bb5d",
+      "rows": 216,
+      "normalized_texts": 95,
+      "roles": {
+        "A": 72,
+        "B": 72,
+        "C": 72
+      },
+      "sources": {
+        "p1_historical": 180,
+        "authored_hard_cases": 36
+      },
+      "pace_basis": {
+        "recorded_speech_span": 144,
+        "benchmark_corpus_median": 36,
+        "manual_exam_target": 36
+      }
+    }
+  },
+  "references_sha256": "c1ae751fd61913f18747b7a6d03f4ecc583789398a71f74c841867dbfacb1902"
+}

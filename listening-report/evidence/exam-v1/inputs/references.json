@@ -1,0 +1,189 @@
+{
+  "HSK5-1_Q17_U03": {
+    "id": "HSK5-1_Q17_U03",
+    "voice_id": "MALE",
+    "role": "A",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/MALE_HSK5-1_Q17_U03.wav",
+    "text": "这儿夏天就是这样不过雷震雨来得快去得也快一会儿就停了",
+    "sha256": "3b07f28479a562f5940861511c71ff013cd1670992aafdf94bcce077e9d9b76a",
+    "set": "p1_original",
+    "source": {
+      "voice_id": "MALE",
+      "speaker_label": "男播音",
+      "ref_wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/MALE_HSK5-1_Q17_U03.wav",
+      "ref_sample_id": "HSK5-1_Q17_U03",
+      "ref_exam_key": "HSK5-1",
+      "ref_level": 5,
+      "ref_text": "这儿夏天就是这样不过雷震雨来得快去得也快一会儿就停了",
+      "ref_duration_s": 7.179,
+      "ref_speaker_similarity": 0.8348,
+      "ref_assignment_status": "needs_review",
+      "ref_text_review_status": "automatic_unproofread",
+      "anchor_sample_id": "HSK4-1_Q01_U03",
+      "anchor_status": "user_confirmed",
+      "n_candidates": 481,
+      "identity_caveat": "说话人身份仅由 3 条 user_confirmed 锚点 + 嵌入相似度推定，跨试卷是否为同一真人尚未人工确认"
+    },
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [],
+      "same_waveform_sample_ids": []
+    }
+  },
+  "HSK3-1_Q40_U09": {
+    "id": "HSK3-1_Q40_U09",
+    "voice_id": "FEMALE",
+    "role": "B",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/FEMALE_HSK3-1_Q40_U09.wav",
+    "text": "我不小心把护照忘在出租车上了,那位司机给我送了回来。",
+    "sha256": "17ceb7c22a0a7624df5b9d1106b29bb9e634176dc366ef680dedfedcfa5d1421",
+    "set": "p1_original",
+    "source": {
+      "voice_id": "FEMALE",
+      "speaker_label": "女播音",
+      "ref_wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/FEMALE_HSK3-1_Q40_U09.wav",
+      "ref_sample_id": "HSK3-1_Q40_U09",
+      "ref_exam_key": "HSK3-1",
+      "ref_level": 3,
+      "ref_text": "我不小心把护照忘在出租车上了,那位司机给我送了回来。",
+      "ref_duration_s": 7.128,
+      "ref_speaker_similarity": 0.834,
+      "ref_assignment_status": "automatic",
+      "ref_text_review_status": "automatic_unproofread",
+      "anchor_sample_id": "HSK4-1_Q09_U03",
+      "anchor_status": "user_confirmed",
+      "n_candidates": 331,
+      "identity_caveat": "说话人身份仅由 3 条 user_confirmed 锚点 + 嵌入相似度推定，跨试卷是否为同一真人尚未人工确认"
+    },
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "normalized_text_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [
+        "HSK3-1_Q40_U04"
+      ],
+      "same_waveform_sample_ids": []
+    }
+  },
+  "HSK4-2_Q44_U01": {
+    "id": "HSK4-2_Q44_U01",
+    "voice_id": "NARRATOR",
+    "role": "C",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/NARRATOR_HSK4-2_Q44_U01.wav",
+    "text": "第四十四到四十五题是根据下面一段话。",
+    "sha256": "a0e0e10157af7bb527a277d78d6d66612ee049cfffc633dca62b255b79adfcfa",
+    "set": "p1_original",
+    "source": {
+      "voice_id": "NARRATOR",
+      "speaker_label": "旁白",
+      "ref_wav": "/data/shangguanrz/projectsss/speakgenerate/experiments/model-test/refs/NARRATOR_HSK4-2_Q44_U01.wav",
+      "ref_sample_id": "HSK4-2_Q44_U01",
+      "ref_exam_key": "HSK4-2",
+      "ref_level": 4,
+      "ref_text": "第四十四到四十五题是根据下面一段话。",
+      "ref_duration_s": 5.12,
+      "ref_speaker_similarity": 0.7675,
+      "ref_assignment_status": "automatic",
+      "ref_text_review_status": "automatic_unproofread",
+      "anchor_sample_id": "HSK4-1_Q13_U04",
+      "anchor_status": "user_confirmed",
+      "n_candidates": 53,
+      "identity_caveat": "说话人身份仅由 3 条 user_confirmed 锚点 + 嵌入相似度推定，跨试卷是否为同一真人尚未人工确认"
+    },
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [],
+      "same_source_sample_ids": [],
+      "same_question_sample_ids": [],
+      "same_waveform_sample_ids": []
+    }
+  },
+  "HSK4-1_Q01_U03": {
+    "id": "HSK4-1_Q01_U03",
+    "voice_id": "MALE",
+    "role": "A",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/experimental_adaptation_native/audio/HSK4-1_Q01_U03.wav",
+    "text": "不好意思,房间有点乱,我昨天刚搬过来,还没来得及收拾。",
+    "sha256": "2ba234c212822ace5447dea81e3e53bc54041349d0d9a3667b863447aa5fb0a3",
+    "set": "archived_role",
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [
+        "HSK4-1_Q01_U03"
+      ],
+      "normalized_text_sample_ids": [
+        "HSK4-1_Q01_U03"
+      ],
+      "same_source_sample_ids": [
+        "HSK4-1_Q01_U03"
+      ],
+      "same_question_sample_ids": [
+        "HSK4-1_Q01_U03"
+      ],
+      "same_waveform_sample_ids": [
+        "HSK4-1_Q01_U03"
+      ]
+    }
+  },
+  "HSK5-3_Q13_U02": {
+    "id": "HSK5-3_Q13_U02",
+    "voice_id": "FEMALE",
+    "role": "B",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/experimental_adaptation_native/audio/HSK5-3_Q13_U02.wav",
+    "text": "这个演员把小说里的人物演活了简直跟我心目中的女主角一模一样。",
+    "sha256": "b3897638c2174e333a7a9cac7ee0aebb61ed1e331c7915bb4dd874548b02e8b0",
+    "set": "archived_role",
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [
+        "HSK5-3_Q13_U02"
+      ],
+      "same_source_sample_ids": [
+        "HSK5-3_Q13_U02"
+      ],
+      "same_question_sample_ids": [
+        "HSK5-3_Q13_U02",
+        "HSK5-3_Q13_U04"
+      ],
+      "same_waveform_sample_ids": [
+        "HSK5-3_Q13_U02"
+      ]
+    }
+  },
+  "HSK6-3_Q16_U01": {
+    "id": "HSK6-3_Q16_U01",
+    "voice_id": "NARRATOR",
+    "role": "C",
+    "wav": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/audit/experimental_adaptation_native/audio/HSK6-3_Q16_U01.wav",
+    "text": "第二部分第十六到三十题请选出正确答案现在开始第十六到二十题。",
+    "sha256": "fb3594c62d1f9d087533bce050f0b7d7328e48cdf7eaac8624295d952e21d924",
+    "set": "archived_role",
+    "historical_train_overlap": {
+      "exact_text_sample_ids": [],
+      "normalized_text_sample_ids": [
+        "HSK6-1_Q16_U01",
+        "HSK6-2_Q16_U01",
+        "HSK6-3_Q16_U01"
+      ],
+      "same_source_sample_ids": [
+        "HSK6-3_Q16_U01"
+      ],
+      "same_question_sample_ids": [
+        "HSK6-3_Q16_U01",
+        "HSK6-3_Q16_U03",
+        "HSK6-3_Q16_U05",
+        "HSK6-3_Q16_U08",
+        "HSK6-3_Q16_U11",
+        "HSK6-3_Q16_U16"
+      ],
+      "same_waveform_sample_ids": [
+        "HSK6-3_Q16_U01"
+      ]
+    }
+  }
+}

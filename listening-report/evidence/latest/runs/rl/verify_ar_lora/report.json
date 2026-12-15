@@ -1,0 +1,27 @@
+{
+  "algorithm": "grow",
+  "mode": "ar_lora",
+  "replay_mode": "latent_replay",
+  "loss_reduction": "frame_mean",
+  "reward_scheduler": "static",
+  "steps": 2,
+  "updates_applied": 2,
+  "policy_version": 2,
+  "old_policy_version": 0,
+  "param_deltas": {
+    "ar": 0.007824300904093104,
+    "dit": 0.0,
+    "head": 0.0,
+    "other_head": 0.0,
+    "other": 0.0,
+    "total": 0.007824300904093104
+  },
+  "invariants": {
+    "reference_unchanged": true,
+    "frozen_unchanged": true,
+    "reference_no_grad": true
+  },
+  "peak_gpu_gb": 9.678,
+  "eval_before": null,
+  "eval_after": null
+}

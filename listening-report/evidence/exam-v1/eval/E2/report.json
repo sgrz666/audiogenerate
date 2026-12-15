@@ -1,0 +1,143 @@
+{
+  "count": 216,
+  "edits": {
+    "substitutions": 74,
+    "deletions": 325,
+    "insertions": 2,
+    "characters": 3945
+  },
+  "micro_cer": 0.10164765525982256,
+  "mean_cer": 0.05310604795218912,
+  "camplus_cosine": 0.7646797158917941,
+  "camplus_cosine_measured": 0.7646797158917941,
+  "camplus_scored": 216,
+  "mos_measured": 3.7942027537911027,
+  "mos_scored": 216,
+  "mean_absolute_cpm_error": 46.00641003723425,
+  "pause_alignment_coverage": 0.9560956790123457,
+  "mean_rewards": {
+    "content": 0.9468939520478109,
+    "sim": 0.7646797158917941,
+    "speed": 0.6593419144301509,
+    "pause": 0.8589754462134628,
+    "naturalness": 0.6985506884477757
+  },
+  "severe": 34,
+  "severe_flags": {
+    "omission": 24,
+    "truncated_text": 15,
+    "repetition": 2,
+    "high_cer": 4,
+    "critical_content_error": 25,
+    "generation_cap": 1
+  },
+  "mean_seconds": 4.972222222222222,
+  "gpu": {
+    "peak_tensor_bytes": 3148201472,
+    "peak_reserved_bytes": 3395289088
+  },
+  "by_role": {
+    "A": {
+      "count": 72,
+      "edits": {
+        "substitutions": 27,
+        "deletions": 122,
+        "insertions": 1,
+        "characters": 1304
+      },
+      "micro_cer": 0.11503067484662577,
+      "mean_cer": 0.059798744099345345,
+      "camplus_cosine": 0.7551495770798075,
+      "camplus_cosine_measured": 0.7551495770798075,
+      "camplus_scored": 72,
+      "mos_measured": 3.555389129453235,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 45.10258252055685,
+      "pause_alignment_coverage": 0.9550925925925926,
+      "mean_rewards": {
+        "content": 0.9402012559006546,
+        "sim": 0.7551495770798075,
+        "speed": 0.6657852874130818,
+        "pause": 0.8678464472360118,
+        "naturalness": 0.6388472823633088
+      },
+      "severe": 13,
+      "severe_flags": {
+        "omission": 8,
+        "truncated_text": 5,
+        "repetition": 1,
+        "critical_content_error": 9,
+        "high_cer": 1
+      },
+      "mean_seconds": 4.953333333333333
+    },
+    "B": {
+      "count": 72,
+      "edits": {
+        "substitutions": 27,
+        "deletions": 93,
+        "insertions": 0,
+        "characters": 1302
+      },
+      "micro_cer": 0.09216589861751152,
+      "mean_cer": 0.04454710907383009,
+      "camplus_cosine": 0.7555196901953798,
+      "camplus_cosine_measured": 0.7555196901953798,
+      "camplus_scored": 72,
+      "mos_measured": 3.798877474334505,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 42.867766603640014,
+      "pause_alignment_coverage": 0.9641203703703705,
+      "mean_rewards": {
+        "content": 0.9554528909261699,
+        "sim": 0.7555196901953798,
+        "speed": 0.6864322931271025,
+        "pause": 0.8742015866607198,
+        "naturalness": 0.6997193685836263
+      },
+      "severe": 10,
+      "severe_flags": {
+        "omission": 7,
+        "truncated_text": 4,
+        "critical_content_error": 9,
+        "generation_cap": 1,
+        "high_cer": 1
+      },
+      "mean_seconds": 5.161111111111111
+    },
+    "C": {
+      "count": 72,
+      "edits": {
+        "substitutions": 20,
+        "deletions": 110,
+        "insertions": 1,
+        "characters": 1339
+      },
+      "micro_cer": 0.09783420463032114,
+      "mean_cer": 0.05497229068339193,
+      "camplus_cosine": 0.783369880400195,
+      "camplus_cosine_measured": 0.783369880400195,
+      "camplus_scored": 72,
+      "mos_measured": 4.0283416575855675,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 50.04888098750588,
+      "pause_alignment_coverage": 0.949074074074074,
+      "mean_rewards": {
+        "content": 0.9450277093166081,
+        "sim": 0.783369880400195,
+        "speed": 0.6258081627502682,
+        "pause": 0.8348783047436567,
+        "naturalness": 0.757085414396392
+      },
+      "severe": 11,
+      "severe_flags": {
+        "high_cer": 2,
+        "repetition": 1,
+        "omission": 9,
+        "truncated_text": 6,
+        "critical_content_error": 7
+      },
+      "mean_seconds": 4.802222222222222
+    }
+  }
+}

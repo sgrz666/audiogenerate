@@ -1,0 +1,27 @@
+{
+  "algorithm": "diffusion_nft",
+  "mode": "dit_lora",
+  "replay_mode": "latent_replay",
+  "loss_reduction": "frame_mean",
+  "reward_scheduler": "static",
+  "steps": 5,
+  "updates_applied": 5,
+  "policy_version": 5,
+  "old_policy_version": 5,
+  "param_deltas": {
+    "ar": 0.0,
+    "dit": 0.01183767223734236,
+    "head": 0.0,
+    "other_head": 0.0,
+    "other": 0.0,
+    "total": 0.01183767223734236
+  },
+  "invariants": {
+    "reference_unchanged": true,
+    "frozen_unchanged": true,
+    "reference_no_grad": true
+  },
+  "peak_gpu_gb": 11.637,
+  "eval_before": null,
+  "eval_after": null
+}

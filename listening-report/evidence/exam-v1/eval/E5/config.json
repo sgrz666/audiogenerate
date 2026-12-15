@@ -1,0 +1,46 @@
+{
+  "experiment": "E5",
+  "mode": "eval",
+  "seed": 42,
+  "rank": 8,
+  "nfe": 10,
+  "generation_patch_cap": 384,
+  "cases": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/inputs/eval.jsonl",
+  "cases_sha256": "3d809a7358aead240e1a83257b42206206adaea48067b79faecb0f2dbe21bb5d",
+  "base_path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b",
+  "base_weights_sha256": "45c4d78d8ad6b1d942e3da86ba035fece02de569f7b2ca7e9d121dfaf18d674c",
+  "source": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/tools/Ming-3.0-tts",
+  "upstream_sha256": {
+    "modeling_bailingmm.py": "77ea62e5048d40aa753c730c6af98a7f1b5acf6ae2f66a80a80f597bb49a917b",
+    "fm/CFM.py": "98c5b4c1a4c38f2a2afdc64b32cfa05b330591c0d3ce2a2f631c64b117102f3f",
+    "sft/model.py": "d2232199489fa1060fc13da58ce6c2fa95ab74fa8e30b9d11802be97e64313f9"
+  },
+  "adapters": {
+    "A": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt",
+    "B": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/B_best.pt",
+    "C": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/C_best.pt"
+  },
+  "adapter_hashes": {
+    "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/C_best.pt": "15ddb47654b58e5e34b16781a750fb8eee54b1e4f5f21933d012482e4890fd5e",
+    "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/B_best.pt": "d8ae04dc2df63ce889d0a1eac0c4eb30c4802314f1a07ffb006079b868470a96",
+    "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt": "9be91bfd14278372dfd78457c0d13a96f096fd1bd17cbbdc06bf0f1cf1012a4b"
+  },
+  "script_sha256": {
+    "study.py": "c72eacb35208245448e6f3bcd569b8402d5bbbd7e7d30417f3e28ff314ac0c53",
+    "objectives.py": "742af18c214f1451ac908da3c934f53a89cb52e64f7a46b737710519ae89c2c0",
+    "policy.py": "498fbb3c607cdce5905b22239ce9fb2cd94acef60bed851276d1317af1d139d0",
+    "reward.py": "8a258aeb194b26cbfa517d6369b7fe925f25ce4024c6ac9f89695123f7dcbd19"
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX 6000D",
+    "device_capacity_bytes": 89171099648,
+    "allocator_limit_bytes": 24696061952,
+    "torch_version": "2.8.0+cu128"
+  },
+  "seeds": [
+    17
+  ],
+  "rl_checkpoint": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E5/candidate.pt",
+  "rl_checksum": "9b1e194b993e5fd2f949eab0f4e5711ab3acf03990e3c6b2b46c5507fcf88b9c",
+  "reward_runtime": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/exam_models"
+}

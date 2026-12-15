@@ -1,0 +1,48 @@
+{
+  "algorithm": "diffusion_nft",
+  "mode": "dit_lora",
+  "replay_mode": "latent_replay",
+  "loss_reduction": "frame_mean",
+  "reward_scheduler": "static",
+  "steps": 8,
+  "updates_applied": 8,
+  "policy_version": 8,
+  "old_policy_version": 8,
+  "param_deltas": {
+    "ar": 0.0,
+    "dit": 0.012647941181109823,
+    "head": 0.0,
+    "other_head": 0.0,
+    "other": 0.0,
+    "total": 0.012647941181109823
+  },
+  "invariants": {
+    "reference_unchanged": true,
+    "frozen_unchanged": true,
+    "reference_no_grad": true
+  },
+  "peak_gpu_gb": 11.638,
+  "eval_before": null,
+  "eval_after": {
+    "clips": 14,
+    "micro_cer": 0.006756756756756757,
+    "macro_cer": 0.006211180124223602,
+    "eres2net_sim": 0.8235437180085705,
+    "campplus_sim": 0.8346183244495279,
+    "overall_cpm": 194.45672819802007,
+    "active_cpm": 210.97276145814408,
+    "pause_score": 0.9019859895404644,
+    "naturalness_mos": 4.573490483420236,
+    "number_accuracy": 1.0,
+    "number_cases": 4,
+    "polyphone_missing_rate": 1.0,
+    "stop_rate": 1.0,
+    "severe_rate": 0.0,
+    "mean_duration_s": 6.788571428571428,
+    "mean_rtf": 1.5580842336619862,
+    "substitutions": 2,
+    "deletions": 0,
+    "insertions": 0,
+    "characters": 296
+  }
+}

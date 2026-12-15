@@ -1,0 +1,136 @@
+{
+  "count": 216,
+  "edits": {
+    "substitutions": 41,
+    "deletions": 80,
+    "insertions": 3,
+    "characters": 3945
+  },
+  "micro_cer": 0.031432192648922684,
+  "mean_cer": 0.017279784125792074,
+  "camplus_cosine": 0.7988496959883038,
+  "camplus_cosine_measured": 0.7988496959883038,
+  "camplus_scored": 216,
+  "mos_measured": 4.185921017770414,
+  "mos_scored": 216,
+  "mean_absolute_cpm_error": 45.11349544746178,
+  "pause_alignment_coverage": 0.9854166666666666,
+  "mean_rewards": {
+    "content": 0.982720215874208,
+    "sim": 0.7988496959883038,
+    "speed": 0.6631524349113155,
+    "pause": 0.9047391456149088,
+    "naturalness": 0.7964802544426035
+  },
+  "severe": 11,
+  "severe_flags": {
+    "repetition": 1,
+    "omission": 4,
+    "critical_content_error": 9,
+    "truncated_text": 2,
+    "high_cer": 1
+  },
+  "mean_seconds": 5.15962962962963,
+  "gpu": {
+    "peak_tensor_bytes": 3089088512,
+    "peak_reserved_bytes": 3388997632
+  },
+  "by_role": {
+    "A": {
+      "count": 72,
+      "edits": {
+        "substitutions": 12,
+        "deletions": 34,
+        "insertions": 2,
+        "characters": 1304
+      },
+      "micro_cer": 0.03680981595092025,
+      "mean_cer": 0.018367416043920285,
+      "camplus_cosine": 0.8072790627606304,
+      "camplus_cosine_measured": 0.8072790627606304,
+      "camplus_scored": 72,
+      "mos_measured": 3.9405041899946003,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 43.028464584438076,
+      "pause_alignment_coverage": 0.9874999999999999,
+      "mean_rewards": {
+        "content": 0.9816325839560798,
+        "sim": 0.8072790627606304,
+        "speed": 0.6810074856295694,
+        "pause": 0.8918238981750949,
+        "naturalness": 0.7351260474986501
+      },
+      "severe": 5,
+      "severe_flags": {
+        "repetition": 1,
+        "omission": 2,
+        "critical_content_error": 3,
+        "truncated_text": 1
+      },
+      "mean_seconds": 5.223333333333333
+    },
+    "B": {
+      "count": 72,
+      "edits": {
+        "substitutions": 16,
+        "deletions": 46,
+        "insertions": 1,
+        "characters": 1302
+      },
+      "micro_cer": 0.04838709677419355,
+      "mean_cer": 0.021362301233624762,
+      "camplus_cosine": 0.7839466553334307,
+      "camplus_cosine_measured": 0.7839466553334307,
+      "camplus_scored": 72,
+      "mos_measured": 4.347703228394191,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 41.974370755294586,
+      "pause_alignment_coverage": 0.9826388888888888,
+      "mean_rewards": {
+        "content": 0.9786376987663752,
+        "sim": 0.7839466553334307,
+        "speed": 0.6912129300720135,
+        "pause": 0.9327669959086184,
+        "naturalness": 0.8369258070985476
+      },
+      "severe": 5,
+      "severe_flags": {
+        "critical_content_error": 5,
+        "high_cer": 1,
+        "omission": 2,
+        "truncated_text": 1
+      },
+      "mean_seconds": 5.114444444444445
+    },
+    "C": {
+      "count": 72,
+      "edits": {
+        "substitutions": 13,
+        "deletions": 0,
+        "insertions": 0,
+        "characters": 1339
+      },
+      "micro_cer": 0.009708737864077669,
+      "mean_cer": 0.012109635099831179,
+      "camplus_cosine": 0.8053233698708505,
+      "camplus_cosine_measured": 0.8053233698708505,
+      "camplus_scored": 72,
+      "mos_measured": 4.269555634922451,
+      "mos_scored": 72,
+      "mean_absolute_cpm_error": 50.33765100265268,
+      "pause_alignment_coverage": 0.9861111111111112,
+      "mean_rewards": {
+        "content": 0.9878903649001689,
+        "sim": 0.8053233698708505,
+        "speed": 0.6172368890323633,
+        "pause": 0.889626542761013,
+        "naturalness": 0.8173889087306129
+      },
+      "severe": 1,
+      "severe_flags": {
+        "critical_content_error": 1
+      },
+      "mean_seconds": 5.141111111111112
+    }
+  }
+}

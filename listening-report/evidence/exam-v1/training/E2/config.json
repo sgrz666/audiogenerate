@@ -1,0 +1,15 @@
+{
+  "experiment": "E2",
+  "source_manifest": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/exam-v1/training/E2_collect/retained.jsonl",
+  "source_sha256": "5269a09aa78db56e3cbfa6bc3719f740842067d99c221f2eea1d41dec4da22af",
+  "upstream_config_sha256": "01b72aff02d29bdc4311221497a2105c48e8544a76e728705441018ce6cdc205",
+  "upstream_trainer_sha256": "c592f1dd0bf0c4669d116bf5efd74d3eeca7d22dd868efdac766ce2a9952fbd9",
+  "base_weights_sha256": "45c4d78d8ad6b1d942e3da86ba035fece02de569f7b2ca7e9d121dfaf18d674c",
+  "max_steps": 67,
+  "hardware": {
+    "gpu": "NVIDIA RTX 6000D",
+    "device_capacity_bytes": 89171099648,
+    "allocator_limit_bytes": 24696061952,
+    "torch_version": "2.8.0+cu128"
+  }
+}

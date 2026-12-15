@@ -1,0 +1,35 @@
+{
+  "mode": "dit_lora",
+  "total_trainable": 524288,
+  "by_component": {
+    "ar": 0,
+    "dit": 524288,
+    "head": 0,
+    "other_head": 0,
+    "audio": 0,
+    "other": 0
+  },
+  "trainable_tensor_count": 64,
+  "unused_heads_under_flow_rl": [],
+  "reference_digest": "b67e457375f4577e1a18deb7d84ef9f5f196a8728315b5c2ad1f0c4be44511a6",
+  "init_adapter": {
+    "checkpoint_path": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt",
+    "checkpoint_sha256": "9be91bfd14278372dfd78457c0d13a96f096fd1bd17cbbdc06bf0f1cf1012a4b",
+    "merged_lora_layers": 96,
+    "copied_direct_tensors": 245,
+    "total_keys": 437,
+    "total_elements": 206114370,
+    "sft_progress": {
+      "step": 480,
+      "epoch": 9,
+      "next_batch": 45,
+      "world_size": 1,
+      "target_steps": 483
+    }
+  },
+  "dataset_fingerprint": "8aee76ce97aeead40764ee5c3aa6c9ad8061ce3a36c8eee36e833df5eac19ca8",
+  "train_cases": 36,
+  "eval_cases": 14,
+  "target_steps": 9,
+  "gpu": "NVIDIA RTX 6000D"
+}

@@ -1,0 +1,27 @@
+{
+  "algorithm": "grow",
+  "mode": "full",
+  "replay_mode": "latent_replay",
+  "loss_reduction": "frame_mean",
+  "reward_scheduler": "static",
+  "steps": 2,
+  "updates_applied": 2,
+  "policy_version": 2,
+  "old_policy_version": 0,
+  "param_deltas": {
+    "ar": 0.23807262523290204,
+    "dit": 0.1267836768521336,
+    "head": 0.0032467053625128547,
+    "other_head": 0.10684049936647994,
+    "other": 0.0,
+    "total": 0.29013463943835077
+  },
+  "invariants": {
+    "reference_unchanged": true,
+    "frozen_unchanged": true,
+    "reference_no_grad": true
+  },
+  "peak_gpu_gb": 19.369,
+  "eval_before": null,
+  "eval_after": null
+}
