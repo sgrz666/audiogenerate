@@ -65,6 +65,7 @@ def build_replay_rows(
             "_id": f"{r.sample_id}#seed{r.seed}#{idx}",
             "text": r.text,
             "language": r.language,
+            "pronunciation": getattr(r,"pronunciation",None),
             "speaker_condition": "reference" if r.speaker is not None else "none",
             "_latent": target_latent,
             "_steps": target_steps,

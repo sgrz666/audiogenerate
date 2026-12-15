@@ -17,7 +17,7 @@ import tts_tasks
 
 FIELDS = {'id', 'audio', 'text', 'language', 'task', 'instruction', 'controls',
           'instruction_schema', 'prompt_wav', 'prompt_text', 'speaker_condition',
-          'speaker_embedding'}
+          'speaker_embedding', 'pronunciation'}
 
 
 def resolve_model(path):
@@ -92,13 +92,13 @@ def request_for(row):
         instruction_schema=row.get('instruction_schema'))
 
 
-def prefix_for(row, tokenizer, reference_steps=0):
+def prefix_for(row, tokenizer, reference_steps=0, *, target_layout=None):
     request = request_for(row)
     return prompt_contract.build_input_ids(
         tokenizer, 'dense', request['prompt'], request['text'],
         num_speakers=int(row['speaker_condition'] != 'none'),
         instruction=request['instruction'], prompt_text=row.get('prompt_text'),
-        prompt_latent_steps=reference_steps)
+        prompt_latent_steps=reference_steps, target_layout=target_layout)
 
 
 def audio_steps(path, config):

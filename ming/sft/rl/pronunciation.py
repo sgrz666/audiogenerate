@@ -66,6 +66,8 @@ def calibrate(backend, labels):
         import soundfile as sf
 
         row = json.loads(line)
+        if not isinstance(row.get("reviewer"),str) or not row["reviewer"].strip():
+            raise ValueError("Human reviewer missing")
         if row.get("actual") == "unknown":
             targets.add(normalize_text(row["text"]))
             total += 1
@@ -101,7 +103,13 @@ def calibrate(backend, labels):
 
 
 def verified_backend(options, cases):
-    backend = AcousticCTC(options)
+    if options.get("backend")=="hanziflow":
+        if not Path(options["labels"]).is_file():
+            raise ValueError("Missing independent human calibration labels")
+        from sft.rl.tone_ctc import ToneCTC
+        backend=ToneCTC(options["model"])
+    else:
+        backend = AcousticCTC(options)
     report, heldout = calibrate(backend, options["labels"])
     if any(normalize_text(c["text"]) in heldout for c in cases):
         raise ValueError("Calibration and experiment text overlap")
@@ -181,11 +189,33 @@ def attach_focus(dataset, options):
     index = {r["id"]: r for r in records}
     if not records or len(index) != len(records):
         raise ValueError("Missing or duplicate focus annotations")
+    published = {}
+    if options.get("public_source") == "AISHELL-3/train/content.txt":
+        lock = Path(__file__).resolve().parents[2] / "configs/rl_v4/aishell_subset.json"
+        published = {Path(x["path"]).stem:x for x in json.loads(lock.read_text(encoding="utf8"))
+                     if x["path"].startswith("train/wav/")}
+        dataset.fingerprint = hashlib.sha256((dataset.fingerprint+digest(lock)).encode()).hexdigest()
+    if not set(index).issubset({row["_id"] for row in dataset.rows}):
+        raise ValueError("Focus annotations contain unknown recording IDs")
     for row in dataset.rows:
+        if row["_id"] not in index:
+            if options.get("allow_unfocused",False):
+                continue
+            raise ValueError("Missing focus annotations")
         r = index[row["_id"]]
+        reviewer=r.get("reviewer")
+        approved=isinstance(reviewer,str) and bool(reviewer.strip())
+        entry=published.get(row["_id"])
+        if entry and r.get("annotation_source")=="AISHELL-3/train/content.txt":
+            controls=row.get("pronunciation",[])
+            approved=(entry["sha256"]==r["sha256"]
+                      and entry["text_sha256"]==hashlib.sha256(r["text"].encode()).hexdigest()
+                      and len(controls)==len(r["spans"])==1
+                      and controls[0]["start"]==entry["index"]
+                      and controls[0]["pinyin"]==r["spans"][0]["target"]==entry["target"])
         if (
             r["split"] != "train"
-            or not r["reviewer"]
+            or not approved
             or r["text"] != row["text"]
             or digest(row["audio"]) != r["sha256"]
             or not r["spans"]
@@ -193,7 +223,7 @@ def attach_focus(dataset, options):
             raise ValueError("Unverified pronunciation SFT row")
         for span in r["spans"]:
             if not span["target"] or span["actual"] != span["target"]:
-                raise ValueError("Only correct, human-checked pronunciations can be imitated")
+                raise ValueError("Only verified correct pronunciations can receive focus weight")
         row["_focus"] = (r["spans"], weight, dataset.sample_rate)
     dataset.fingerprint = hashlib.sha256((dataset.fingerprint + digest(path)).encode()).hexdigest()
 
@@ -203,6 +233,8 @@ def focused_flow(rows, counts, details):
     errors = details["frame_error"]
     weights = details["valid_mask"].float()
     for row, chunk in zip(rows, weights.split(counts)):
+        if "_focus" not in row:
+            continue
         spans, weight, rate = row["_focus"]
         duration = row["_waveform"].numel() / rate
         length = int(chunk.sum())

@@ -92,6 +92,7 @@ class ContentGuardConfig:
     """Configuration for independent bounded content correctness penalties."""
 
     enabled: bool = False
+    critical_content: bool = False
     severe_penalty: bool = True
     number_error_penalty: bool = True
     omission_penalty: bool = True
@@ -619,13 +620,18 @@ def find_repetition_spans(hypothesis: str, edits: list[Edit]) -> list[tuple[int,
     return merged
 
 
-def _number_accuracy(reference_text: str, hypothesis_text: str) -> tuple[float | None, list[str]]:
+def _number_accuracy(reference_text: str, hypothesis_text: str, *, ordered=False) -> tuple[float | None, list[str]]:
     ref_norm = normalize("NFKC", reference_text)
     hyp_norm = normalize("NFKC", hypothesis_text)
     spans = NUMBER_SPAN_RE.findall(ref_norm)
     if not spans:
         return None, []
-    matched = sum(1 for sp in spans if sp in hyp_norm)
+    if not ordered:
+        return sum(1 for span in spans if span in hyp_norm)/len(spans),spans
+    recognized = NUMBER_SPAN_RE.findall(hyp_norm)
+    matched = sum(a == b for a,b in zip(spans,recognized))
+    if len(recognized)>len(spans):
+        matched=max(0,matched-(len(recognized)-len(spans)))
     return matched / len(spans), spans
 
 
@@ -1005,6 +1011,13 @@ def calibrate_speaker_similarity(
     }
 
 
+def apply_critical_guard(score,cfg):
+    """Re-evaluate only after acoustic annotation, retaining the original bounded guard."""
+    result=evaluate_content_guard(score,cfg)
+    score.update(content_guard_penalty=result.penalty,content_guard_triggered=result.triggered,
+                 content_guard_breakdown=result.breakdown,content_guard_severe=result.is_severe)
+
+
 def evaluate_content_guard(
     score_dict: Mapping[str, Any],
     cfg: ContentGuardConfig,
@@ -1048,8 +1061,14 @@ def evaluate_content_guard(
     if cfg.number_error_penalty and num_acc is not None and float(num_acc) < 1.0:
         breakdown["number_error"] = -float(cfg.number_error_weight * (1.0 - float(num_acc)))
         triggered.append("number_error")
-        if float(num_acc) < 0.5:
+        if cfg.critical_content or float(num_acc) < 0.5:
             severe = True
+
+    if cfg.critical_content and any(
+            u["margin"] < 0 for u in score_dict.get("pronunciation_units",[]) if u["confidence"]>=.7):
+        breakdown["pronunciation_error"]=-float(cfg.severe_cer_weight)
+        triggered.append("pronunciation_error")
+        severe=True
 
     if cfg.abnormal_stop_penalty and not stopped:
         breakdown["abnormal_stop"] = -float(cfg.abnormal_stop_weight)
@@ -1382,7 +1401,7 @@ class RewardScorer:
             naturalness_v2 = 0.0
             naturalness_valid = False
 
-        num_acc, num_spans = _number_accuracy(text, transcript)
+        num_acc, num_spans = _number_accuracy(text, transcript, ordered=self.content_guard_cfg.critical_content)
         use_v2 = self.reward_profile == "quality_first"
 
         result: dict[str, Any] = {

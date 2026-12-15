@@ -54,6 +54,8 @@ def _filter_dim_configs(
 
 def _classify_param_component(name: str) -> str:
     low = name.lower()
+    if "pronunciation_adapter." in low:
+        return "mpa"
     if "dit" in low or "diffusion" in low or "flow" in low or "velocity" in low:
         return "dit"
     if "model.layers" in low or "llm" in low or "transformer" in low or "ar_" in low:
@@ -65,7 +67,7 @@ def _classify_param_component(name: str) -> str:
 
 def _flatten_param_grads(named_params: Sequence[tuple[str, torch.nn.Parameter]]) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
     all_vecs: list[torch.Tensor] = []
-    by_comp: dict[str, list[torch.Tensor]] = {"dit": [], "ar": [], "head": [], "other": []}
+    by_comp: dict[str, list[torch.Tensor]] = {"dit": [], "ar": [], "head": [], "other": [], "mpa": []}
     for name, p in named_params:
         if not p.requires_grad:
             continue
@@ -102,6 +104,9 @@ def run_gradient_attribution(
         "speaking_rate_only",
     ),
     return_frame_maps: bool = False,
+    events: Sequence[dict] = (),
+    event_weight: float = 0.,
+    severe: Sequence[bool] | None = None,
 ) -> dict[str, Any]:
     """Compare per-frame `dL/dv_pred` and parameter gradients across local credit modes.
 
@@ -141,6 +146,12 @@ def run_gradient_attribution(
             delta_frame = torch.zeros(valid_mask.shape, dtype=torch.float32, device=pred.device)
             credit_diag = None
 
+        if use_lc and severe is not None:
+            flags=torch.as_tensor(severe,device=pred.device)
+            if counts is not None:
+                flags=torch.repeat_interleave(flags,torch.as_tensor(counts,device=pred.device))
+            a_frame=torch.where(flags[:,None],a_frame.clamp_max(0.),a_frame)
+
         loss, ldiag = compute_loca_loss(
             pred,
             ref_pred,
@@ -159,6 +170,15 @@ def run_gradient_attribution(
             reduction=reduction,
             return_frame_tensors=True,
         )
+        effective = [ev for ev in events if mode_cfg.get(ev["dimension"], {}).get("enabled")]
+        event_value = 0.
+        if effective and event_weight:
+            from sft.rl.losses.events import event_loss
+            extra,_ = event_loss(pred,ref_pred,target_v,valid_mask,
+                                 counts if counts is not None else [1]*len(pred),
+                                 effective,dict(m_plus=m_plus,m_minus=m_minus,rho=rho))
+            loss=loss+event_weight*extra
+            event_value=float(extra.detach())
         loss.backward()
 
         v_grad = (
@@ -168,6 +188,7 @@ def run_gradient_attribution(
         )
         total_g, comp_g = _flatten_param_grads(params)
         raw_runs[mode] = {
+            "event_loss": event_value,
             "loss": float(loss.detach().item()),
             "weighted_loss": float(ldiag["weighted_loss"].item()),
             "kl_loss": float(ldiag["kl_loss"].item()),
@@ -248,6 +269,7 @@ def run_gradient_attribution(
         region_loss_zero = float(rl_f[zero_delta].mean().item()) if zero_delta.any() else 0.0
 
         comparisons[mode] = {
+            "event_loss": cur["event_loss"],
             "loss": cur["loss"],
             "loss_diff_vs_base": cur["loss"] - base["loss"],
             "weighted_loss": cur["weighted_loss"],

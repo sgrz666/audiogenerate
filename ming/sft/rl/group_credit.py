@@ -312,20 +312,27 @@ def paired_improvement(before, after):
         raise ValueError("Missing regenerated candidates")
     out = defaultdict(list)
     for old, new in zip(before, after):
-        lookup = {(x["dimension"], x["start"], x["end"]): x["quality"] for x in new}
+        lookup = {(x["dimension"], x["start"], x["end"]): x for x in new}
         for x in old:
             key = x["dimension"], x["start"], x["end"]
-            out[key[0]].append((lookup[key] - x["quality"] if key in lookup else None, x["defect"]))
+            current = lookup.get(key)
+            out[key[0]].append((current["quality"]-x["quality"] if current else None, x["defect"],
+                                current.get("defect") if current else None))
     summary = {}
     for dim, pairs in out.items():
-        vals = [v for v, _ in pairs if v is not None]
-        errors = [v for v, bad in pairs if bad and v is not None]
+        vals = [v for v, _, _ in pairs if v is not None]
+        errors = [v for v, bad, _ in pairs if bad and v is not None]
+        bad=[not now for _,old,now in pairs if old and now is not None]
+        good=[now for _,old,now in pairs if not old and now is not None]
         summary[dim] = dict(
+            repaired=sum(bad), degraded=sum(good), paired_normal=len(good),
+            repair_rate=fmean(bad) if bad else None,
+            degradation_rate=fmean(good) if good else None,
             total=len(pairs),
             paired=len(vals),
             missing=len(pairs) - len(vals),
             mean_change=fmean(vals) if vals else None,
-            defects=sum(b for _, b in pairs),
+            defects=sum(b for _, b, _ in pairs),
             paired_defects=len(errors),
             improved_defects=sum(v > 1e-6 for v in errors),
             defect_change=fmean(errors) if errors else None,

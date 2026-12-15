@@ -121,7 +121,7 @@ RL_DEFAULTS: dict[str, Any] = {
 RL_TOP_KEYS = set(RL_DEFAULTS) | {
     "model_path", "train_data", "output_dir", "rollout", "trainable",
     "reward", "std_floors", "grow", "loca", "nft", "scheduler",
-    "exclusive_defects", "quality_adapter", "rate_centers", "pronunciation_adapter", "device", "group_relative", "temporal", "pronunciation",
+    "mpa", "sparse_events", "profile", "exclusive_defects", "quality_adapter", "rate_centers", "pronunciation_adapter", "device", "group_relative", "temporal", "pronunciation",
     "content_guard", "local_credit", "local_reward_options", "gradient_attribution",
 }
 
@@ -191,7 +191,10 @@ def validate_rl_config(raw: dict[str, Any]) -> dict[str, Any]:
     cfg["reward"] = {**reward_defaults, **(raw.get("reward") or {})}
     pron = cfg.get("pronunciation") or {}
     if float(cfg["reward"].get("phoneme", 0.0)) > 0 or pron.get("local"):
-        if not all(pron.get(key) for key in ("model", "vocab", "labels")):
+        if pron.get("backend","torchscript") not in {"torchscript","hanziflow"}:
+            raise ValueError("Unknown pronunciation backend")
+        required = ("model","labels") if pron.get("backend")=="hanziflow" else ("model","vocab","labels")
+        if not all(pron.get(key) for key in required):
             raise ValueError("phoneme/polyphone reward requires a calibrated acoustic model, vocab and human labels")
         if cfg["std_mode"] != "robust_quality" or cfg["reward_scheduler"] not in ("static","quality_first"):
             raise ValueError("Pronunciation needs masked robust_quality and fixed reward scheduling")
@@ -267,8 +270,37 @@ def validate_rl_config(raw: dict[str, Any]) -> dict[str, Any]:
     if pron.get("local"):
         relative["local_pronunciation"] = True
         cfg["local_credit"]["phoneme"] = dict(enabled=True,alpha=float(pron.get("alpha",.2)),lambda_weight=1.)
+    profile = cfg.get("profile","formal" if cfg.get("sparse_events") or cfg.get("mpa") else "legacy")
+    if profile not in ("legacy","formal","ablation"):
+        raise ValueError("Unknown training profile")
+    if profile == "formal" and pron.get("local") and "phoneme" not in (cfg.get("sparse_events") or {}).get("dimensions",{}):
+        raise ValueError("Formal local pronunciation requires sparse phoneme credit")
+    if profile == "formal":
+        guard = {"enabled":True,"critical_content":True,"severe_advantage_cap":0.,
+                 **(raw.get("content_guard") or {})}
+        if (not all(guard[k] for k in ("enabled","critical_content")) or guard["severe_advantage_cap"]!=0
+                or not guard.get("number_error_penalty",True)
+                or any(not math.isfinite(float(guard.get(k,1))) or float(guard.get(k,1))<=0
+                       for k in ("number_error_weight","max_total_penalty","severe_cer_weight"))):
+            raise ValueError("Formal training requires Content Guard and zero severe advantage cap")
+        cfg["content_guard"]=guard
+    sparse = cfg.get("sparse_events")
+    if sparse:
+        dims = sparse["dimensions"]
+        if not relative["enabled"] or not cfg["loca"]["use_thresholds"] or not dims:
+            raise ValueError("Sparse events require group-relative LoCA with thresholds")
+        if set(dims)-{"content","pause","phoneme"} or any(
+            not cfg["local_credit"].get(k,{}).get("enabled") for k in dims):
+            raise ValueError("Invalid or unverified sparse channel")
+        if not all(math.isfinite(v) and v>0 for v in [sparse["weight"],*dims.values()]):
+            raise ValueError("Expected positive finite event weights")
+        cfg["loca"]["allow_local_only_update"]=True
+
+    if "profile" in raw or sparse or cfg.get("mpa"):
+        cfg["profile"] = profile
+
     # Resolve ContentGuard config
-    cg_obj = ContentGuardConfig.from_dict(raw.get("content_guard"))
+    cg_obj = ContentGuardConfig.from_dict(cfg.get("content_guard"))
     cfg["content_guard"] = {
         k: getattr(cg_obj, k) for k in ContentGuardConfig.__dataclass_fields__
     }
@@ -469,6 +501,9 @@ def evaluate_policy(
             if backend is not None:
                 from sft.rl.pronunciation import annotate
                 annotate(backend,case,sc,r,config["loca"]["timing_confidence"])
+            if scorer.content_guard_cfg.critical_content:
+                from sft.rl.rewards import apply_critical_guard
+                apply_critical_guard(sc,scorer.content_guard_cfg)
             camp_sim = None
             if campplus is not None:
                 try:
@@ -486,6 +521,7 @@ def evaluate_policy(
                 "hsk_level": case.get("hsk_level"),
                 "exam_type": case.get("exam_type"),
                 "wav": str(wav_path.relative_to(output_dir)),
+                "pronunciation": r.pronunciation,
                 "patch_count": r.patch_count,
                 "elapsed_s": r.elapsed_s,
                 "rtf": r.elapsed_s / max(dur, 1e-6),
@@ -548,6 +584,8 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
     alg = config["rl_algorithm"]
     credit_mode = config["credit_assignment"]
     pm = PolicyManager(network, model_dir, config, need_old_policy=(alg == "diffusion_nft"))
+    if config.get("mpa"):
+        config["mpa"]={**config["mpa"],**pm.current_network.pronunciation_adapter.options}
     param_summary = pm.parameter_summary()
 
     prompts_per_step = int(config["prompts_per_step"])
@@ -726,6 +764,9 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                     )
                     if backend is not None:
                         annotate(backend,case,sc,r,config["loca"]["timing_confidence"])
+                    if cg_cfg.enabled and cg_cfg.critical_content:
+                        from sft.rl.rewards import apply_critical_guard
+                        apply_critical_guard(sc,cg_cfg)
                     if case.get("phrases"):
                         spans = case["phrases"]
                         if any(not 0 <= a < b <= len(sc["reference_normalized"]) or
@@ -771,6 +812,8 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         local_bundle = None
         multireward_diag = None
         unit_trace = None
+        events = []
+        sparse = config.get("sparse_events")
         update_trigger = "global"
         skip_reason = None
         should_update = not adv_info["skip_update"]
@@ -790,6 +833,10 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                                  for k,item in credit_inputs.items()}
             else:
                 credit_inputs = local_bundle.to(device).as_credit_inputs()
+            if sparse:
+                from sft.rl.losses.events import split_credit, event_loss
+                credit_inputs,events=split_credit(credit_inputs,unit_trace,sparse["dimensions"],group_size,
+                    [s["content_guard_severe"] for s in scores] if cg_cfg.enabled else None)
             # Check whether local credit itself has nonzero reliable variance
             if not should_update and bool(config["loca"].get("allow_local_only_update", False)):
                 pad_masks = []
@@ -808,9 +855,9 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                     counts=[int(r_obj["_steps"]) for r_obj in rows],
                     delta_clip=config["loca"].get("delta_clip"),
                 )
-                if probe_diag["has_local_signal"]:
+                if events or probe_diag["has_local_signal"]:
                     should_update = True
-                    update_trigger = "local_only"
+                    update_trigger = "sparse_only" if events and not probe_diag["has_local_signal"] else "local_only"
                 else:
                     skip_reason = "zero_global_and_local_signal"
                     multireward_diag = probe_diag
@@ -892,6 +939,8 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                     delta_clip=config["loca"].get("delta_clip"),
                     modes=list(ga_cfg.get("modes") or []),
                     return_frame_maps=bool(ga_cfg.get("save_frame_maps", True)),
+                    events=events, event_weight=sparse["weight"] if sparse else 0.,
+                    severe=[s["content_guard_severe"] for s in scores] if cg_cfg.critical_content else None,
                 )
                 (output / f"grad_attr_step{step:04d}.json").write_text(
                     json.dumps(ga_res, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -927,6 +976,10 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                         counts=counts,
                         delta_clip=loca_cfg.get("delta_clip"),
                     )
+                    if cg_cfg.enabled and cg_cfg.critical_content:
+                        severe=torch.tensor([s["content_guard_severe"] for s in scores],device=device)
+                        capped=torch.repeat_interleave(severe,torch.as_tensor(counts,device=device))[:,None]
+                        a_frame=torch.where(capped,a_frame.clamp_max(0.),a_frame)
                     loss, ldiag = compute_loca_loss(
                         cur_pred, ref_pred, target_v, valid_mask, flat_adv,
                         frame_advantages=a_frame if loca_cfg["use_local_credit"] else None,
@@ -940,6 +993,16 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                         use_thresholds=bool(loca_cfg["use_thresholds"]),
                         reduction=config["loss_reduction"],
                     )
+                    if sparse:
+                        extra, info = event_loss(cur_pred,ref_pred,target_v,valid_mask,counts,events,loca_cfg)
+                        base_loss=loss
+                        loss = loss + sparse["weight"]*extra
+                        ldiag.update(centered_loss=base_loss.detach(),event_loss=extra.detach(),
+                                     loss=loss.detach(),sparse=info)
+                        multireward_diag["has_local_signal"] |= bool(info["active_events"])
+                        if events:
+                            ge, = torch.autograd.grad(extra,cur_pred,retain_graph=True)
+                            multireward_diag["event_gradient_norm"]=float(ge.float().norm())
                     if relative["enabled"]:
                         from sft.rl.group_credit import gradient_diagnostics
                         multireward_diag.update(gradient_diagnostics(
@@ -952,6 +1015,9 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                             "counts": [int(c) for c in counts],
                             "sentence_advantages": [float(x) for x in flat_adv.detach().cpu().tolist()],
                             "units": unit_trace,
+                            "event_weight": sparse["weight"] if sparse else 0.,
+                            "events": events,
+                            "pronunciation": [r.pronunciation for r in rollouts],
                             "seeds": [r.seed for r in rollouts],
                             "a_frame": a_frame.detach().cpu().tolist(),
                             "total_delta": delta_frame.detach().cpu().tolist(),
@@ -1105,6 +1171,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             "content_guard_applied": adv_info["content_guard_applied"],
             "content_guard_penalties": [float(s["content_guard_penalty"]) for s in scores],
             "content_guard_triggered": [s["content_guard_triggered"] for s in scores],
+            "content_guard_severe": [s["content_guard_severe"] for s in scores],
             "advantages": [float(x) for x in adv_info["flat_advantages"].detach().cpu().tolist()],
             "loss": loss_diag,
             "grad_norms": grad_norms,
@@ -1112,6 +1179,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             "old_sync": old_sync_info,
             "loca_align": loca_align_stats,
             "multireward_credit": multireward_diag,
+            "event_count": len(events),
             "gradient_attribution": grad_attr_summary,
             "step0_ref_diff": step0_diff,
             "replay_consistency": replay_consistency,

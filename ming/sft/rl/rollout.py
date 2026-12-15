@@ -65,6 +65,7 @@ class RolloutSample:
     patch_count: int
     failure_reason: str | None
     elapsed_s: float
+    pronunciation: list | None = None
 
 
 def _load_mono_waveform(path: str, target_sr: int) -> tuple[torch.Tensor, torch.Tensor]:
@@ -232,6 +233,7 @@ def rollout_utterance(
                 spk_emb=spk_arg,
                 instruction=request["instruction"],
                 prompt_latent=prompt_lat_arg,
+                pronunciation=case.get("pronunciation"),
                 prompt_text=prompt_text,
                 max_decode_steps=int(max_decode_steps),
                 cfg=float(request["cfg"]),
@@ -292,4 +294,5 @@ def rollout_utterance(
         patch_count=patch_count,
         failure_reason=failure_reason,
         elapsed_s=time.perf_counter() - t0,
+        pronunciation=case.get("pronunciation"),
     )

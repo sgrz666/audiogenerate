@@ -1,0 +1,713 @@
+[
+  {
+    "path": "train/wav/SSB0005/SSB00050002.wav",
+    "sha256": "409f5608d8bbc482334836d765458d543a8252d01fe399ec665a0791a61b8700",
+    "index": 1,
+    "target": "zhong4",
+    "choices": [
+      "chong2",
+      "zhong4"
+    ],
+    "text_sha256": "cddb13f0320decf00dc15914023a3cf73d0b9ce31a7e2938d390078710c09cd6"
+  },
+  {
+    "path": "train/wav/SSB0011/SSB00110004.wav",
+    "sha256": "7db08981d22b0fdee900298f613bb159989d01596bbfddab7bff90ab19054095",
+    "index": 13,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "c5cbdc27d96d136832e197608582e82a3834a15ad1c763dafe288022d53e5c5a"
+  },
+  {
+    "path": "train/wav/SSB0016/SSB00160010.wav",
+    "sha256": "7e73fa0c9abc0b5be807a1bb8deeb24362cc9f2ea9cf6d5acb054124b1d89487",
+    "index": 3,
+    "target": "de5",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "8a39dea2da6227428bc0be929f5f6e2634138f53bb63f8c673720e2e1c996cfd"
+  },
+  {
+    "path": "train/wav/SSB0033/SSB00330003.wav",
+    "sha256": "32779b0d6e145c2ca5aa530520e267432f1264fd3663495329c7f93a74c6ba44",
+    "index": 6,
+    "target": "zhe5",
+    "choices": [
+      "zhao2",
+      "zhe5"
+    ],
+    "text_sha256": "c1334a623c92926e14fdb3ce2bbe26494a99d850370c52b0e6958cd3114b6822"
+  },
+  {
+    "path": "train/wav/SSB0038/SSB00380005.wav",
+    "sha256": "a57ac94cc90fcd01965c9c9fc126f8b39be6cef16977b208e93ab5f3f809d005",
+    "index": 7,
+    "target": "de2",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "3e8e80ae9921c1f24205b763179df4addb1094939d9b8fee43c9df23c6748cca"
+  },
+  {
+    "path": "train/wav/SSB0043/SSB00430005.wav",
+    "sha256": "3343c37e078cdc540ddf7d31bcb8c10d3aa9dd21a199b6c97934f5b0da0cbce6",
+    "index": 2,
+    "target": "de5",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "6ec247ed455639a52c813b0d2b875cce3f6ec0f86b1f360497783680519e8430"
+  },
+  {
+    "path": "train/wav/SSB0073/SSB00730001.wav",
+    "sha256": "a31140d36fde96a39e8b2dcd797554ccdee123b618816ad03db29b3f92617502",
+    "index": 5,
+    "target": "zhang3",
+    "choices": [
+      "chang2",
+      "zhang3"
+    ],
+    "text_sha256": "37750125b1a5d7b98875edd2e805fb89537b000732b49bded03d93a5eabd52c1"
+  },
+  {
+    "path": "train/wav/SSB0080/SSB00800005.wav",
+    "sha256": "6228e3cad1a2f86775cbbeba3110365c9e25d14a1b3d4823832139bf0cc3ca4b",
+    "index": 5,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "051c8276a3e16c7b909c9c821800dcb7ae19f24426bdb1dbf0bd6b44977683ba"
+  },
+  {
+    "path": "train/wav/SSB0122/SSB01220001.wav",
+    "sha256": "25520589ae4314f6226612a3a7d2509268ea5948101458f05e3bcd70c3f94081",
+    "index": 10,
+    "target": "zhang3",
+    "choices": [
+      "chang2",
+      "zhang3"
+    ],
+    "text_sha256": "a54ae872b4c4a36e0e376c8650d2d8e7c2f829f00f0daf2fc05af0739644305f"
+  },
+  {
+    "path": "train/wav/SSB0133/SSB01330005.wav",
+    "sha256": "58fcf7e9ca33f7b567c6fa6d041e8afa6688d429ac0f485a4925a0b6fb430113",
+    "index": 5,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "23bba47ed561192102cfbddadd5374c430727e270b19e8c46b3636fcae244d4e"
+  },
+  {
+    "path": "train/wav/SSB0149/SSB01490012.wav",
+    "sha256": "aed9282a14af66554ac5cdd410636726ae3155b25905f85083b24d355c1db8e2",
+    "index": 7,
+    "target": "de2",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "e6e7be2376f70add3174f68ab5c73558e8a24b96761611daf81a713031489178"
+  },
+  {
+    "path": "train/wav/SSB0200/SSB02000003.wav",
+    "sha256": "39db63e4debb2e5a498e43d7ad622361b4c52970e862292322bf1fdbb873ffa1",
+    "index": 4,
+    "target": "wei4",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "3990e1e85d22ee39fdd62266b887818d64ec0c955b31345beb884e870e0c3288"
+  },
+  {
+    "path": "train/wav/SSB0241/SSB02410005.wav",
+    "sha256": "408767a4a6e10b5289b4f1f784a5e92c5a657e200e14e5f19da5364c6cd84790",
+    "index": 18,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "70205f51ba5724f268694448375ca0934b47398b29376324bc1c1a5e62f71d57"
+  },
+  {
+    "path": "train/wav/SSB0261/SSB02610003.wav",
+    "sha256": "a73e0006fae64d5d894ae03a80c25e66494ed8746621199afadf61c35405dc17",
+    "index": 5,
+    "target": "wei2",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "d72cf5fcc352242c4ea3220bf86484caa39aa66144ad348436517ce81c88f91f"
+  },
+  {
+    "path": "train/wav/SSB0273/SSB02730006.wav",
+    "sha256": "5ac4e2bfc81018ca6a3621f1de364709878bc703829ef56228f0d8e38cc638a3",
+    "index": 6,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "3c8323d853698c8c03d525bfa39bd54e709a47d790c1de244d494e88a08c8e7e"
+  },
+  {
+    "path": "train/wav/SSB0307/SSB03070005.wav",
+    "sha256": "0b8a57c9472707067e6f51d4f56d64d2c6889f19787095afa76d447cdf870d77",
+    "index": 12,
+    "target": "le4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "756131f2a75d4783a699e3ae05d3f796f7b85e9b72ac839b6f0c84591711a318"
+  },
+  {
+    "path": "train/wav/SSB0309/SSB03090003.wav",
+    "sha256": "e6d80828717df19fc23d51cc0676cc66afb3e3cc7e5a7b372f1a60f68fe6770e",
+    "index": 10,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "6525fb13b3a8a62a31729508e69288f50879a69a5613edc2eaaeab2f77c2c329"
+  },
+  {
+    "path": "train/wav/SSB0315/SSB03150003.wav",
+    "sha256": "4a9d5b301bd0d8692c7c1cdbd76837a3377b8aa1102ff7665cb614332275eaac",
+    "index": 3,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "50f49b2270d5b3e83566bc848be9799045e92328eb8ce1f030b3ce2c8ef0fb67"
+  },
+  {
+    "path": "train/wav/SSB0323/SSB03230005.wav",
+    "sha256": "ab8a090fb3eb58439e38d9aceb685275514a1da8d8aa0e2d11fa99ecef3763b4",
+    "index": 1,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "77572213d3e6f88a3081605aa894e975d6ef1e8437768a5af2948b697f7144f5"
+  },
+  {
+    "path": "train/wav/SSB0375/SSB03750012.wav",
+    "sha256": "5655f65926dc8bce4f24ce8a4b8535909570d62135622eedbed1168966151bc5",
+    "index": 3,
+    "target": "zhang3",
+    "choices": [
+      "chang2",
+      "zhang3"
+    ],
+    "text_sha256": "59c22cba9f37f29f77b35042b6b1f9ee9b7386a4fe9fe042f37cb15b4eecf177"
+  },
+  {
+    "path": "train/wav/SSB0379/SSB03790006.wav",
+    "sha256": "a0f70eb5f02a7f5e4be36307b6de5d218b6debc47fa2ba123ff564f7e0615f92",
+    "index": 7,
+    "target": "wei4",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "47d73cac97c058ec4b47dbc9f24165d62cf91a491675b3d61d5788ba2920674e"
+  },
+  {
+    "path": "train/wav/SSB0380/SSB03800002.wav",
+    "sha256": "6a9c5f3227311cdefe721a653c509c921563e68b74e0e4ee2bac3905b3e08257",
+    "index": 3,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "2812e6e4c925014a4007c46c8d92038708724ebfbd8bca687e3e1ebbc4c04668"
+  },
+  {
+    "path": "train/wav/SSB0382/SSB03820013.wav",
+    "sha256": "836c1ac4f9dcff6f570399f24b994835c4e1be0368e0a2abe2281bfcf2dccdda",
+    "index": 0,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "0d0f609de729773287474397ae8f71378766034f977b00c83b5c4f0cb5357099"
+  },
+  {
+    "path": "train/wav/SSB0385/SSB03850003.wav",
+    "sha256": "e3570102eef576887e164268b1a0369155104dc742ec8540dfffaf8f2af6e777",
+    "index": 11,
+    "target": "bei4",
+    "choices": [
+      "bei1",
+      "bei4"
+    ],
+    "text_sha256": "3550cc3d71dc9773184dc9447d5ef1d98248cd39a5e7df9523aad6ebf116e270"
+  },
+  {
+    "path": "train/wav/SSB0393/SSB03930003.wav",
+    "sha256": "acf581d5514607ed170c5b54d18db6f9343737d6122b3a3b1692f8aa4f122ed3",
+    "index": 8,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "f657c0606d70cf4e8ff01a2482b4ceb9de8f7ca81ed1ee6ca4f0c0ad7cc39234"
+  },
+  {
+    "path": "train/wav/SSB0415/SSB04150012.wav",
+    "sha256": "1b3428d17b08b1afb9b75a0b1c890a8b55e0b57d53232167e1f17b61343b805c",
+    "index": 1,
+    "target": "wei2",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "814abf96484c66ea81cad91a3789e93a7edabe1a6da2ef1989a2d584dd4cf9a4"
+  },
+  {
+    "path": "train/wav/SSB0426/SSB04260001.wav",
+    "sha256": "3564f2d28042c4dbcabdc3b0cbff52ae1b9a6c46e2ba71bf61f53a42a2efa69c",
+    "index": 7,
+    "target": "wei2",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "e4a4ab65c420e8663dca314547a5b16c5477d6dc1bc2279707476962eeaf715f"
+  },
+  {
+    "path": "train/wav/SSB0427/SSB04270017.wav",
+    "sha256": "3ed218d10a6e42a4a3251cb31afa5c8ce0c344fc139ec52c9653f2f1b4377e04",
+    "index": 0,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "5c53532f54bf1e325629c7108f5f4a3914211a4fe322b387e8e623ec423c1241"
+  },
+  {
+    "path": "train/wav/SSB0435/SSB04350005.wav",
+    "sha256": "2dd7de0db707de4317fff6d028ceaa2062a252ae4187d1a42c62595d1c9014e2",
+    "index": 4,
+    "target": "zhong4",
+    "choices": [
+      "chong2",
+      "zhong4"
+    ],
+    "text_sha256": "7d46de1420300ce56c8150ca24667fd126b8fa9ce3961d334b22dcb6317a7d3d"
+  },
+  {
+    "path": "train/wav/SSB0482/SSB04820002.wav",
+    "sha256": "d8c60bb0873bb561e2f8eab93935f005714a8516a969530380661269dae3336f",
+    "index": 20,
+    "target": "chang2",
+    "choices": [
+      "chang2",
+      "zhang3"
+    ],
+    "text_sha256": "caaa28e2bccafbe051abd33153f2d77bba563a70e0c4af2010380b7ea4ff3689"
+  },
+  {
+    "path": "train/wav/SSB0502/SSB05020005.wav",
+    "sha256": "662b45da477a93bc808f693e4c05ae2dd374f7b997ead7988b299147ce519cd6",
+    "index": 6,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "803118172e079ee0ce80269650673f5cc6e09933262cc90f3086c48176f60fe8"
+  },
+  {
+    "path": "train/wav/SSB0539/SSB05390010.wav",
+    "sha256": "8f9feeb9f7c857da5879df0f8f660f20af34e186cc1b2e47ecae6452f7566671",
+    "index": 1,
+    "target": "wei2",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "30c4c5b282f5eb3c8b50a1e6a4bef0826f034f60ec06fa40f8edd20a3be93793"
+  },
+  {
+    "path": "test/wav/SSB0009/SSB00090138.wav",
+    "sha256": "635aaffd261f53012a4ad892dadbee52d928efc2b176b769df9fd9d73a0238d1",
+    "index": 3,
+    "target": "zhe5",
+    "choices": [
+      "zhao2",
+      "zhe5"
+    ],
+    "text_sha256": "e1509f8d6d90c74e9e4a1a4415c55f9e0c2bcd5bf3c69ebf799a061062364f67"
+  },
+  {
+    "path": "test/wav/SSB0012/SSB00120163.wav",
+    "sha256": "760cba1088391e50ba2ef6723b73eacc41c1508292e0dad99d8d384d21493456",
+    "index": 3,
+    "target": "le4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "9703cd1185f61dc76694562ae9a2f4311e2c2afc9c0cf31107ed1f154e6a4933"
+  },
+  {
+    "path": "test/wav/SSB0018/SSB00180097.wav",
+    "sha256": "dd3cd2422e2a3169b96cc5bf2b7bf3e46b7a162c8487ef3ac584f2fe3602e28c",
+    "index": 4,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "283706d9d319179c45bd1cd02ba55350ee2559718e9c8d1999089cd13e30e9ea"
+  },
+  {
+    "path": "test/wav/SSB0057/SSB00570040.wav",
+    "sha256": "39f7e1d4734ceac354e17ccaf993f758666f8f8c6ddbc2b17b6fa4b90829a1ca",
+    "index": 3,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "a9f5086b2f789cca3b55afa11718d504d50c508ffc378d861fa9250f60fae6b9"
+  },
+  {
+    "path": "test/wav/SSB0112/SSB01120094.wav",
+    "sha256": "b8950ccf7c48525100306305d6c52d74aef447a24ad6d90b01ca05575ccc61c1",
+    "index": 3,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "af917a7c24d80efdc41c4ce3da76d9c3da41d56a1da1662713bd2a879f6f745f"
+  },
+  {
+    "path": "test/wav/SSB0139/SSB01390266.wav",
+    "sha256": "3089a42c2bb9751f40c456fe5c1873ebc09c9c86ac2364dc70473af4f3433c00",
+    "index": 0,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "cf614865b0e94afb091e731b9aaefaf3c1f6ee2773efa1c1ada6166425612292"
+  },
+  {
+    "path": "test/wav/SSB0145/SSB01450269.wav",
+    "sha256": "f97df70f8fcbce729dd0df2782545b3d571b18647c44a4132c771d74c4135c56",
+    "index": 4,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "35be3e72a31e79a370d121295f6dfa0c5d6b65da6a69e9b73994d009bd32ccee"
+  },
+  {
+    "path": "test/wav/SSB0193/SSB01930006.wav",
+    "sha256": "276ed3ed3a20faf35f6ac6edbd2677315e07d582aef206d15712f20b8f5906fd",
+    "index": 2,
+    "target": "fa1",
+    "choices": [
+      "fa1",
+      "fa4"
+    ],
+    "text_sha256": "3e546076b5e7778d40a6b437975673e3dc5a82868d32c64889118e9f15dd6b6b"
+  },
+  {
+    "path": "test/wav/SSB0197/SSB01970030.wav",
+    "sha256": "0b7132e8f90acbd4dc0c50b45efc8f063498d78fb0fbfbfef4f9f911c265ae78",
+    "index": 15,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "a53270ab96faa03200494bfdca1b415426b36644715fe60223bb758819a58d82"
+  },
+  {
+    "path": "test/wav/SSB0246/SSB02460317.wav",
+    "sha256": "d9d0f9c589a5d0d94612e0fc196109e5618bd13890ce8a37f60bfea6df13ee62",
+    "index": 1,
+    "target": "yue4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "5b98254cbb6aaf62fa7c32c8ddf2392ffe6453c4db597aaf12d0cf8e132f3801"
+  },
+  {
+    "path": "test/wav/SSB0267/SSB02670179.wav",
+    "sha256": "56726816c7fef07c71b8bb2d182f41ca6fdd8cc5941167e5256198723333c899",
+    "index": 1,
+    "target": "le4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "29d43768dccab949dd9064a7a19423bf2b392997f925be63936f9bc315b443f3"
+  },
+  {
+    "path": "test/wav/SSB0287/SSB02870414.wav",
+    "sha256": "ae330bebd6e3e45309758a0d5c62d49a3069feefe85ccccac076be15d9318a2d",
+    "index": 0,
+    "target": "wei4",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "6fb87cb5a6f6b2cca8e58281f1a28bda68cb08cf92f552f17485126c098f27ee"
+  },
+  {
+    "path": "test/wav/SSB0288/SSB02880072.wav",
+    "sha256": "971feb8569f4440ab00ba61ca61fae589e8b65a9e653517b59ab041170876ccc",
+    "index": 2,
+    "target": "de5",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "a896a4a060762790217f052cfad73fb335617d6b3be0b7f1a498f9ac068fb6b7"
+  },
+  {
+    "path": "test/wav/SSB0299/SSB02990037.wav",
+    "sha256": "ace7aa1cda178e8415b9ced6ae7f0f1f0228de62213a43deafc5307718bbfb4e",
+    "index": 3,
+    "target": "xing2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "029cd0d8f7c30633dcd474b5e908c2bea05ebb950b66d2bee40769a1afbd7b0e"
+  },
+  {
+    "path": "test/wav/SSB0316/SSB03160056.wav",
+    "sha256": "ec08d9cecc6c1324b1b375287bf2433db0039a7d49b9e876346c5fcf086c8b02",
+    "index": 3,
+    "target": "yue4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "193764ddbc403c3e341319e42bc12252604521ce4623f74d29f3676f1b7a6237"
+  },
+  {
+    "path": "test/wav/SSB0338/SSB03380469.wav",
+    "sha256": "96c2747dbbfd2b8ccd49d27382024881dd2b2b79dd14b029a8693aca3095e6fc",
+    "index": 1,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "ac6399c1fcf9bbada46a95e5850aca537f945500822502dbf285cd2af40b98c5"
+  },
+  {
+    "path": "test/wav/SSB0339/SSB03390507.wav",
+    "sha256": "f7a24b5c23b61f4b4ed201c4440c5a4fbe93ab6cb291c715ac22584cabc89a8f",
+    "index": 3,
+    "target": "yue4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "d57e68807b92fef01308fe60c9b4e1a9eab2cac7945f533631435296de5a27af"
+  },
+  {
+    "path": "test/wav/SSB0341/SSB03410142.wav",
+    "sha256": "6589c314d7960323dc4a194c830dac9dde4e7051919e851fb6353162a321355c",
+    "index": 0,
+    "target": "bei1",
+    "choices": [
+      "bei1",
+      "bei4"
+    ],
+    "text_sha256": "015845346aa9dc94f515bee8810b3a1dc4ed6f24fbbd434402ab8c8c0d59979f"
+  },
+  {
+    "path": "test/wav/SSB0342/SSB03420103.wav",
+    "sha256": "a82887d6b4f9eee121950d69a7cc1020c775c8c71db419e78a0e029b5b072293",
+    "index": 0,
+    "target": "bei4",
+    "choices": [
+      "bei1",
+      "bei4"
+    ],
+    "text_sha256": "23cc45d3c75dc803602d1961865866def6d03d40d8df3647263caae9bc69db40"
+  },
+  {
+    "path": "test/wav/SSB0354/SSB03540005.wav",
+    "sha256": "f005f5e9f33b5c6ca9cb8077d95a9c7e9597344ddd07697ffc485dda1b0cf41d",
+    "index": 1,
+    "target": "yue4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "db95142124934467ce25ba303416ab0a336497c498e709e2f522d789b76fb030"
+  },
+  {
+    "path": "test/wav/SSB0366/SSB03660142.wav",
+    "sha256": "b709b71b3171f45c6a61c8fd179eb05162e555c22b0d7621d01a5b9fddcdd636",
+    "index": 0,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "f0b772cc4eb35f93d338290075f675d5f8b4de8eb4134ce70aca60009f19df8b"
+  },
+  {
+    "path": "test/wav/SSB0394/SSB03940158.wav",
+    "sha256": "fa7277bb094c575b6a754e0a7edbe2c98534110166a6bddbd9d6792822656bf4",
+    "index": 3,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "f7b848ec044bc76d8bc2ec7c21ed269ee08745349c9083dc5e60961462ccdfaf"
+  },
+  {
+    "path": "test/wav/SSB0395/SSB03950309.wav",
+    "sha256": "8d0ec84e25134356f71ae8c1dbf0f7883b4376a4d478715a05af775e537f2083",
+    "index": 2,
+    "target": "wei2",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "d888616979ca14a4a856e19e8a5326cf13737608b1969d1b86c01189b3f8b2ab"
+  },
+  {
+    "path": "test/wav/SSB0407/SSB04070045.wav",
+    "sha256": "16dc0ecba036dae58df03035b01c4d75d81e9db8bcc59365a7d7331a564a0f8e",
+    "index": 2,
+    "target": "de5",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "bf16faa9c06bf736b413110169fa9b0ca0214bd21e56f4844f2d31d022012375"
+  },
+  {
+    "path": "test/wav/SSB0434/SSB04340132.wav",
+    "sha256": "42fc5afb52a602686795ad6c529e3c51140be2a38b4897462c8fad96637cbdf9",
+    "index": 3,
+    "target": "hao3",
+    "choices": [
+      "hao3",
+      "hao4"
+    ],
+    "text_sha256": "aeccb4b6bbdb7259b5eaf4193dd3e70e4e31ab64b69df449d6482b853c6416a3"
+  },
+  {
+    "path": "test/wav/SSB0470/SSB04700195.wav",
+    "sha256": "1031b1e5fd0bd21ba88014b340c9345f25f6895a681cb41ce9690b3a80ec98cf",
+    "index": 2,
+    "target": "de2",
+    "choices": [
+      "de2",
+      "de5",
+      "dei3"
+    ],
+    "text_sha256": "ee70eaba2df55d20c7c120340a76180fc4c6177b21be33535f47b883834c89ae"
+  },
+  {
+    "path": "test/wav/SSB0534/SSB05340393.wav",
+    "sha256": "f00f214348f0563ed8bc03cd222d520bd030185bddc05404b7644bab29769e2d",
+    "index": 1,
+    "target": "le4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "5c8888f518c4c4413065c4112e154313067e3363e4d10e1c8ae0abad8de5c745"
+  },
+  {
+    "path": "test/wav/SSB0535/SSB05350290.wav",
+    "sha256": "9daa08dc498f5665a321123908b4c9148a79580e8a346cc10379adda996fa37b",
+    "index": 2,
+    "target": "hang2",
+    "choices": [
+      "hang2",
+      "xing2"
+    ],
+    "text_sha256": "cd26a79bae62612f856a26f1e57cc95721eb13052eee5a183364c3534e27a81e"
+  },
+  {
+    "path": "test/wav/SSB0544/SSB05440016.wav",
+    "sha256": "5aa1e83294ce56735c49bdc05f7e75a91d55d26554e44084a70352648be2b37f",
+    "index": 0,
+    "target": "wei4",
+    "choices": [
+      "wei2",
+      "wei4"
+    ],
+    "text_sha256": "84d76392e82f8bfd34eea71f031517365c4f9c81d20744235830af267b39c3f2"
+  },
+  {
+    "path": "test/wav/SSB0565/SSB05650040.wav",
+    "sha256": "921fbb2bb5ad6f6c9d30fb67985998e03726f2df08e85fa0893f1a3881181d45",
+    "index": 2,
+    "target": "hai2",
+    "choices": [
+      "hai2",
+      "huan2"
+    ],
+    "text_sha256": "f4864bd63a3d49b17b95ebf9a5cad1972a826de97c38ce2b3fbf2d21483387f6"
+  },
+  {
+    "path": "test/wav/SSB0578/SSB05780006.wav",
+    "sha256": "4be8d0d2e4f80dd55227fc7419c76b59d8bbeac841a7c642c98ef7c00473a6d9",
+    "index": 0,
+    "target": "le4",
+    "choices": [
+      "le4",
+      "yue4"
+    ],
+    "text_sha256": "cc6102de1b7df3e5099ea0df07ac3fd9cf08a80afb0ad37a41aec1b04663ba61"
+  },
+  {
+    "path": "test/wav/SSB0590/SSB05900401.wav",
+    "sha256": "26eb0fdecad49763bcc59e4f2be617f6f580f7b4fe21738c048ebb43183a9881",
+    "index": 9,
+    "target": "zhang3",
+    "choices": [
+      "chang2",
+      "zhang3"
+    ],
+    "text_sha256": "fd6240720511898a7c72df740bb3ff6024560f408ebb5227c2d7172ba5e0bc7f"
+  }
+]

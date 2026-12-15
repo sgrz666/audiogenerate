@@ -1,0 +1,35 @@
+model_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b
+train_data: calibration/mono.jsonl
+output_dir: /data/shangguanrz/projectsss/speakgenerate/ming-rl-20261214-01/runs/rl_v4/mpa_smoke
+mode: mpa
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+train_heads: []
+gradient_checkpointing: false
+speaker_dropout: 0.0
+min_duration: 1.0
+max_duration: 30.0
+max_sequence_length: 1024
+max_tokens_per_batch: 800
+epochs: 3
+learning_rate: 0.0001
+min_learning_rate: 1.0e-06
+warmup_steps: 0
+weight_decay: 0.01
+gradient_clip: 1.0
+save_every_steps: 2
+keep_last_checkpoints: 20
+log_every_steps: 1
+seed: 42
+init_adapter_path: /data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/ming_0.5b_sft/A_best.pt
+max_steps: 2
+mpa:
+  dropout: 0.1
+  data_version: v4-hsk-g2pw-mono-1

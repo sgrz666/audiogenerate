@@ -65,6 +65,9 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         self.spk_head = nn.Linear(192, self.model.config.hidden_size, bias=True)
         self._tokenizer = None
         self.post_init()
+        if getattr(config, "mpa", None):
+            from pronunciation_adapter import attach
+            attach(self, config.mpa)
 
     # Weight tying runs against the outermost model, so these have to be
     # delegated or ``_tied_weights_keys`` above is inert. The inner LLM ties
@@ -271,7 +274,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         # An empty function to be compatible with the PEFT library for LoRA training. This function is not used in practice.
         pass
 
-    def prepare_input_embed(self, prompt, text, spk_emb=None, instruction=None, prompt_latent=None, prompt_text=None, use_zero_spk_emb=False):
+    def prepare_input_embed(self, prompt, text, spk_emb=None, instruction=None, prompt_latent=None, prompt_text=None, use_zero_spk_emb=False, pronunciation=None):
         """Build the input sequence and splice in the continuous features.
 
         The token layout comes from ``prompt_contract`` so that it stays in
@@ -295,6 +298,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
             projected_latent = self.linear_proj_audio(projected_latent)
             projected_latent = projected_latent.reshape(bsz, -1, projected_latent.size(-1))
 
+        layout = {}
         input_part, spk_positions, latent_position = prompt_contract.build_input_ids(
             self.tokenizer,
             self.model_type,
@@ -303,6 +307,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
             num_speakers=len(projected_spk_emb),
             instruction=instruction,
             prompt_text=prompt_text,
+            target_layout=layout,
             prompt_latent_steps=0 if projected_latent is None else projected_latent.size(1),
         )
 
@@ -310,6 +315,9 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         inputs_embeds = self.model.get_input_embeddings()(input_ids).to(self.device)
 
         # NOTE: This implementation currently assumes a batch size of 1.
+        if pronunciation:
+            from pronunciation_adapter import inject
+            inputs_embeds = inject(self,inputs_embeds[0],layout,pronunciation)[None]
         for position, se in zip(spk_positions, projected_spk_emb):
             inputs_embeds[0, position] = se.to(inputs_embeds.dtype)
 
@@ -364,6 +372,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         temperature=0,
         use_zero_spk_emb=False,
         prompt_latent=None,
+        pronunciation=None,
     ):
         # Prepare inputs
         if prompt_text is None:
@@ -377,6 +386,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
             spk_emb=spk_emb,
             instruction=instruction,
             prompt_latent=prompt_latent,
+            pronunciation=pronunciation,
             prompt_text=prompt_text,
             use_zero_spk_emb=use_zero_spk_emb
         )
@@ -491,6 +501,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         temperature=0,
         use_zero_spk_emb=False,
         prompt_latent=None,
+        pronunciation=None,
     ):
         sampled_tokens_list = []
         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
@@ -507,6 +518,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
                     temperature=temperature,
                     use_zero_spk_emb=use_zero_spk_emb,
                     prompt_latent=prompt_latent,
+                    pronunciation=pronunciation,
             ):
                 sampled_tokens_list.append(sampled_tokens)
 

@@ -136,6 +136,7 @@ def build_input_ids(
     instruction: str = None,
     prompt_text: str = None,
     prompt_latent_steps: int = 0,
+    target_layout=None,
 ) -> Tuple[List[int], List[int], int]:
     """Assemble the input sequence and the rows to overwrite with features.
 
@@ -174,12 +175,16 @@ def build_input_ids(
     )
     turn_end = encode(DENSE_USER_SUFFIX) + encode(DENSE_ASSISTANT_PREFIX)
 
+    target_ids = encode(text)
+    if target_layout is not None:
+        target_layout.update(text=text,ids=target_ids,
+                             start=len(head)+len(speaker_block)+len(text_prefix)+len(prompt_text_block))
     input_ids = (
         head
         + speaker_block
         + text_prefix
         + prompt_text_block
-        + encode(text)
+        + target_ids
         + turn_end
         + instruction_block
         + encode(AUDIO_START)

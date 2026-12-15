@@ -41,15 +41,23 @@ def configure_training(network, config):
     if config.get('training_mode') == 'rl':
         from sft.rl.policy import configure_policy
         return configure_policy(network, config)
-    if mode == 'lora':
+    if mode == 'mpa':
+        if not config.get('mpa'):
+            raise ValueError('Adapter-only training requires mpa options')
+        network.requires_grad_(False)
+    elif mode == 'lora':
         from peft import LoraConfig, get_peft_model
         network.model = get_peft_model(network.model, LoraConfig(
             task_type='CAUSAL_LM', bias='none',
             **config.get('lora', {'r': 8, 'lora_alpha': 16, 'lora_dropout': 0.05,
                                 'target_modules': ['q_proj', 'k_proj', 'v_proj', 'o_proj']})))
     elif mode != 'full':
-        raise ValueError('mode must be full or lora')
-    heads = config.get('train_heads', list(HEADS))
+        raise ValueError('mode must be full, lora or mpa')
+    from pronunciation_adapter import attach
+    attach(network, config.get('mpa'))
+    heads = config.get('train_heads', [] if config.get('mpa') else list(HEADS))
+    if mode == 'mpa' and heads:
+        raise ValueError('MPA-only training cannot update acoustic heads')
     unknown = set(heads) - set(HEADS)
     if unknown:
         raise ValueError(f'Unknown train_heads: {sorted(unknown)}')
@@ -138,13 +146,17 @@ class DenseSFT(nn.Module):
                 reference = F.pad(reference, (0, 0, 0, (-reference.size(0)) % patch))
                 if reference.size(0) // patch != row['_reference_steps']:
                     raise ValueError(f'{row["_id"]}: reference length differs from the indexed length')
+            layout = {}
             ids, speaker_slots, reference_start = prefix_for(
-                row, net.tokenizer, 0 if reference is None else reference.size(0) // patch)
+                row, net.tokenizer, 0 if reference is None else reference.size(0) // patch, target_layout=layout)
             start = len(ids)
             ids += [net.tokenizer.convert_tokens_to_ids(prompt_contract.AUDIO_PATCH)] * n
             if len(ids) != start + row['_steps']:
                 raise ValueError(f'{row["_id"]}: actual audio length differs from the indexed length')
             embedding = net.get_input_embeddings()(torch.tensor(ids, device=self.device))
+            if row.get('pronunciation'):
+                from pronunciation_adapter import inject
+                embedding = inject(net, embedding, layout, row['pronunciation'])
             speaker = row['_speaker'] if '_speaker' in row else self.speaker(row)
             if speaker is not None:
                 value = net.spk_head(speaker)

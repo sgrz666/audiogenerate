@@ -27,7 +27,7 @@ DEFAULTS = dict(mode='full', seed=42, epochs=1, max_steps=None, learning_rate=1e
                 speaker_dropout=0.5, gradient_checkpointing=True,
                 num_workers=0, save_every_steps=100, keep_last_checkpoints=2,
                 log_every_steps=10)
-EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads', 'training_mode', 'init_adapter_path', 'pronunciation_focus'}
+EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads', 'training_mode', 'init_adapter_path', 'pronunciation_focus', 'mpa', 'pronunciation_adapter'}
 
 
 def read_config(filename):
@@ -99,10 +99,18 @@ def main():
     if config.get("init_adapter_path"):
         from sft.rl.policy import apply_sft_checkpoint
         apply_sft_checkpoint(network, config["init_adapter_path"])
+    if config.get('pronunciation_adapter'):
+        from sft.rl.policy import apply_sft_checkpoint
+        apply_sft_checkpoint(network, config['pronunciation_adapter'])
     configure_training(network, config)
+    if config.get('mpa'):
+        config['mpa'] = {**config['mpa'], **network.pronunciation_adapter.options}
     model = DenseSFT(network, model_dir, speaker_dropout=config['speaker_dropout']).train()
     dataset = TTSDataset(config['train_data'], network.tokenizer, network.config,
                          **{k: config[k] for k in ('min_duration', 'max_duration', 'max_sequence_length')})
+    if config.get("mpa"):
+        from pronunciation_adapter import validate_training_controls
+        validate_training_controls(dataset,network.tokenizer,config)
     if config.get("pronunciation_focus"):
         from sft.rl.pronunciation import attach_focus
         attach_focus(dataset, config["pronunciation_focus"])
@@ -160,6 +168,12 @@ def main():
             if not torch.isfinite(losses['loss']):
                 raise RuntimeError('Nonfinite training loss')
             losses['loss'].backward()
+            components = {}
+            if config.get('mpa'):
+                for label,prefix in [('mpa','pronunciation_adapter.'),('ar','model.')]:
+                    grads=[p.grad.detach().float().square().sum() for name,p in network.named_parameters()
+                           if name.startswith(prefix) and p.grad is not None]
+                    components[label+'_grad']=float(torch.stack(grads).sum().sqrt()) if grads else 0.
             gradient = torch.nn.utils.clip_grad_norm_(
                 (p for p in model.parameters() if p.requires_grad), config['gradient_clip'], error_if_nonfinite=True)
             learning_rate = optimizer.param_groups[0]['lr']
@@ -169,7 +183,7 @@ def main():
             if rank == 0 and (step % config['log_every_steps'] == 0 or step == 1):
                 record = dict(step=step, epoch=epoch, loss=float(losses['loss'].detach()),
                               flow_loss=float(losses['flow_loss']), stop_loss=float(losses['stop_loss']),
-                              gradient_norm=float(gradient), learning_rate=learning_rate)
+                              gradient_norm=float(gradient), learning_rate=learning_rate, **components)
                 print(json.dumps(record), flush=True)
                 with (output / 'train.jsonl').open('a') as stream:
                     stream.write(json.dumps(record) + '\n')

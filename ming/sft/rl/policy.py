@@ -91,6 +91,9 @@ def apply_sft_checkpoint(network: nn.Module, checkpoint_path: str | Path) -> dic
 
     origin = saved.get("config") or {}
     lora_cfg = origin.get("lora") or origin.get("trainable") or {}
+    if any(k.startswith("pronunciation_adapter.") for k in params):
+        from pronunciation_adapter import attach
+        attach(network,origin["mpa"])
     weights = dict(network.named_parameters())
     consumed: set[str] = set()
     merged_lora = 0
@@ -217,6 +220,8 @@ def configure_policy(network: nn.Module, config: dict[str, Any]) -> str:
             network.boundary_head = nn.Sequential(nn.LayerNorm(size,elementwise_affine=False),
                                                   nn.Linear(size, 1, device=device))
         network.stop_head.requires_grad_(bool(aux["stop"]))
+    from pronunciation_adapter import attach
+    attach(network, config.get("mpa"))
     network.eval()
     return mode
 
@@ -237,6 +242,8 @@ def classify_parameter(name: str) -> str:
     """Bucket a Ming parameter name into ar / dit / head / audio / other."""
     if name.startswith(("duration_head.", "boundary_head.", "stop_head.")):
         return name.split(".")[0]
+    if name.startswith("pronunciation_adapter."):
+        return "mpa"
     if name.startswith("audio."):
         return "audio"
     if name.startswith("model."):
@@ -275,6 +282,8 @@ class PolicyManager:
         if config.get("quality_adapter"):
             self.init_info = {"previous": self.init_info, "quality": apply_sft_checkpoint(
                 network, config["quality_adapter"])}
+        from pronunciation_adapter import attach
+        attach(network, config.get("mpa"))
         self.reference_network = clone_frozen_network(network)
         self.initial_reference_digest = parameter_digest(self.reference_network)
 
@@ -320,7 +329,7 @@ class PolicyManager:
         return self.old_policy_version if self.old_network is not None else self.policy_version
 
     def parameter_summary(self) -> dict[str, Any]:
-        counts: dict[str, int] = {"ar": 0, "dit": 0, "head": 0, "duration_head": 0, "boundary_head": 0, "stop_head": 0, "other_head": 0, "audio": 0, "other": 0}
+        counts: dict[str, int] = {"mpa": 0, "ar": 0, "dit": 0, "head": 0, "duration_head": 0, "boundary_head": 0, "stop_head": 0, "other_head": 0, "audio": 0, "other": 0}
         trainable_names: list[str] = []
         for name, p in self.current_network.named_parameters():
             if p.requires_grad:
@@ -341,7 +350,7 @@ class PolicyManager:
         }
 
     def component_grad_norms(self) -> dict[str, float]:
-        sq: dict[str, float] = {"ar": 0.0, "dit": 0.0, "head": 0.0, "duration_head": 0., "boundary_head": 0., "stop_head": 0., "other_head": 0.0, "other": 0.0, "total": 0.0}
+        sq: dict[str, float] = {"mpa": 0., "ar": 0.0, "dit": 0.0, "head": 0.0, "duration_head": 0., "boundary_head": 0., "stop_head": 0., "other_head": 0.0, "other": 0.0, "total": 0.0}
         for name, p in self.current_network.named_parameters():
             if p.requires_grad and p.grad is not None:
                 val = float(p.grad.detach().float().pow(2).sum().item())
@@ -352,7 +361,7 @@ class PolicyManager:
         return {k: v ** 0.5 for k, v in sq.items()}
 
     def component_param_deltas(self) -> dict[str, float]:
-        sq: dict[str, float] = {"ar": 0.0, "dit": 0.0, "head": 0.0, "duration_head": 0., "boundary_head": 0., "stop_head": 0., "other_head": 0.0, "other": 0.0, "total": 0.0}
+        sq: dict[str, float] = {"mpa": 0., "ar": 0.0, "dit": 0.0, "head": 0.0, "duration_head": 0., "boundary_head": 0., "stop_head": 0., "other_head": 0.0, "other": 0.0, "total": 0.0}
         for name, p in self.current_network.named_parameters():
             if name in self._init_trainable:
                 diff = p.detach().to(device="cpu", dtype=torch.float32) - self._init_trainable[name]
