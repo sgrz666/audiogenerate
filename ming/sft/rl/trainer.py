@@ -121,6 +121,7 @@ RL_DEFAULTS: dict[str, Any] = {
 RL_TOP_KEYS = set(RL_DEFAULTS) | {
     "model_path", "train_data", "output_dir", "rollout", "trainable",
     "reward", "std_floors", "grow", "loca", "nft", "scheduler",
+    "exclusive_defects", "quality_adapter", "rate_centers", "pronunciation_adapter", "device", "group_relative", "temporal", "pronunciation",
     "content_guard", "local_credit", "local_reward_options", "gradient_attribution",
 }
 
@@ -188,11 +189,19 @@ def validate_rl_config(raw: dict[str, Any]) -> dict[str, Any]:
             "phoneme": 0.0, "prosody": 0.0, "naturalness": 0.0, "number": 0.0,
         }
     cfg["reward"] = {**reward_defaults, **(raw.get("reward") or {})}
-    if float(cfg["reward"].get("phoneme", 0.0)) > 0.0:
-        raise ValueError(
-            "phoneme/polyphone reward weight > 0 is disabled because no verified context G2P "
-            "and acoustic phoneme verifier is installed in this environment"
-        )
+    pron = cfg.get("pronunciation") or {}
+    if float(cfg["reward"].get("phoneme", 0.0)) > 0 or pron.get("local"):
+        if not all(pron.get(key) for key in ("model", "vocab", "labels")):
+            raise ValueError("phoneme/polyphone reward requires a calibrated acoustic model, vocab and human labels")
+        if cfg["std_mode"] != "robust_quality" or cfg["reward_scheduler"] not in ("static","quality_first"):
+            raise ValueError("Pronunciation needs masked robust_quality and fixed reward scheduling")
+        if pron.get("local") and not (cfg.get("group_relative") or {}).get("enabled"):
+            raise ValueError("Pronunciation-LoCA needs group_relative")
+        if (pron.get("min_clips",30) < 2 or not 0 < pron.get("min_accuracy",.9) <= 1
+                or not 0 < pron.get("min_coverage",.8) <= 1):
+            raise ValueError("Invalid pronunciation calibration thresholds")
+    elif pron:
+        raise ValueError("Set reward.phoneme or pronunciation.local")
 
     default_floors = DEFAULT_QUALITY_STD_FLOORS if cfg["std_mode"] == "robust_quality" else {"cer": 0.05, "speaker": 0.02}
     cfg["std_floors"] = {**default_floors, **dict(raw.get("std_floors") or {})}
@@ -234,6 +243,30 @@ def validate_rl_config(raw: dict[str, Any]) -> dict[str, Any]:
         **(raw.get("local_reward_options") or {}),
     }
 
+    relative = cfg["group_relative"] = {
+        "enabled": False, "phrase_size": 4, "floors": {}, "regenerate_every": 0,
+        **(raw.get("group_relative") or {}),
+    }
+    if relative["enabled"]:
+        if not is_multireward or not cfg["loca"]["use_local_credit"]:
+            raise ValueError("Group comparison requires active Multi-Reward LoCA")
+        if relative["phrase_size"] < 2 or relative["regenerate_every"] < 0:
+            raise ValueError("Invalid group comparison options")
+        if any(not math.isfinite(v) or v <= 0 for v in relative["floors"].values()):
+            raise ValueError("Invalid local standard deviation floor")
+    aux = cfg["temporal"] = {"enabled": False, "duration": .05, "stop": .01,
+                             "boundary": .02, **(raw.get("temporal") or {})}
+    if aux["enabled"]:
+        if cfg["trainable"]["mode"] not in ("ar_lora","ar_dit_lora","full"):
+            raise ValueError("Temporal supervision needs a trainable AR backbone")
+        if any(not math.isfinite(aux[k]) or aux[k] < 0 for k in ("duration","stop","boundary")) or not aux["duration"]:
+            raise ValueError("Invalid temporal coefficients")
+    if cfg.get("device","cuda") not in ("cpu","cuda"):
+        raise ValueError("Use cpu or cuda")
+
+    if pron.get("local"):
+        relative["local_pronunciation"] = True
+        cfg["local_credit"]["phoneme"] = dict(enabled=True,alpha=float(pron.get("alpha",.2)),lambda_weight=1.)
     # Resolve ContentGuard config
     cg_obj = ContentGuardConfig.from_dict(raw.get("content_guard"))
     cfg["content_guard"] = {
@@ -307,6 +340,10 @@ def load_rl_cases(paths: list[str], config: dict[str, Any]) -> tuple[list[dict[s
             cases.append(item)
     if not cases:
         raise ValueError("No RL cases loaded from train_data")
+    if config.get("quality_adapter"):
+        digest.update(Path(config["quality_adapter"]).resolve().read_bytes())
+    if config.get("pronunciation_adapter"):
+        digest.update(Path(config["pronunciation_adapter"]).resolve().read_bytes())
     if config.get("init_adapter_path"):
         digest.update(Path(config["init_adapter_path"]).resolve().read_bytes())
     return cases, digest.hexdigest()
@@ -321,11 +358,12 @@ def _extract_reward_components(scores: list[dict[str, Any]]) -> dict[str, list[f
         "prosody": [s["prosody"] for s in scores],
         "naturalness": [s["naturalness"] for s in scores],
         "number": [s["number_reward"] for s in scores],
+        "phoneme": [s.get("phoneme") for s in scores],
     }
 
 
 def _extract_reward_valid_masks(scores: list[dict[str, Any]]) -> dict[str, list[bool]]:
-    keys = ("cer", "content", "speaker", "speaking_rate", "prosody", "naturalness", "number")
+    keys = ("cer", "content", "speaker", "speaking_rate", "prosody", "naturalness", "number", "phoneme")
     return {
         k: [bool((s.get("reward_valid") or {}).get(k, True)) for s in scores]
         for k in keys
@@ -344,6 +382,8 @@ def _aggregate_eval(records: list[dict[str, Any]]) -> dict[str, Any]:
     defect_vals = [r["acoustic_defect_free_score"] for r in records if r.get("acoustic_defect_free_score") is not None]
     pros_v2_vals = [r["prosody_v2"] for r in records if r.get("prosody_v2") is not None]
     rate_v2_vals = [r["speaking_rate_v2"] for r in records if r.get("speaking_rate_v2") is not None]
+    readings = [u for r in records for u in r.get("pronunciation_units", [])]
+    requested = sum(r.get("pronunciation_requested",0) for r in records)
     return {
         "clips": len(records),
         "micro_cer": errs / max(1, counts["characters"]),
@@ -364,7 +404,10 @@ def _aggregate_eval(records: list[dict[str, Any]]) -> dict[str, Any]:
         "acoustic_defect_free_score": fmean(defect_vals) if defect_vals else None,
         "number_accuracy": fmean(num_accs) if num_accs else None,
         "number_cases": len(num_accs),
-        "polyphone_missing_rate": 1.0,
+        "polyphone_missing_rate": 1-len(readings)/requested if requested else None,
+        "polyphone_accuracy": fmean(u["margin"]>0 for u in readings) if readings else None,
+        "polyphone_requested": requested,
+        "polyphone_covered": len(readings),
         "stop_rate": fmean(float(r["stopped"]) for r in records),
         "severe_rate": fmean(float(r["severe"]) for r in records),
         "mean_duration_s": fmean(r["duration_s"] for r in records),
@@ -388,6 +431,7 @@ def evaluate_policy(
     *,
     policy_version: int,
     campplus: SpeakerVerifier | None = None,
+    backend=None,
 ) -> dict[str, Any]:
     """Run paired deterministic evaluation, saving WAVs and detailed JSONL."""
     audio_dir = output_dir / f"eval_{stage}"
@@ -422,6 +466,9 @@ def evaluate_policy(
                 exam_type=case.get("exam_type"),
                 pause_targets=case.get("pause_targets"),
             )
+            if backend is not None:
+                from sft.rl.pronunciation import annotate
+                annotate(backend,case,sc,r,config["loca"]["timing_confidence"])
             camp_sim = None
             if campplus is not None:
                 try:
@@ -457,12 +504,14 @@ def evaluate_policy(
 
 
 def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dict[str, Any]:
-    """Execute unified V1/V2 online RL training on CUDA."""
-    if not torch.cuda.is_available():
+    """Execute online training on CUDA or explicitly selected CPU."""
+    if config.get("device","cuda") == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("RL training requires a CUDA GPU")
-    device = torch.device("cuda", 0)
-    torch.cuda.set_device(device)
-    torch.cuda.reset_peak_memory_stats(device)
+    device = torch.device("cpu" if config.get("device") == "cpu" else "cuda:0")
+    if device.type == "cuda":
+        torch.cuda.set_device(device)
+        torch.cuda.reset_peak_memory_stats(device)
+    relative = config["group_relative"]
 
     seed = int(config["seed"])
     random.seed(seed)
@@ -481,6 +530,18 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         eval_paths = [config["eval_data"]] if isinstance(config["eval_data"], str) else list(config["eval_data"])
         eval_cases, _ = load_rl_cases(eval_paths, config)
 
+    backend = None
+    if config.get("pronunciation"):
+        from sft.rl.pronunciation import verified_backend, annotate
+        from sft.rl.reading_data import audit_splits
+        audit_splits(train_cases+eval_cases)
+        if any(c["split"] != "train" for c in train_cases) or any(c["split"] == "train" for c in eval_cases):
+            raise ValueError("Invalid pronunciation split")
+        if not any(c.get("readings") for c in train_cases[:int(config.get("max_steps") or len(train_cases))*config["prompts_per_step"]]):
+            raise ValueError("Training set lacks reviewed competing readings")
+        backend, calibration = verified_backend(config["pronunciation"], train_cases+eval_cases)
+        dataset_fp = hashlib.sha256((dataset_fp+json.dumps(calibration,sort_keys=True)).encode()).hexdigest()
+        (output/"calibration.json").write_text(json.dumps(calibration,indent=2),encoding="utf8")
     network, model_dir = load_network(config["model_path"], device)
     config["model_path"] = model_dir
 
@@ -546,7 +607,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
     (output / "policy_summary.json").write_text(
         json.dumps(
             {**param_summary, "dataset_fingerprint": dataset_fp, "train_cases": len(train_cases),
-             "eval_cases": len(eval_cases), "target_steps": target_steps, "gpu": torch.cuda.get_device_name(0)},
+             "eval_cases": len(eval_cases), "target_steps": target_steps, "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None},
             indent=2, ensure_ascii=False,
         ),
         encoding="utf-8",
@@ -571,6 +632,8 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         content_guard=cg_cfg,
     )
 
+    scorer.exclusive_defects = bool(config.get("exclusive_defects",False))
+    scorer.rate_centers = bool(config.get("rate_centers",False))
     local_engine = None
     if credit_mode == "multireward_loca":
         lopt = config["local_reward_options"]
@@ -606,7 +669,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
     if eval_cases and step == 0 and config.get("run_eval_before", True):
         eval_before = evaluate_policy(
             pm.current_network, prompt_cache, scorer, eval_cases, list(config["eval_seeds"]),
-            output, "before", config, policy_version=pm.policy_version, campplus=campplus,
+            output, "before", config, policy_version=pm.policy_version, campplus=campplus, backend=backend,
         )
         print(json.dumps({"event": "eval_before", **eval_before}, ensure_ascii=False), flush=True)
 
@@ -630,38 +693,51 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         ]
 
         t_roll = time.perf_counter()
-        rollouts = []
-        scores = []
         r_ver = pm.rollout_version
-        for p_i, case in enumerate(batch_cases):
-            for g_i in range(group_size):
-                r_seed = seed + step * 1000 + p_i * 100 + g_i
-                r = rollout_utterance(
-                    pm.rollout_network, prompt_cache, case, r_seed,
-                    policy_version=r_ver,
-                    cfg=float(rcfg["cfg"]),
-                    sigma=float(rcfg["sigma"]),
-                    temperature=float(rcfg["temperature"]),
-                    flow_steps=rcfg["flow_steps"],
-                    max_decode_steps=int(rcfg["max_decode_steps"]),
-                )
-                if config["save_rollout_audio"]:
-                    sf.write(
-                        rollout_dir / f"step{step:04d}_p{p_i}_g{g_i}_{case['id']}_s{r_seed}.wav",
-                        r.waveform, r.sample_rate, subtype="FLOAT",
+
+        def collect(prefix):
+            rollouts = []
+            scores = []
+            for p_i, case in enumerate(batch_cases):
+                for g_i in range(group_size):
+                    r_seed = seed + step * 1000 + p_i * 100 + g_i
+                    r = rollout_utterance(
+                        pm.rollout_network, prompt_cache, case, r_seed,
+                        policy_version=pm.rollout_version,
+                        cfg=float(rcfg["cfg"]),
+                        sigma=float(rcfg["sigma"]),
+                        temperature=float(rcfg["temperature"]),
+                        flow_steps=rcfg["flow_steps"],
+                        max_decode_steps=int(rcfg["max_decode_steps"]),
                     )
-                sc = scorer.score(
-                    r.waveform, r.sample_rate, case["text"], case["prompt_wav"],
-                    stopped=r.stopped,
-                    target_cpm=case.get("target_cpm"),
-                    target_cpm_range=case.get("target_cpm_range"),
-                    hsk_level=case.get("hsk_level"),
-                    exam_type=case.get("exam_type"),
-                    pause_targets=case.get("pause_targets"),
-                )
-                sc["reference_wav"] = case["prompt_wav"]
-                rollouts.append(r)
-                scores.append(sc)
+                    if config["save_rollout_audio"]:
+                        sf.write(
+                            rollout_dir / f"{prefix}step{step:04d}_p{p_i}_g{g_i}_{case['id']}_s{r_seed}.wav",
+                            r.waveform, r.sample_rate, subtype="FLOAT",
+                        )
+                    sc = scorer.score(
+                        r.waveform, r.sample_rate, case["text"], case["prompt_wav"],
+                        stopped=r.stopped,
+                        target_cpm=case.get("target_cpm"),
+                        target_cpm_range=case.get("target_cpm_range"),
+                        hsk_level=case.get("hsk_level"),
+                        exam_type=case.get("exam_type"),
+                        pause_targets=case.get("pause_targets"),
+                    )
+                    if backend is not None:
+                        annotate(backend,case,sc,r,config["loca"]["timing_confidence"])
+                    if case.get("phrases"):
+                        spans = case["phrases"]
+                        if any(not 0 <= a < b <= len(sc["reference_normalized"]) or
+                               (i and a < spans[i-1][1]) for i,(a,b) in enumerate(spans)):
+                            raise ValueError("Expected sorted non-overlapping normalized phrase spans")
+                        sc["phrase_spans"] = dict(spans)
+                    sc["reference_wav"] = case["prompt_wav"]
+                    rollouts.append(r)
+                    scores.append(sc)
+            return rollouts, scores
+
+        rollouts, scores = collect("")
         rollout_s = time.perf_counter() - t_roll
 
         replay_consistency = None
@@ -694,6 +770,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         rows = None
         local_bundle = None
         multireward_diag = None
+        unit_trace = None
         update_trigger = "global"
         skip_reason = None
         should_update = not adv_info["skip_update"]
@@ -704,7 +781,15 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             rows = build_replay_rows(rollouts, pm.current, replay_mode=config["replay_mode"])
             patch_size = int(pm.current_network.patch_size)
             vf_list = [int(r_obj["_valid_frames"]) for r_obj in rows]
-            local_bundle = local_engine.extract_batch(rollouts, scores, vf_list, patch_size=patch_size).to(device)
+            local_bundle = local_engine.extract_batch(rollouts, scores, vf_list, patch_size=patch_size)
+            if relative["enabled"]:
+                from sft.rl.group_credit import apply_group_credit
+                credit_inputs, unit_trace, defects = apply_group_credit(
+                    local_bundle, scores, vf_list, group_size, relative, config["loca"]["timing_confidence"])
+                credit_inputs = {k: {name: val.to(device) for name,val in item.items()}
+                                 for k,item in credit_inputs.items()}
+            else:
+                credit_inputs = local_bundle.to(device).as_credit_inputs()
             # Check whether local credit itself has nonzero reliable variance
             if not should_update and bool(config["loca"].get("allow_local_only_update", False)):
                 pad_masks = []
@@ -717,7 +802,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                 tmp_mask = torch.cat(pad_masks, dim=0)
                 _, _, _, probe_diag = compute_multireward_local_advantages(
                     adv_info["flat_advantages"],
-                    local_bundle.as_credit_inputs(),
+                    credit_inputs,
                     tmp_mask,
                     dim_configs=config["local_credit"],
                     counts=[int(r_obj["_steps"]) for r_obj in rows],
@@ -795,7 +880,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                     _ga_forward,
                     named_trainable,
                     flat_adv,
-                    local_bundle.as_credit_inputs(),
+                    credit_inputs,
                     config["local_credit"],
                     counts=counts,
                     m_plus=float(config["loca"]["m_plus"]),
@@ -836,7 +921,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                     assert local_bundle is not None
                     a_frame, delta_frame, per_dim_deltas, multireward_diag = compute_multireward_local_advantages(
                         flat_adv,
-                        local_bundle.as_credit_inputs(),
+                        credit_inputs,
                         valid_mask,
                         dim_configs=config["local_credit"],
                         counts=counts,
@@ -855,18 +940,26 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                         use_thresholds=bool(loca_cfg["use_thresholds"]),
                         reduction=config["loss_reduction"],
                     )
+                    if relative["enabled"]:
+                        from sft.rl.group_credit import gradient_diagnostics
+                        multireward_diag.update(gradient_diagnostics(
+                            loss, cur_pred, ref_pred, target_v, valid_mask, flat_adv, counts,
+                            a_frame, delta_frame, defects.to(device), loca_cfg, config["loss_reduction"]))
                     if config.get("save_local_traces", False):
                         trace = {
                             "step": step,
                             "sample_ids": [c["id"] for c in batch_cases],
                             "counts": [int(c) for c in counts],
                             "sentence_advantages": [float(x) for x in flat_adv.detach().cpu().tolist()],
+                            "units": unit_trace,
+                            "seeds": [r.seed for r in rollouts],
                             "a_frame": a_frame.detach().cpu().tolist(),
                             "total_delta": delta_frame.detach().cpu().tolist(),
                             "per_dim_delta": {k: v.detach().cpu().tolist() for k, v in per_dim_deltas.items()},
                             "per_dim_quality": {k: v.quality.detach().cpu().tolist() for k, v in local_bundle.per_dim.items()},
-                            "per_dim_valid": {k: v.valid_mask.detach().cpu().tolist() for k, v in local_bundle.per_dim.items()},
-                            "per_dim_confidence": {k: v.confidence.detach().cpu().tolist() for k, v in local_bundle.per_dim.items()},
+                            "effective_quality": {k:v["quality"].cpu().tolist() for k,v in credit_inputs.items()},
+                            "per_dim_valid": {k:v["valid_mask"].cpu().tolist() for k,v in credit_inputs.items()},
+                            "per_dim_confidence": {k:v["confidence"].cpu().tolist() for k,v in credit_inputs.items()},
                         }
                         (trace_dir / f"step{step:04d}.json").write_text(
                             json.dumps(trace, ensure_ascii=False), encoding="utf-8"
@@ -922,6 +1015,12 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             else:
                 raise ValueError(f"Unknown rl_algorithm: {alg}")
 
+            if config["temporal"]["enabled"]:
+                from sft.rl.temporal import recording_auxiliary
+                with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+                    extra, aux_diag = recording_auxiliary(pm.current, batch_cases, rows, group_size, config["temporal"])
+                loss = loss + extra
+                ldiag.update(aux_diag, flow_rl_loss=ldiag["loss"], loss=loss.detach())
             if not torch.isfinite(loss):
                 raise RuntimeError(f"Nonfinite RL loss at step {step}: {loss}")
 
@@ -949,6 +1048,19 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
                 ema.step(trainable_params, updates_applied - 1)
 
         update_s = time.perf_counter() - t_upd
+        if updated and unit_trace is not None and relative["regenerate_every"] and step % relative["regenerate_every"] == 0:
+            from sft.rl.group_credit import paired_improvement
+            post, measurements = collect("after_")
+            if [(r.sample_id,r.seed) for r in post] != [(r.sample_id,r.seed) for r in rollouts]:
+                raise RuntimeError("Regeneration mismatch")
+            lengths = [r["_valid_frames"] for r in build_replay_rows(post, pm.current, replay_mode=config["replay_mode"])]
+            bundle = local_engine.extract_batch(post, measurements, lengths, patch_size=patch_size)
+            _, after_units, _ = apply_group_credit(bundle, measurements, lengths, group_size, relative,
+                                                    config["loca"]["timing_confidence"])
+            multireward_diag["post_update_local_improvement"] = paired_improvement(unit_trace, after_units)
+            multireward_diag["post_stop_count"] = sum(int(r.stopped) for r in post)
+            if config["save_local_traces"]:
+                (trace_dir/f"after_{step:04d}.json").write_text(json.dumps(after_units), encoding="utf-8")
         record = {
             "step": step,
             "updated": updated,
@@ -968,6 +1080,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             "sample_ids": [c["id"] for c in batch_cases],
             "stopped_count": sum(int(r.stopped) for r in rollouts),
             "rollout_count": len(rollouts),
+            "pronunciation_units": [s.get("pronunciation_units",[]) for s in scores],
             "mean_cer": fmean(s["cer"] for s in scores),
             "mean_sim": fmean(s["sim"] for s in scores),
             "mean_cpm": fmean(s["overall_cpm"] for s in scores),
@@ -1004,7 +1117,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
             "rollout_s": rollout_s,
             "update_s": update_s,
             "step_s": time.perf_counter() - t_step,
-            "peak_gpu_gb": round(torch.cuda.max_memory_allocated(device) / 1e9, 3),
+            "peak_gpu_gb": round(torch.cuda.max_memory_allocated(device) / 1e9, 3) if device.type == "cuda" else None,
         }
         with (output / "train.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
@@ -1048,7 +1161,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
     if eval_cases:
         eval_after = evaluate_policy(
             pm.current_network, prompt_cache, scorer, eval_cases, list(config["eval_seeds"]),
-            output, "after", config, policy_version=pm.policy_version, campplus=campplus,
+            output, "after", config, policy_version=pm.policy_version, campplus=campplus, backend=backend,
         )
         print(json.dumps({"event": "eval_after", **eval_after}, ensure_ascii=False), flush=True)
 
@@ -1067,7 +1180,7 @@ def run_rl_training(config: dict[str, Any], *, resume: str | None = None) -> dic
         "old_policy_version": pm.old_policy_version,
         "param_deltas": pm.component_param_deltas(),
         "invariants": pm.verify_invariants(),
-        "peak_gpu_gb": round(torch.cuda.max_memory_allocated(device) / 1e9, 3),
+        "peak_gpu_gb": round(torch.cuda.max_memory_allocated(device) / 1e9, 3) if device.type == "cuda" else None,
         "eval_before": eval_before,
         "eval_after": eval_after,
     }

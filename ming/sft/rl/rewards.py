@@ -852,6 +852,7 @@ def speaking_rate_measurements(
     cpm_band: tuple[float, float, float],
     timing_confidence: float = 0.35,
     window_chars: int = 4,
+    rate_centers: bool = False,
 ) -> dict[str, Any]:
     """Compute overall + active CPM, aligned-syllable local rate stability, elongation & rush scores."""
     cpm_min, cpm_tgt, cpm_max = cpm_band
@@ -862,14 +863,24 @@ def speaking_rate_measurements(
 
     # Aligned valid syllables (matched edits with reliable timestamps) prevent omission/repetition gaming.
     matched_spans: list[TimeSpan] = []
+    positions = []
     for e in edits:
         if e.operation == "match" and e.hypothesis_index is not None and e.hypothesis_index < len(timings):
             sp = timings[e.hypothesis_index]
             if _reliable_span(sp, timing_confidence):
                 matched_spans.append(sp)
+                positions.append((e.reference_index,e.hypothesis_index))
 
     aligned_active_s = sum(max(1e-3, sp.end_s - sp.start_s) for sp in matched_spans)
     aligned_cpm = (len(matched_spans) * 60.0 / aligned_active_s) if aligned_active_s > 0.1 else None
+    if rate_centers:
+        # CTC timestamps often describe just the emission peak. Measure intervals instead.
+        gaps = [((v.start_s+v.end_s)-(u.start_s+u.end_s))*.5
+                if positions[k+1] == (positions[k][0]+1,positions[k][1]+1)
+                and 0 <= v.start_s-u.end_s < .35 else None
+                for k,(u,v) in enumerate(zip(matched_spans,matched_spans[1:]))]
+        intervals = [x for x in gaps if x and x > 0]
+        aligned_cpm = 60./fmean(intervals) if len(intervals)>=2 else None
     ref_cpm_for_score = aligned_cpm if aligned_cpm is not None else (active_cpm if active_cpm > 0 else overall_cpm)
 
     # Band-aware global rate score: inside [cpm_min, cpm_max] gets high score; outside decays smoothly.
@@ -899,6 +910,11 @@ def speaking_rate_measurements(
             if dur_w <= 0.08:
                 continue
             w_cpm = len(chunk) * 60.0 / dur_w
+            if rate_centers:
+                intervals = gaps[i:i+window_chars-1]
+                if not intervals or not all(x and x>0 for x in intervals):
+                    continue
+                w_cpm = 60./fmean(intervals)
             win_cpms.append(w_cpm)
             if w_cpm > cpm_max * 1.35:
                 rush_count += 1
@@ -1129,6 +1145,11 @@ class SpeakerVerifier:
         return float(np.clip(float(ref @ emb), -1.0, 1.0))
 
 
+def independent_defects(events):
+    return [ev for ev in events if ev["type"] not in
+            {"unexpected_silence", "syllable_elongation", "repetition"}]
+
+
 class RewardScorer:
     """Unified CPU reward scorer for GROW, LoCA, Multi-Reward LoCA, DiffusionNFT, and HSK RL."""
 
@@ -1147,6 +1168,8 @@ class RewardScorer:
         reward_profile: str = "v1",
         content_guard: ContentGuardConfig | Mapping[str, Any] | None = None,
     ):
+        self.rate_centers = False
+        self.exclusive_defects = False
         self.root = Path(root) if root is not None else DEFAULT_ROOT
         eval_root = self.root / "model/evaluation-model"
         self.asr_dir = Path(asr_dir) if asr_dir else (eval_root / "CER" / ASR_DIR_NAME)
@@ -1329,7 +1352,7 @@ class RewardScorer:
         )
         rate_info = speaking_rate_measurements(
             edits, timings, speech, hyp_len=len(hyp_norm),
-            cpm_band=cpm_band, timing_confidence=self.timing_confidence,
+            cpm_band=cpm_band, timing_confidence=self.timing_confidence, rate_centers=self.rate_centers,
         )
 
         # Speaker calibration
@@ -1337,6 +1360,15 @@ class RewardScorer:
             sim_val, active_speech_s=rate_info["active_speech_s"], ref_rms_db=ref_rms_db,
         )
         sim = float(sim_val) if sim_val is not None else 0.0
+
+        # Avoid counting the same explicit event in two different reward channels.
+        # Keep complete events for auditing. MOS remains an independent proxy.
+        natural_events = defect_info["events"]
+        if self.exclusive_defects:
+            natural_events = independent_defects(natural_events)
+            if samples is not None:
+                mass = sum(e["severity"]*e["confidence"]*.25 for e in natural_events)
+                defect_info["defect_free_score"] = exp(-min(4., mass))
 
         # Global naturalness: Distill-MOS (machine proxy) + independent acoustic defect score
         mos_norm = float(np.clip((mos - 1.0) / 4.0, 0.0, 1.0)) if mos is not None else None
@@ -1373,7 +1405,8 @@ class RewardScorer:
             "mos": mos,
             "mos_is_machine_proxy": True,
             "acoustic_defect_free_score": float(defect_info["defect_free_score"]),
-            "acoustic_defects": defect_info["events"],
+            "acoustic_defects": natural_events,
+            "all_acoustic_events": defect_info["events"],
             "acoustic_defect_counts": defect_info["counts_by_type"],
             "number_accuracy": num_acc,
             "number_spans": num_spans,
@@ -1411,6 +1444,7 @@ class RewardScorer:
             "aligned_cpm": rate_info["aligned_cpm"],
             "aligned_char_count": rate_info["aligned_char_count"],
             "target_cpm": rate_info["target_cpm"],
+            "rate_centers": self.rate_centers,
             "target_cpm_band": rate_info["target_cpm_band"],
             "local_rate_stability": rate_info["local_rate_stability"],
             "leading_silence_s": leading,

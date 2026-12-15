@@ -471,7 +471,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
 
         The encoder samples its posterior, so this consumes the global RNG.
         """
-        waveform = prompt_waveform.to(device=self.device, dtype=torch.bfloat16)
+        waveform = prompt_waveform.to(device=self.device, dtype=next(self.audio.parameters()).dtype)
         length = torch.tensor([waveform.size(1)], dtype=torch.long, device=self.device)
         prompt_latent, _ = self.audio.encode_latent(waveform, length)
         return prompt_latent

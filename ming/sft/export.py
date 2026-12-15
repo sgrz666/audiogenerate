@@ -19,6 +19,9 @@ def export_network(network, model_dir, output, *, dtype=torch.bfloat16):
         network.model = network.model.merge_and_unload()
     if hasattr(network.flowloss.cfm.model, 'merge_and_unload'):
         network.flowloss.cfm.model = network.flowloss.cfm.model.merge_and_unload()
+    for training_head in ("duration_head", "boundary_head"):
+        if hasattr(network, training_head):
+            delattr(network, training_head)
     network.eval().to(dtype=dtype)
     network.model.config.use_cache = True
     network.save_pretrained(output, safe_serialization=True, max_shard_size='4GB')
@@ -44,6 +47,12 @@ def main():
     if cfg.get('init_adapter_path'):
         from sft.rl.policy import apply_sft_checkpoint
         apply_sft_checkpoint(network, cfg['init_adapter_path'])
+    if cfg.get("pronunciation_adapter"):
+        from sft.rl.policy import apply_sft_checkpoint
+        apply_sft_checkpoint(network, cfg["pronunciation_adapter"])
+    if cfg.get("quality_adapter"):
+        from sft.rl.policy import apply_sft_checkpoint
+        apply_sft_checkpoint(network, cfg["quality_adapter"])
     configure_training(network, cfg)
     restore_parameters(network, saved['trainable'])
     output = export_network(network, directory, args.output)

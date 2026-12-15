@@ -27,7 +27,7 @@ DEFAULTS = dict(mode='full', seed=42, epochs=1, max_steps=None, learning_rate=1e
                 speaker_dropout=0.5, gradient_checkpointing=True,
                 num_workers=0, save_every_steps=100, keep_last_checkpoints=2,
                 log_every_steps=10)
-EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads', 'training_mode'}
+EXTRA_KEYS = {'model_path', 'train_data', 'output_dir', 'lora', 'train_heads', 'training_mode', 'init_adapter_path', 'pronunciation_focus'}
 
 
 def read_config(filename):
@@ -96,10 +96,16 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     network, model_dir = load_network(config['model_path'], device)
     config['model_path'] = model_dir
+    if config.get("init_adapter_path"):
+        from sft.rl.policy import apply_sft_checkpoint
+        apply_sft_checkpoint(network, config["init_adapter_path"])
     configure_training(network, config)
     model = DenseSFT(network, model_dir, speaker_dropout=config['speaker_dropout']).train()
     dataset = TTSDataset(config['train_data'], network.tokenizer, network.config,
                          **{k: config[k] for k in ('min_duration', 'max_duration', 'max_sequence_length')})
+    if config.get("pronunciation_focus"):
+        from sft.rl.pronunciation import attach_focus
+        attach_focus(dataset, config["pronunciation_focus"])
     plan_args = dict(seed=config['seed'], token_budget=config['max_tokens_per_batch'],
                      rank=rank, world_size=world, sort_buffer=config['sort_buffer'])
     target_steps = config['max_steps'] or sum(

@@ -192,7 +192,12 @@ class DenseSFT(nn.Module):
         if replay:
             result = net.flowloss.cfm(**flow, reduction='details', **shared)
             return dict(result, counts=counts, target=flow['target'])
-        flow_sum, flow_count = net.flowloss.cfm(**flow, reduction='sum_and_count')
+        if any("_focus" in r for r in rows):
+            from sft.rl.pronunciation import focused_flow
+            details = net.flowloss.cfm(**flow, reduction="details")
+            flow_sum, flow_count = focused_flow(rows, counts, details)
+        else:
+            flow_sum, flow_count = net.flowloss.cfm(**flow, reduction='sum_and_count')
         # Native stop targets include <audio> (or the final reference frame),
         # ignore the three pre-terminal positions, and stop after the last input.
         stop_hidden = pad_sequence([hidden[i, start-1:start+n]

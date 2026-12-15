@@ -125,8 +125,8 @@ class SpeakingRateLocalRewardExtractor:
 
         band = score_dict.get("target_cpm_band")
         tgt_cpm = float(score_dict.get("target_cpm") or self.default_target_cpm)
-        if band and len(band) == 2:
-            cpm_min, cpm_max = float(band[0]), float(band[1])
+        if band and len(band) in (2,3):
+            cpm_min, cpm_max = float(band[0]), float(band[-1])
         else:
             cpm_min, cpm_max = tgt_cpm * 0.82, tgt_cpm * 1.18
 
@@ -151,6 +151,11 @@ class SpeakingRateLocalRewardExtractor:
                 if active_dur <= 0.06:
                     continue
                 local_cpm = float(wsize * 60.0 / active_dur)
+                if score_dict.get("rate_centers"):
+                    elapsed = (w_end+chunk[-1]["start_s"]-w_start-chunk[0]["end_s"])*.5
+                    if elapsed <= .06 or wsize<2:
+                        continue
+                    local_cpm = 60.*(wsize-1)/elapsed
                 target_dur = float(wsize * 60.0 / tgt_cpm)
                 win_cpms.append(local_cpm)
 
