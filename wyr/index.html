@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a16">
+  <title>WYR 声音实验档案</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171a16;
+      --paper: #f0eee5;
+      --panel: #fbfaf5;
+      --line: #d7d4c8;
+      --muted: #716f64;
+      --acid: #d9ee67;
+      --rust: #b95031;
+      --green: #355b42;
+      --serif: "Baskerville", "Palatino Linotype", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(198, 185, 143, .16), transparent 28rem),
+        var(--paper);
+      font-family: "Aptos", "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+    a { color: inherit; }
+
+    .shell { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      color: #f0eee5;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--acid);
+      color: var(--acid);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+    }
+    .masthead-note { color: #aaa99d; font-family: var(--mono); font-size: .68rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 405px;
+      color: #f0eee5;
+      background: var(--ink);
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      content: "";
+      mask-image: linear-gradient(90deg, black, transparent 86%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 48px;
+      align-items: end;
+      min-height: 405px;
+      padding: 48px 0 42px;
+    }
+
+    .eyebrow, .section-index {
+      color: var(--acid);
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 23px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+
+    h1 em { color: var(--acid); font-weight: 400; }
+    .hero-copy { max-width: 540px; color: #c5c3b9; font-size: .98rem; }
+    .hero-copy strong { color: #f0eee5; font-weight: 600; }
+
+    .hero-count {
+      position: relative;
+      min-height: 216px;
+      padding: 20px 20px 18px;
+      border: 1px solid rgba(217,238,103,.38);
+      background: rgba(217,238,103,.055);
+    }
+
+    .hero-count::before {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 48px;
+      height: 3px;
+      background: var(--acid);
+      content: "";
+    }
+
+    .count-label { color: #b5b4aa; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; }
+    .count-number { display: block; margin-top: 3px; color: var(--acid); font-family: var(--serif); font-size: 6rem; line-height: 1; }
+    .count-caption { display: flex; justify-content: space-between; gap: 10px; color: #d2d0c6; font-size: .78rem; }
+    .count-caption span:last-child { color: #99988e; font-family: var(--mono); font-size: .67rem; }
+
+    .signal {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 27px;
+      margin-top: 17px;
+      opacity: .8;
+    }
+    .signal i { width: 3px; height: var(--h); background: var(--acid); }
+    .signal i:nth-child(3n) { background: #e6e1d4; opacity: .65; }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .fact { display: flex; align-items: baseline; gap: 12px; padding: 17px 20px; border-right: 1px solid var(--line); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border-right: 0; }
+    .fact strong { font-family: var(--serif); font-size: 1.55rem; font-weight: 500; }
+    .fact span { color: var(--muted); font-size: .78rem; }
+
+    main { padding-bottom: 76px; }
+    .section { padding-top: 72px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 23px; }
+    .section-title { margin: 6px 0 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+    .section-index { color: var(--rust); }
+    .section-note { max-width: 460px; margin: 0; color: var(--muted); font-size: .82rem; }
+
+    .experiment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .experiment-card {
+      position: relative;
+      padding: 27px 28px 25px;
+      border: 1px solid var(--line);
+      background: rgba(251,250,245,.74);
+    }
+    .experiment-card::before { position: absolute; top: -1px; left: -1px; width: 54px; height: 3px; background: var(--rust); content: ""; }
+    .experiment-card h3 { margin: 6px 0 7px; font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+    .experiment-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .exp-tag { color: var(--rust); font-family: var(--mono); font-size: .65rem; letter-spacing: .1em; }
+    .config-list { display: grid; gap: 7px; margin: 18px 0 21px; padding: 0; list-style: none; }
+    .config-list li { position: relative; padding-left: 16px; color: #42443c; font-size: .8rem; }
+    .config-list li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; background: var(--rust); content: ""; }
+    .metric-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font-size: .74rem; font-weight: 700; }
+    .metric-heading::before { width: 7px; height: 7px; background: var(--green); content: ""; }
+    .metric-heading.human::before { background: var(--rust); }
+    .summary-metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+    .summary-chip { padding: 7px 10px; border: 1px solid var(--line); background: #f5f3eb; }
+    .summary-chip strong { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .summary-chip span { display: block; color: var(--muted); font-size: .68rem; }
+    .version-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .version-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px dotted var(--line); font-size: .75rem; }
+    .version-list code { overflow-wrap: anywhere; color: #4a4b41; font-family: var(--mono); font-size: .65rem; }
+    .version-list strong { white-space: nowrap; font-size: .77rem; }
+    .reference-link { text-decoration: none; }
+    .reference-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+    .metric-footnote { margin-top: 14px !important; color: #77766c !important; font-size: .72rem !important; }
+
+    .comparison-toolbar { display: flex; align-items: end; gap: 18px; margin-bottom: 14px; }
+    .comparison-toolbar .field { width: min(320px, 100%); }
+    .comparison-note { margin: 0 0 8px; color: var(--muted); font-size: .76rem; }
+    .reference-grid { display: grid; gap: 12px; }
+    .gt-comparison-row { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); border: 1px solid var(--line); background: var(--panel); }
+    .comparison-side { min-width: 0; padding: 19px 21px; }
+    .gt-side { background: var(--ink); color: #f0eee5; }
+    .clone-side { background: #fbfaf5; }
+    .comparison-side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .comparison-kind { color: var(--acid); font-family: var(--mono); font-size: .65rem; letter-spacing: .1em; }
+    .clone-side .comparison-kind { color: var(--rust); }
+    .comparison-id { margin: 8px 0 3px; font-family: var(--mono); font-size: .74rem; overflow-wrap: anywhere; }
+    .comparison-path { min-height: 1.2em; color: #aaa99d; font-family: var(--mono); font-size: .62rem; overflow-wrap: anywhere; }
+    .clone-side .comparison-path { color: var(--muted); }
+    .comparison-text { min-height: 3.2em; margin: 12px 0; font-family: var(--serif); font-size: .88rem; line-height: 1.65; overflow-wrap: anywhere; }
+    .comparison-text.missing { color: #a7a498; font-style: italic; }
+    .gt-side audio, .clone-side audio { display: block; width: 100%; min-width: 0; margin-top: 12px; }
+    .comparison-center { display: grid; place-items: center; background: var(--acid); color: var(--ink); font-family: var(--serif); font-size: 1.35rem; }
+    .comparison-select { width: 100%; min-height: 38px; margin-top: 10px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 0; background: #fffef9; color: var(--ink); font-size: .72rem; }
+    .comparison-verdict { display: inline-block; margin-top: 8px; padding: 3px 7px; background: #f0e3db; color: #8c432b; font-size: .65rem; }
+    .comparison-verdict.same { background: #e2e8d1; color: #35543b; }
+    .comparison-unavailable { color: var(--rust); font-size: .75rem; }
+
+    .list-toolbar { display: grid; grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(150px, 1fr)); gap: 9px; padding: 14px; border: 1px solid var(--line); background: rgba(251,250,245,.8); }
+    .field { min-width: 0; }
+    .field label { display: block; margin: 0 0 5px; color: var(--muted); font-size: .66rem; letter-spacing: .04em; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #cbc8bc;
+      border-radius: 0;
+      outline: none;
+      background: #fffef9;
+      color: var(--ink);
+      font-size: .78rem;
+    }
+    .field input:focus, .field select:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(53,91,66,.14); }
+    .results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 2px 9px; color: var(--muted); font-size: .75rem; }
+    .results-line strong { color: var(--ink); font-family: var(--mono); font-size: .82rem; }
+    .reset-button { padding: 4px 0; border: 0; background: transparent; color: var(--rust); cursor: pointer; font-size: .74rem; text-decoration: underline; text-underline-offset: 3px; }
+    .track-list { border-top: 1px solid var(--ink); }
+    .track-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(230px, 300px); gap: 17px; align-items: start; padding: 19px 12px 19px 0; border-bottom: 1px solid var(--line); }
+    .track-number { padding-top: 1px; color: #9a978a; font-family: var(--mono); font-size: .69rem; }
+    .track-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .track-heading strong { font-family: var(--mono); font-size: .78rem; font-weight: 600; overflow-wrap: anywhere; }
+    .track-badge { padding: 2px 6px; background: #e6e4da; color: #494a40; font-size: .64rem; }
+    .track-badge.role { background: #e2e8d1; color: #35543b; font-weight: 700; }
+    .track-badge.unrecorded { background: #f1e2d9; color: #8c432b; }
+    .track-path { margin-top: 5px; color: #77766c; font-family: var(--mono); font-size: .63rem; overflow-wrap: anywhere; }
+    .track-text { margin: 10px 0 9px; color: #292b25; font-family: var(--serif); font-size: .95rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .track-text.missing { color: #918f84; font-style: italic; }
+    .metric-groups { display: grid; gap: 5px; }
+    .record-metric { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; color: #55564c; font-size: .67rem; }
+    .metric-kind { color: var(--green); font-size: .62rem; font-weight: 700; }
+    .metric-kind.human { color: var(--rust); }
+    .metric-token { padding: 1px 5px; background: #e5e9db; }
+    .metric-token.human { background: #f0e3db; }
+    .metric-token.fail { background: #f4ded4; color: #8e3f27; }
+    .track-evidence { margin-top: 7px; color: #878579; font-family: var(--mono); font-size: .6rem; overflow-wrap: anywhere; }
+    .track-player audio { display: block; width: 100%; height: 38px; }
+    .audio-status { min-height: 1.3em; margin-top: 4px; color: var(--rust); font-size: .65rem; }
+    .empty-state { padding: 50px 20px; border-bottom: 1px solid var(--line); color: var(--muted); text-align: center; }
+
+    .method-note { display: grid; grid-template-columns: 160px 1fr; gap: 22px; margin-top: 24px; padding: 20px 22px; border-left: 3px solid var(--acid); background: var(--ink); color: #d8d6ca; }
+    .method-note strong { color: var(--acid); font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .method-note p { margin: 0; font-size: .76rem; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+    .footer code { font-family: var(--mono); }
+    .noscript { padding: 20px; color: var(--rust); }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; }
+      .count-number { font-size: 5rem; }
+      .list-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-row { grid-template-columns: 42px minmax(0, 1fr); }
+      .track-player { grid-column: 2; }
+    }
+
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 30px, 1280px); }
+      .masthead { min-height: 61px; }
+      .masthead-note { font-size: .57rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 28px; padding: 42px 0 28px; }
+      .hero { min-height: auto; }
+      .hero-inner { min-height: auto; }
+      h1 { margin-top: 17px; font-size: clamp(3.2rem, 18vw, 5rem); }
+      .hero-count { min-height: 155px; }
+      .count-number { font-size: 4rem; }
+      .signal { position: absolute; right: 18px; bottom: 20px; width: 40%; justify-content: end; }
+      .quick-facts { grid-template-columns: 1fr; padding: 8px 0; }
+      .fact, .fact:first-child { padding: 7px 0; border: 0; }
+      .fact strong { min-width: 42px; }
+      .section { padding-top: 51px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .experiment-grid { grid-template-columns: 1fr; }
+      .experiment-card { padding: 22px 19px; }
+      .comparison-toolbar { display: block; }
+      .comparison-toolbar .field { width: 100%; }
+      .comparison-note { margin-top: 10px; }
+      .gt-comparison-row { grid-template-columns: 1fr; }
+      .comparison-center { min-height: 30px; }
+      .comparison-side { padding: 17px; }
+      .list-toolbar { grid-template-columns: 1fr 1fr; padding: 10px; }
+      .field:first-child { grid-column: 1 / -1; }
+      .track-row { grid-template-columns: 30px minmax(0, 1fr); gap: 11px; padding-right: 0; }
+      .track-player audio { height: 40px; }
+      .method-note { grid-template-columns: 1fr; gap: 7px; padding: 17px; }
+      .footer { display: block; }
+      .footer span { display: block; margin-top: 5px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-count { animation: settle-in .7s ease-out both; }
+      .experiment-card { animation: settle-in .55s ease-out both; }
+      .experiment-card:nth-child(2) { animation-delay: .08s; }
+      @keyframes settle-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="masthead">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">声</span><span>WYR / 声音实验档案</span></div>
+        <div class="masthead-note">LOCAL ARCHIVE · TWO SFT RUNS</div>
+      </div>
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">LISTENING ROOM — 01 / 02</div>
+          <h1>听见每一次<br><em>声音拟合</em></h1>
+          <p class="hero-copy">两个 Ming 微调实验的本地声音档案。按生成批次、音色与来源文本检索；逐条试听，并回看<strong>参考样本、实验配置和可追溯评测</strong>。</p>
+        </div>
+        <aside class="hero-count" aria-label="音频总数">
+          <span class="count-label">GENERATED TRACKS</span>
+          <strong class="count-number" id="hero-count">—</strong>
+          <div class="count-caption"><span>实验生成音频</span><span id="experiment-count">— EXPERIMENTS</span></div>
+          <div class="signal" aria-hidden="true">
+            <i style="--h:8px"></i><i style="--h:14px"></i><i style="--h:10px"></i><i style="--h:21px"></i><i style="--h:13px"></i><i style="--h:25px"></i><i style="--h:17px"></i><i style="--h:9px"></i><i style="--h:19px"></i><i style="--h:27px"></i><i style="--h:12px"></i><i style="--h:22px"></i><i style="--h:16px"></i><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:25px"></i><i style="--h:11px"></i><i style="--h:17px"></i><i style="--h:7px"></i><i style="--h:18px"></i><i style="--h:11px"></i><i style="--h:23px"></i><i style="--h:15px"></i><i style="--h:8px"></i>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="quick-facts" aria-label="档案概览">
+      <div class="fact"><strong id="fact-experiments">—</strong><span>组微调实验</span></div>
+      <div class="fact"><strong id="fact-tracks">—</strong><span>条生成音频</span></div>
+      <div class="fact"><strong id="fact-references">—</strong><span>个已校验参考样本</span></div>
+    </div>
+
+    <main>
+      <section class="section" aria-labelledby="experiments-title">
+        <div class="section-head">
+          <div><div class="section-index">01 — EXPERIMENTS</div><h2 class="section-title" id="experiments-title">实验记录与量化结果</h2></div>
+          <p class="section-note">指标只按本地保存的来源记录汇总。机器筛查与人工听评分开标注；没有记录的结果不以 0 分代替。</p>
+        </div>
+        <div class="experiment-grid" id="experiment-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="references-title">
+        <div class="section-head">
+          <div><div class="section-index">02 — GROUND TRUTH × CLONE</div><h2 class="section-title" id="references-title">GT 原始音频 × 克隆生成</h2></div>
+          <p class="section-note">左侧为 A/B/C 对应的官方原始录音，右侧可切换同角色的生成结果；参考音频仅在 SHA-256 校验通过时播放。</p>
+        </div>
+        <div class="comparison-toolbar">
+          <div class="field"><label for="comparison-experiment">克隆生成实验</label><select id="comparison-experiment"></select></div>
+          <p class="comparison-note">GT 参考句与生成句不是同一句子：两侧文本分别展示，适合比较目标音色，不作为同句发音对齐。</p>
+        </div>
+        <div class="reference-grid" id="reference-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="tracks-title">
+        <div class="section-head">
+          <div><div class="section-index">03 — GENERATED AUDIO</div><h2 class="section-title" id="tracks-title">逐条试听</h2></div>
+          <p class="section-note">保留原始实验目录分组。筛选后逐条播放；每条记录列出实际匹配到的文本、音色和评测证据。</p>
+        </div>
+        <div class="list-toolbar" role="search" aria-label="筛选音频">
+          <div class="field"><label for="search">文本 / 文件名 / 来源</label><input id="search" type="search" placeholder="输入关键词检索…" autocomplete="off"></div>
+          <div class="field"><label for="experiment-filter">实验</label><select id="experiment-filter"><option value="">全部实验</option></select></div>
+          <div class="field"><label for="batch-filter">生成批次 / 版本</label><select id="batch-filter"><option value="">全部批次</option></select></div>
+          <div class="field"><label for="speaker-filter">目标音色</label><select id="speaker-filter"><option value="">全部音色</option></select></div>
+        </div>
+        <div class="results-line"><span id="result-count" aria-live="polite">载入中…</span><button class="reset-button" id="reset-filters" type="button">清除筛选</button></div>
+        <div class="track-list" id="track-list"></div>
+      </section>
+
+      <aside class="method-note">
+        <strong>如何读这些指标</strong>
+        <p>ASR 文本完整性、首字 / 末三字检查与目标声纹相似度属于机器筛查，并非人工自然度评分。Tiny 的“可直接采用 / 音色相似”来自逐条盲听记录。某一类评测没有出现在单条音频旁时，会明确显示“未测”。详细口径与来源文件见同目录 README。</p>
+      </aside>
+    </main>
+
+    <footer class="footer"><span>WYR / OFFLINE AUDIO ARCHIVE</span><span>无需联网 · 页面与 <code>audio/</code>、<code>audio_manifest.js</code> 保持相对位置</span></footer>
+  </div>
+
+  <noscript><div class="noscript">此档案页需要启用 JavaScript 才能读取本地音频清单。</div></noscript>
+  <script src="./audio_manifest.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const manifest = window.WYR_AUDIO_MANIFEST;
+      const trackList = document.getElementById("track-list");
+      const experimentGrid = document.getElementById("experiment-grid");
+      const referenceGrid = document.getElementById("reference-grid");
+      const searchInput = document.getElementById("search");
+      const experimentFilter = document.getElementById("experiment-filter");
+      const batchFilter = document.getElementById("batch-filter");
+      const speakerFilter = document.getElementById("speaker-filter");
+      const comparisonExperiment = document.getElementById("comparison-experiment");
+      const resultCount = document.getElementById("result-count");
+
+      if (!manifest || !Array.isArray(manifest.records)) {
+        trackList.textContent = "音频清单未能载入。请确认 audio_manifest.js 与 index.html 位于同一目录。";
+        resultCount.textContent = "清单加载失败";
+        throw new Error("WYR audio manifest is missing or invalid.");
+      }
+
+      const experimentNames = new Map(manifest.experiments.map(item => [item.id, item.title]));
+      const referencesByRole = new Map((manifest.references || []).map(item => [item.role, item]));
+      const text = (tag, className, value) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value !== undefined && value !== null) node.textContent = String(value);
+        return node;
+      };
+      const addOption = (select, value, label) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        select.append(option);
+      };
+      const audioUrl = path => "./audio/" + path.split("/").map(encodeURIComponent).join("/");
+      const prettyBatch = batch => batch.split("/").slice(1).join("/") || "根目录";
+      const prettyVersion = version => ({
+        "tiny_lora_1129/holdout_sft": "LoRA · holdout_sft",
+        "tiny_training_1129/holdout_base": "Training · holdout_base",
+        "tiny_training_1129/holdout_sft": "Training · holdout_sft",
+        "tiny_training_1129/ming05_holdout": "Ming 0.5B · ming05_holdout",
+      })[version] || version;
+      const formatBoolean = value => value ? "通过" : "未通过";
+
+      function populateFilters() {
+        const batches = new Set();
+        const speakers = new Set();
+        for (const record of manifest.records) {
+          batches.add(record.batch);
+          speakers.add(record.speaker || "");
+        }
+        for (const [id, title] of experimentNames) {
+          addOption(experimentFilter, id, title);
+          addOption(comparisonExperiment, id, title);
+        }
+        comparisonExperiment.value = manifest.experiments[0]?.id || "";
+        for (const batch of [...batches].sort((a, b) => a.localeCompare(b, "zh-CN"))) {
+          addOption(batchFilter, batch, prettyBatch(batch));
+        }
+        for (const speaker of [...speakers].sort()) {
+          addOption(speakerFilter, speaker || "__unrecorded__", speaker || "未标注");
+        }
+      }
+
+      function renderSummary() {
+        document.getElementById("hero-count").textContent = manifest.record_count.toLocaleString("zh-CN");
+        document.getElementById("experiment-count").textContent = String(manifest.experiments.length).padStart(2, "0") + " EXPERIMENTS";
+        document.getElementById("fact-experiments").textContent = manifest.experiments.length;
+        document.getElementById("fact-tracks").textContent = manifest.record_count.toLocaleString("zh-CN");
+        document.getElementById("fact-references").textContent = manifest.references.filter(item => item.verified).length;
+
+        for (const experiment of manifest.experiments) {
+          const card = text("article", "experiment-card");
+          card.append(text("div", "exp-tag", experiment.id.toUpperCase()));
+          card.append(text("h3", "", experiment.title));
+          card.append(text("p", "", experiment.description));
+          const config = text("ul", "config-list");
+          for (const line of experiment.configuration) config.append(text("li", "", line));
+          card.append(config);
+
+          if (experiment.id === "ming_0.5b_sft") {
+            const heading = text("div", "metric-heading", "机器评测 · ABC 逐条验证");
+            card.append(heading);
+            const metrics = experiment.metrics;
+            const chips = text("div", "summary-metrics");
+            const ratio = value => value === null || value === undefined
+              ? "未测"
+              : value + "/" + metrics.abc_records;
+            const items = [
+              [ratio(metrics.exact_text_match), "ASR 文本完整"],
+              [ratio(metrics.first_character_complete), "首字完整"],
+              [ratio(metrics.last_three_characters_complete), "末三字完整"],
+              [
+                typeof metrics.target_voice_similarity_mean === "number"
+                  ? metrics.target_voice_similarity_mean.toFixed(3)
+                  : "未测",
+                "目标声纹相似度均值",
+              ],
+            ];
+            for (const [value, label] of items) {
+              const chip = text("div", "summary-chip");
+              chip.append(text("strong", "", value), text("span", "", label));
+              chips.append(chip);
+            }
+            card.append(chips);
+          } else {
+            card.append(text("div", "metric-heading human", "人工盲听 · 四版本对照"));
+            const versions = text("ul", "version-list");
+            for (const [version, result] of Object.entries(experiment.metrics.blind_listening_by_version)) {
+              const item = text("li");
+              const label = text("code", "", prettyVersion(version));
+              label.title = version;
+              item.append(label);
+              item.append(text("strong", "", result.usable + "/" + result.count + " 可直接采用"));
+              versions.append(item);
+            }
+            card.append(versions);
+            card.append(text("p", "metric-footnote", "训练记录：" + (experiment.metrics.training_steps_per_method ?? "未记录") + " 样本步 / 方案。盲听版本不合并计算。"));
+          }
+          card.append(text("p", "metric-footnote", experiment.metric_note));
+          experimentGrid.append(card);
+        }
+      }
+
+      function renderReferences() {
+        referenceGrid.replaceChildren();
+        const selectedExperiment = comparisonExperiment.value;
+        for (const reference of manifest.references) {
+          const row = text("article", "gt-comparison-row");
+          row.dataset.role = reference.role;
+          const gtSide = text("section", "comparison-side gt-side");
+          const gtHead = text("div", "comparison-side-head");
+          gtHead.append(
+            text("span", "comparison-kind", "GT · OFFICIAL RECORDING"),
+            text("span", "verified", reference.verified ? "SHA-256 VERIFIED" : "校验未通过"),
+          );
+          gtSide.append(gtHead);
+          gtSide.append(text("h3", "comparison-id", reference.sample_id));
+          gtSide.append(text("div", "comparison-path", "官方听力原始录音"));
+          gtSide.append(text("p", "comparison-text", reference.text || "GT 文本未记录"));
+          if (reference.verified && reference.audio) {
+            const player = text("audio");
+            player.controls = true;
+            player.preload = "none";
+            player.src = audioUrl(reference.audio);
+            player.setAttribute("aria-label", "播放 " + reference.role + " GT 原始录音");
+            gtSide.append(player);
+          } else {
+            gtSide.append(text("p", "comparison-unavailable", "本地 GT 文件缺失或校验未通过，已禁用播放。"));
+          }
+
+          const center = text("div", "comparison-center", "↔");
+          center.setAttribute("aria-label", "GT 与生成音频对照");
+          row.append(gtSide, center);
+
+          const cloneSide = text("section", "comparison-side clone-side");
+          const cloneHead = text("div", "comparison-side-head");
+          cloneHead.append(
+            text("span", "comparison-kind", "CLONE · GENERATED"),
+            text("span", "track-badge role", "音色 " + reference.role),
+          );
+          cloneSide.append(cloneHead);
+          const candidates = manifest.records.filter(record =>
+            record.experiment === selectedExperiment &&
+            record.speaker === reference.role &&
+            Boolean(record.audio),
+          ).sort((left, right) => Number(Boolean(right.text)) - Number(Boolean(left.text)));
+          const sampleSelect = text("select", "comparison-select");
+          sampleSelect.setAttribute("aria-label", "选择音色 " + reference.role + " 的克隆生成音频");
+          if (candidates.length) {
+            for (const record of candidates) {
+              const label = [
+                prettyBatch(record.batch),
+                record.file_name,
+                record.text ? record.text.slice(0, 30) : "文本未记录",
+              ].join(" · ");
+              addOption(sampleSelect, record.audio, label);
+            }
+            cloneSide.append(sampleSelect);
+          } else {
+            sampleSelect.disabled = true;
+            addOption(sampleSelect, "", "此实验没有匹配到音色 " + reference.role + " 的生成音频");
+            cloneSide.append(sampleSelect);
+            cloneSide.append(text("p", "comparison-unavailable", "没有可与此 GT 音色配对的生成记录。"));
+          }
+
+          const cloneDetail = text("div", "comparison-detail");
+          cloneSide.append(cloneDetail);
+          const updateCloneSample = audioPath => {
+            cloneDetail.replaceChildren();
+            const record = candidates.find(item => item.audio === audioPath);
+            if (!record) return;
+            cloneDetail.append(text("div", "comparison-path", prettyBatch(record.batch) + " / " + record.file_name));
+            cloneDetail.append(text("p", record.text ? "comparison-text" : "comparison-text missing", record.text || "克隆样本文本未记录"));
+            const sameText = Boolean(record.text && reference.text && record.text.trim() === reference.text.trim());
+            const verdict = !record.text
+              ? "克隆文本未记录"
+              : !reference.text
+                ? "GT 文本未记录"
+                : sameText
+                  ? "同句文本"
+                  : "不同文本 · 音色对比";
+            cloneDetail.append(text("span", "comparison-verdict" + (sameText ? " same" : ""), verdict));
+            const player = text("audio");
+            player.controls = true;
+            player.preload = "none";
+            player.src = audioUrl(record.audio);
+            player.setAttribute("aria-label", "播放 " + reference.role + " 克隆生成音频");
+            const status = text("div", "audio-status");
+            player.addEventListener("error", () => {
+              status.textContent = "无法加载音频：" + record.audio;
+            });
+            cloneDetail.append(player, status);
+          };
+          if (candidates.length) {
+            updateCloneSample(candidates[0].audio);
+            sampleSelect.addEventListener("change", () => updateCloneSample(sampleSelect.value));
+          }
+          row.append(cloneSide);
+          referenceGrid.append(row);
+        }
+      }
+
+      function metricToken(container, label, value, isHuman) {
+        const token = text("span", "metric-token" + (isHuman ? " human" : "") + (value === "未通过" ? " fail" : ""), label + " " + value);
+        container.append(token);
+      }
+
+      function renderMetrics(record, container) {
+        const metrics = record.metrics || {};
+        const machine = [];
+        if (typeof metrics.exact_text_match === "boolean") machine.push(["ASR 完整", formatBoolean(metrics.exact_text_match)]);
+        if (typeof metrics.first_character_complete === "boolean") machine.push(["首字", formatBoolean(metrics.first_character_complete)]);
+        if (typeof metrics.last_three_characters_complete === "boolean") machine.push(["末三字", formatBoolean(metrics.last_three_characters_complete)]);
+        if (typeof metrics.target_voice_similarity === "number") machine.push(["声纹相似", metrics.target_voice_similarity.toFixed(3)]);
+        const human = [];
+        if (record.human_acceptability) human.push(["可用性", record.human_acceptability]);
+        if (record.human_voice_likeness) human.push(["音色", record.human_voice_likeness]);
+        if (record.human_issues) human.push(["问题", record.human_issues]);
+
+        const machineLine = text("div", "record-metric");
+        machineLine.append(text("span", "metric-kind", "机器"));
+        if (machine.length) {
+          for (const [label, value] of machine) metricToken(machineLine, label, value, false);
+        } else {
+          machineLine.append(text("span", "metric-token", "未测"));
+        }
+        container.append(machineLine);
+
+        const humanLine = text("div", "record-metric");
+        humanLine.append(text("span", "metric-kind human", "人工"));
+        if (human.length) {
+          for (const [label, value] of human) metricToken(humanLine, label, value, true);
+        } else {
+          humanLine.append(text("span", "metric-token human", "未测"));
+        }
+        container.append(humanLine);
+      }
+
+      function renderRecord(record, index) {
+        const row = text("article", "track-row");
+        row.append(text("span", "track-number", String(index + 1).padStart(3, "0")));
+        const body = text("div", "track-body");
+        const heading = text("div", "track-heading");
+        heading.append(text("strong", "", record.file_name));
+        heading.append(text("span", "track-badge", experimentNames.get(record.experiment) || record.experiment));
+        const reference = referencesByRole.get(record.speaker);
+        if (reference) {
+          const sampleLink = text("a", "track-badge reference-link", "克隆样本 " + record.speaker + " · " + reference.sample_id);
+          sampleLink.href = "#references-title";
+          sampleLink.title = "跳转到参考音色试听";
+          heading.append(sampleLink);
+        } else {
+          heading.append(text("span", record.speaker ? "track-badge role" : "track-badge unrecorded", record.speaker ? "音色 " + record.speaker : "音色未记录"));
+        }
+        heading.append(text("span", record.metadata_status === "recorded" ? "track-badge" : "track-badge unrecorded", record.metadata_status === "recorded" ? "有来源记录" : "来源未记录"));
+        body.append(heading);
+        body.append(text("div", "track-path", prettyBatch(record.batch) + " / " + record.file_name));
+        body.append(text("p", record.text ? "track-text" : "track-text missing", record.text || "来源文本未记录"));
+        const metricGroups = text("div", "metric-groups");
+        renderMetrics(record, metricGroups);
+        body.append(metricGroups);
+        if (record.evidence && record.evidence.length) {
+          body.append(text("div", "track-evidence", "证据 · " + record.evidence.join(" · ")));
+        }
+        row.append(body);
+
+        const playerArea = text("div", "track-player");
+        const player = text("audio");
+        player.controls = true;
+        player.preload = "none";
+        player.src = audioUrl(record.audio);
+        player.setAttribute("aria-label", "播放 " + record.file_name);
+        const status = text("div", "audio-status");
+        player.addEventListener("error", () => {
+          status.textContent = "无法加载音频：" + record.audio;
+        });
+        playerArea.append(player, status);
+        row.append(playerArea);
+        return row;
+      }
+
+      function renderTracks() {
+        const query = searchInput.value.trim().toLocaleLowerCase("zh-CN");
+        const filtered = manifest.records.filter(record => {
+          if (experimentFilter.value && record.experiment !== experimentFilter.value) return false;
+          if (batchFilter.value && record.batch !== batchFilter.value) return false;
+          if (speakerFilter.value === "__unrecorded__" && record.speaker) return false;
+          if (speakerFilter.value && speakerFilter.value !== "__unrecorded__" && record.speaker !== speakerFilter.value) return false;
+          if (!query) return true;
+          const searchable = [record.file_name, record.audio, record.batch, record.text, referenceSample(record.speaker), ...(record.evidence || [])]
+            .filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");
+          return searchable.includes(query);
+        });
+        trackList.replaceChildren();
+        if (!filtered.length) {
+          trackList.append(text("div", "empty-state", "没有符合筛选条件的音频。试试其他关键词或清除筛选。"));
+        } else {
+          const fragment = document.createDocumentFragment();
+          filtered.forEach((record, index) => fragment.append(renderRecord(record, index)));
+          trackList.append(fragment);
+        }
+        resultCount.replaceChildren(
+          text("strong", "", filtered.length.toLocaleString("zh-CN")),
+          document.createTextNode(" / " + manifest.records.length.toLocaleString("zh-CN") + " 条记录"),
+        );
+      }
+
+      function referenceSample(speaker) {
+        return referencesByRole.get(speaker)?.sample_id || "";
+      }
+
+      function clearFilters() {
+        searchInput.value = "";
+        experimentFilter.value = "";
+        batchFilter.value = "";
+        speakerFilter.value = "";
+        renderTracks();
+      }
+
+      populateFilters();
+      renderSummary();
+      renderReferences();
+      renderTracks();
+      searchInput.addEventListener("input", renderTracks);
+      experimentFilter.addEventListener("change", renderTracks);
+      batchFilter.addEventListener("change", renderTracks);
+      speakerFilter.addEventListener("change", renderTracks);
+      comparisonExperiment.addEventListener("change", renderReferences);
+      document.getElementById("reset-filters").addEventListener("click", clearFilters);
+    })();
+  </script>
+</body>
+</html>

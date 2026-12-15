@@ -1,0 +1,295 @@
+{
+  "total": 446.31999999999994,
+  "segments": 406.32,
+  "pauses": 39.99999999999994,
+  "timeline": [
+    {
+      "case_id": "paper01_1",
+      "category": "A",
+      "text": "图书馆通知。原定周三下午举行的读书会改到周五上午。地点仍是二楼的小会议室。已报名的读者无需重新登记，不能参加的人请提前打电话。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 0,
+      "seconds": 17.92
+    },
+    {
+      "case_id": "paper01_2",
+      "category": "C",
+      "text": "第1题。请问，活动哪天举行？甲，周三下午。乙，周五上午。丙，周六晚上。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 18.42,
+      "seconds": 9.52
+    },
+    {
+      "case_id": "paper02_1",
+      "category": "B",
+      "text": "车站问路。东门正在修路，从南门出来，过了邮局再往前走，在第二个路口右转。书店的招牌是蓝色的，门口放着两盆花。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 29.94,
+      "seconds": 13.12
+    },
+    {
+      "case_id": "paper02_2",
+      "category": "C",
+      "text": "第2题。请问，应该在哪里右转？甲，邮局里面。乙，第一个路口。丙，第二个路口。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 43.56,
+      "seconds": 9.68
+    },
+    {
+      "case_id": "paper03_1",
+      "category": "A",
+      "text": "校园参观。星期六上午九点在南门集合，大家记得带学生证。如果早晨下大雨，老师会在七点以前发消息，告诉大家新的安排。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 55.24,
+      "seconds": 16.64
+    },
+    {
+      "case_id": "paper03_2",
+      "category": "C",
+      "text": "第3题。请问，参观时需要带什么？甲，学生证。乙，借书卡。丙，火车票。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 72.38,
+      "seconds": 9.12
+    },
+    {
+      "case_id": "paper04_1",
+      "category": "B",
+      "text": "博物馆预约。陈列馆上午只接待预约团队。个人参观者可以在下午一点以后到前台领取免费门票，每人凭有效证件领取一张，当日有效。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 83.5,
+      "seconds": 13.76
+    },
+    {
+      "case_id": "paper04_2",
+      "category": "C",
+      "text": "第4题。请问，个人参观者什么时候可以领票？甲，上午八点。乙，中午十二点以前。丙，下午一点以后。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 97.76,
+      "seconds": 10.8
+    },
+    {
+      "case_id": "paper05_1",
+      "category": "A",
+      "text": "社区运动会。报名时请写明电话号码。如果参加接力比赛，还要写下所在团队的名称。周五晚上工作人员会打电话确认出场顺序。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 110.56,
+      "seconds": 16.24
+    },
+    {
+      "case_id": "paper05_2",
+      "category": "C",
+      "text": "第5题。请问，接力选手还需要提供什么？甲，团队名称。乙，家庭地址。丙，衣服颜色。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 127.3,
+      "seconds": 10.4
+    },
+    {
+      "case_id": "paper06_1",
+      "category": "B",
+      "text": "失物招领。今天下午有人在阅览室拾到一本红色笔记本，里面夹着一张旧照片。失主请在下班前到一楼服务台说明照片内容。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 139.7,
+      "seconds": 12.48
+    },
+    {
+      "case_id": "paper06_2",
+      "category": "C",
+      "text": "第6题。请问，失主应去哪里？甲，一楼服务台。乙，二楼阅览室。丙，三楼办公室。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 152.67999999999998,
+      "seconds": 9.44
+    },
+    {
+      "case_id": "paper07_1",
+      "category": "A",
+      "text": "山路改道。昨天夜里的降雨冲坏了一段山路。步行小组将从西侧小桥绕行，沿途休息两次，大家请自带饮用水，穿防滑的鞋。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 164.11999999999998,
+      "seconds": 15.6
+    },
+    {
+      "case_id": "paper07_2",
+      "category": "C",
+      "text": "第7题。请问，步行小组为什么绕行？甲，桥上人太多。乙，雨水冲坏山路。丙，为了观看日出。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 180.21999999999997,
+      "seconds": 11.04
+    },
+    {
+      "case_id": "paper08_1",
+      "category": "B",
+      "text": "食堂供餐。厨房本周更换设备，晚餐提前半小时供应。早餐时间照旧，午餐期间只有东边的窗口开放。设备调试完成后会张贴新的通知。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 193.25999999999996,
+      "seconds": 14.32
+    },
+    {
+      "case_id": "paper08_2",
+      "category": "C",
+      "text": "第8题。请问，哪一餐提前供应？甲，早餐。乙，午餐。丙，晚餐。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 208.07999999999996,
+      "seconds": 8.72
+    },
+    {
+      "case_id": "paper09_1",
+      "category": "A",
+      "text": "摄影课程。第一次上课不要求自带相机，老师先讲光线和构图。第二次到公园练习，届时每组三人共用一台相机，最后一起挑选照片。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 218.79999999999995,
+      "seconds": 17.2
+    },
+    {
+      "case_id": "paper09_2",
+      "category": "C",
+      "text": "第9题。请问，第一次课学习什么？甲，光线和构图。乙，清洗相机。丙，打印照片。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 236.49999999999994,
+      "seconds": 10.8
+    },
+    {
+      "case_id": "paper10_1",
+      "category": "B",
+      "text": "雨天演出。原本安排在露天广场的演出移到少年宫礼堂，时间仍是晚上七点半。已经领票的观众凭原票入场，座位由工作人员现场安排。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 249.29999999999995,
+      "seconds": 14.64
+    },
+    {
+      "case_id": "paper10_2",
+      "category": "C",
+      "text": "第10题。请问，观众应凭什么入场？甲，新发的号码牌。乙，原来的门票。丙，演出节目单。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 264.43999999999994,
+      "seconds": 10.96
+    },
+    {
+      "case_id": "paper11_1",
+      "category": "A",
+      "text": "快递领取。寄给孙老师的包裹已经送到值班室。外包装有一点破损，值班员拍了照片。请孙老师本人来取，并当面检查里面的物品。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 277.3999999999999,
+      "seconds": 16.56
+    },
+    {
+      "case_id": "paper11_2",
+      "category": "C",
+      "text": "第11题。请问，值班员为什么拍照？甲，记录包装破损。乙，登记物品价格。丙，介绍新的相机。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 294.4599999999999,
+      "seconds": 11.76
+    },
+    {
+      "case_id": "paper12_1",
+      "category": "B",
+      "text": "合唱排练。周六上午排练新曲目，先由钢琴伴奏带领大家练习最后一段。为了让后排也听清节拍，请把前排的椅子向两侧移动。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 308.2199999999999,
+      "seconds": 13.12
+    },
+    {
+      "case_id": "paper12_2",
+      "category": "C",
+      "text": "第12题。请问，排练先从哪里开始？甲，第一段。乙，中间一段。丙，最后一段。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 321.8399999999999,
+      "seconds": 9.12
+    },
+    {
+      "case_id": "paper13_1",
+      "category": "A",
+      "text": "借阅延期。小周借的书明天到期。他正在外地参加培训，管理员告诉他可以在网上申请延期，等回到学校再把书送还。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 332.9599999999999,
+      "seconds": 14.96
+    },
+    {
+      "case_id": "paper13_2",
+      "category": "C",
+      "text": "第13题。请问，小周可以怎样办理延期？甲，让同学重新借书。乙，在网上申请。丙，把书寄给老师。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 348.4199999999999,
+      "seconds": 11.76
+    },
+    {
+      "case_id": "paper14_1",
+      "category": "B",
+      "text": "修理预约。维修师傅原来说下午两点到，后来发现需要先去仓库领取零件。他打来电话，把上门时间改到四点，并请住户提前清理阳台。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 362.1799999999999,
+      "seconds": 14.16
+    },
+    {
+      "case_id": "paper14_2",
+      "category": "C",
+      "text": "第14题。请问，师傅先要做什么？甲，清理阳台。乙，联系物业。丙，到仓库领零件。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 376.8399999999999,
+      "seconds": 10.4
+    },
+    {
+      "case_id": "paper15_1",
+      "category": "A",
+      "text": "展览布置。学校征集毕业照片，电子文件要写清拍摄年份。负责人将按时间顺序布置展板，纸质照片扫描后会还给提供者。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 389.2399999999999,
+      "seconds": 15.92
+    },
+    {
+      "case_id": "paper15_2",
+      "category": "C",
+      "text": "第15题。请问，展板按照什么顺序布置？甲，照片大小。乙，拍摄时间。丙，姓名笔画。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 405.6599999999999,
+      "seconds": 11.04
+    },
+    {
+      "case_id": "paper16_1",
+      "category": "B",
+      "text": "船班通知。因早晨江面起雾，第一班船改为九点开。已经购买早班票的乘客可以免费改签，也可以到码头的窗口申请退款。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 418.69999999999993,
+      "seconds": 12.48
+    },
+    {
+      "case_id": "paper16_2",
+      "category": "C",
+      "text": "第16题。请问，买过早班票的乘客可以怎样处理？甲，免费改签。乙，另买一张全价票。丙，只能等待明天。",
+      "group": "historical_paper",
+      "seed": 17,
+      "start": 431.67999999999995,
+      "seconds": 12.64
+    }
+  ]
+}

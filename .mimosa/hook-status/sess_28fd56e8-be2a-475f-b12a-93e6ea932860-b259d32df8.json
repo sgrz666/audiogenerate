@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-11-28T11:35:20.165Z",
+  "sessionId": "sess_28fd56e8-be2a-475f-b12a-93e6ea932860",
+  "event": "PostToolUse",
+  "toolName": "Write",
+  "file": "C:/Users/sg/AppData/Local/Temp/migrate_speak_rest.sh",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 12,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

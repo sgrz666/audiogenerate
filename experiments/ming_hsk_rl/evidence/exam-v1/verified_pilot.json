@@ -1,0 +1,92 @@
+{
+  "scope": "engineering pilot",
+  "arms": {
+    "E2": {
+      "training_report": {
+        "checkpoint": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/engineering-pilot/E2/sft_adapter.pt",
+        "checkpoint_sha256": "f3872a4f17ad6736d9de39f907d681523267f5d776e646ac9056d94061e90df1",
+        "upstream_resume_checkpoint": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/experiments/rl-ming/studies/engineering-pilot/E2/upstream-run/checkpoints/step_00000002.pt",
+        "steps": 2,
+        "retained_rows": 6,
+        "trainable_tensors": 437,
+        "gpu": {
+          "peak_tensor_bytes": 7981513216,
+          "peak_reserved_bytes": 8919187456
+        }
+      },
+      "retention": {
+        "prompts": 8,
+        "candidates": 16,
+        "retained": 6,
+        "retained_sha256": "9e9dff26d631f81a994bbad112783af7cb75757e14cdbefd2cde23284825a81c"
+      },
+      "dev_eval_count": 6
+    },
+    "E4": {
+      "training_report": {
+        "updates": 2,
+        "groups": 4,
+        "rollouts": 16,
+        "groups_with_content_signal": 0,
+        "lora_parameters": 1081344,
+        "lora_delta_l2": 0.0019011948315271392,
+        "checkpoint_sha256": "691d133fbd6299167498e54eee5b227a03bca37dc7e64b8555d65db5162f633c",
+        "checkpoint_reloaded": true,
+        "gpu": {
+          "peak_tensor_bytes": 3354489856,
+          "peak_reserved_bytes": 3456106496
+        }
+      },
+      "native_replay": {
+        "max_abs": 0.375,
+        "mean_abs": 0.024391910061240196,
+        "relative_rms": 0.011540399864315987
+      },
+      "groups_with_local_error": 0
+    },
+    "E5": {
+      "training_report": {
+        "updates": 1,
+        "groups": 1,
+        "rollouts": 4,
+        "groups_with_content_signal": 1,
+        "lora_parameters": 1081344,
+        "lora_delta_l2": 0.0012082492310642881,
+        "checkpoint_sha256": "0caf3cf11533c9881467d738209578a8770c938060a9ce4f51252d769d5b023e",
+        "checkpoint_reloaded": true,
+        "gpu": {
+          "peak_tensor_bytes": 3690116096,
+          "peak_reserved_bytes": 3804233728
+        }
+      },
+      "native_replay": {
+        "max_abs": 0.375,
+        "mean_abs": 0.02990577183663845,
+        "relative_rms": 0.01156200747936964
+      },
+      "groups_with_local_error": 1
+    },
+    "E6": {
+      "training_report": {
+        "updates": 1,
+        "groups": 1,
+        "rollouts": 4,
+        "groups_with_content_signal": 1,
+        "lora_parameters": 1081344,
+        "lora_delta_l2": 0.001224544729775909,
+        "checkpoint_sha256": "f87a933189c78a04b61cee9ebf0ff56facd1651c7cbb5362387ce400c311ecec",
+        "checkpoint_reloaded": true,
+        "gpu": {
+          "peak_tensor_bytes": 3690179072,
+          "peak_reserved_bytes": 3804233728
+        }
+      },
+      "native_replay": {
+        "max_abs": 0.375,
+        "mean_abs": 0.02990577183663845,
+        "relative_rms": 0.01156200747936964
+      },
+      "groups_with_local_error": 1
+    }
+  }
+}

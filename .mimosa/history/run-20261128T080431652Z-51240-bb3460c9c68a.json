@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261128T080431652Z-51240-bb3460c9c68a",
+  "runStatus": "inconclusive",
+  "errors": [
+    "candidate-select:C:/Users/sg/AppData/Local/Temp/ap_wyr.sh: changed_file_unreadable: observed changed file no longer exists or cannot be read"
+  ],
+  "target": ".",
+  "revision": "7a3acc49e935e432da4b7c037b01ab5e9a2d0a4e",
+  "diffHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-11-28T08:04:31.652Z",
+  "timing": {
+    "startedAt": "2026-11-28T08:04:31.269Z",
+    "completedAt": "2026-11-28T08:04:31.652Z",
+    "durationMs": 383
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "changed_file_unreadable": 1,
+      "project_check_failed": 1,
+      "finding_ledger_read_failed": 1
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_28fd56e8-be2a-475f-b12a-93e6ea932860-20261128T080431652Z-51240-bb3460c9c68a.json"
+}

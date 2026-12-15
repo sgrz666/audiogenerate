@@ -1,0 +1,11 @@
+{
+  "paired_clips": 6,
+  "online_updates": 4,
+  "trainable_parameters": 65600,
+  "head_delta_l2_from_baseline": 0.005985450930893421,
+  "camplus_holdout_cosine": {
+    "before": 0.8143165327746619,
+    "after": 0.8130439423498848
+  },
+  "camplus_delta": -0.0012725904247771203
+}
