@@ -1,0 +1,9 @@
+# Python 3.11+ with the repository's Ming dense runtime
+-r ../ming/requirements.txt
+funasr==1.4.29
+sherpa-onnx==2.0.1
+cn2an==0.5.24
+pyloudnorm==0.2.0
+pyyaml
+scipy
+pytest

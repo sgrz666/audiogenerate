@@ -59,3 +59,10 @@ Thumbs.db
 /upstream/
 /ming/runs/
 /ming/calibration/
+
+# Ming-Prosody local audio, speaker profiles and review material
+/profiles/
+/runs/
+/fa-zh/
+/results/ming_prosody_phase1/runs/
+/datasets/

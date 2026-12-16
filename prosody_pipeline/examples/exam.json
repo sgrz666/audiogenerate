@@ -1,0 +1,38 @@
+[
+  {
+    "segment_id": 1,
+    "text": "他本以为自己没有通过考试，",
+    "emotion": "失落",
+    "emotion_intensity": 0.4,
+    "relative_speed": 0.95,
+    "emphasis": [
+      "没有通过"
+    ],
+    "pause_after_ms": 200,
+    "instruction": "克制地讲述，句尾语意未完。"
+  },
+  {
+    "segment_id": 2,
+    "text": "没想到，老师却告诉他，",
+    "emotion": "意外",
+    "emotion_intensity": 0.5,
+    "relative_speed": 1,
+    "emphasis": [
+      "没想到"
+    ],
+    "pause_after_ms": 250,
+    "instruction": "语气带有转折，略带期待。"
+  },
+  {
+    "segment_id": 3,
+    "text": "他获得了全班第一名！\n",
+    "emotion": "欣喜",
+    "emotion_intensity": 0.6,
+    "relative_speed": 1.05,
+    "emphasis": [
+      "全班第一名"
+    ],
+    "pause_after_ms": 400,
+    "instruction": "用明亮自然的语气收尾，避免夸张。"
+  }
+]

@@ -1,0 +1,11 @@
+keep: 0.03
+stretch: 0.10
+retries: 2
+max_chars: 80
+min_speech: 1.0
+max_cer: 0.03
+min_similarity: 0.35
+seed: 42
+device: cuda:0
+target_lufs: -20
+vad_gap_ms: 120

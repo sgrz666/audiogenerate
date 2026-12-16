@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ming-Prosody 听评</title>
+<style>
+body{max-width:800px;margin:6vh auto;padding:0 18px;background:#f7f6f1;color:#162f36;font:16px/1.7 system-ui,sans-serif}
+h1{font-size:27px;margin-bottom:4px}p{margin:6px 0 22px}button,select,input,textarea{font:inherit;padding:7px 10px;border:1px solid #b8c7c5;border-radius:6px;background:white;color:inherit}
+button{cursor:pointer}button:hover{background:#e2f4ed}button:disabled{opacity:.4}header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header span{margin-right:auto}
+article{background:white;padding:18px 22px;margin:18px 0;border:1px solid #d5ded9;border-radius:10px}
+audio,input,textarea{box-sizing:border-box;width:100%;margin:8px 0}label{display:block;margin:8px 0}#export{margin-left:auto;background:#175b52;color:white}
+</style>
+<h1>中文听力 · 配对听评</h1>
+<p>请先分别试听两段，记录听到的重音、情绪或停顿。评分从 1 到 5，5 为最好。关闭网页前请导出记录。</p>
+<header><span id="progress"></span><button id="prev">上一组</button><button id="next">下一组</button></header>
+<article><label>左侧录音<audio id="left" controls preload="none"></audio><input id="l" placeholder="听到了什么变化？"></label>
+<label>右侧录音<audio id="right" controls preload="none"></audio><input id="r" placeholder="听到了什么变化？"></label></article>
+<footer><label>音色一致性 <select id="voice"></select></label><label>自然度 <select id="natural"></select></label><button id="export">导出记录</button></footer>
+<textarea rows="2" id="notes" placeholder="备注" aria-label="备注"></textarea>
+<script>
+const el=id=>document.getElementById(id), fields=['l','r','voice','natural','notes'];
+const data=Array.from({length:60},()=>['','','','','']);let index=0;
+for(const id of ['voice','natural'])for(let n=0;n<=5;n++)el(id).add(new Option(n||'未评',n||''));
+function show(n){
+ index=n;el('progress').textContent='第 '+(n+1)+' 组 / 60';el('prev').disabled=!n;el('next').disabled=n===59;
+ const base=String(n+1).padStart(3,'0');
+ el('left').src=base+'-L.wav';el('right').src=base+'-R.wav';
+ fields.forEach((k,i)=>el(k).value=data[n][i]);
+}
+fields.forEach((k,i)=>el(k).oninput=()=>data[index][i]=el(k).value);
+el('left').onplay=()=>el('right').pause();el('right').onplay=()=>el('left').pause();
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('export').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data.map(([left,right,voice,natural,notes],i)=>({id:i+1,left,right,voice,natural,notes})),null,2)],{type:'application/json'}));
+ a.download='ratings.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};show(0);
+</script></html>
