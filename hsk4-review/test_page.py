@@ -7,11 +7,11 @@ with sync_playwright() as p:
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(Path(f).resolve().as_uri())
-  assert page.locator('article').count()==14 and page.locator('.track').count()==59
+  assert page.locator('article').count()==14 and page.locator('.track').count()==74
   page.locator('nav button').nth(1).click()
   assert page.locator('article').count()==3
   page.locator('#jump').click()
-  for k in ['issue_13','sft_u134','v3_decl','v4_u134']:
+  for k in ['issue_13','sft_u134','v3_decl','v4_u134','idx_u134','idx_decl']:
    page.locator('#'+k).click()
    page.wait_for_function("player.currentTime>0 && !player.paused")
    print(f,k,page.evaluate('player.duration'))

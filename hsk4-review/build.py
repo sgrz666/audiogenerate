@@ -9,7 +9,7 @@ for i,c in enumerate(cases):
 notes=read('notes-review.txt').strip().splitlines()
 assert len(notes)==14
 m,asr=load('metrics'),load('asr')
-assert len(m)==59 and set(m)==set(asr)
+assert len(m)==74 and set(m)==set(asr)
 data=json.dumps([cases,m,load('align'),asr,notes],ensure_ascii=False).replace('<',r'\u003c')
 Path('index.html').write_text(read('template.html').replace('DATA_HERE',data),encoding='utf8')
 
