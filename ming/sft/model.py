@@ -154,6 +154,8 @@ class DenseSFT(nn.Module):
             if len(ids) != start + row['_steps']:
                 raise ValueError(f'{row["_id"]}: actual audio length differs from the indexed length')
             embedding = net.get_input_embeddings()(torch.tensor(ids, device=self.device))
+            if row.get('durations_ms') is not None:
+                embedding = net.mda(embedding, net.tokenizer, layout, row['durations_ms'])
             if row.get('pronunciation'):
                 from pronunciation_adapter import inject
                 embedding = inject(net, embedding, layout, row['pronunciation'])

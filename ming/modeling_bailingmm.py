@@ -274,7 +274,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         # An empty function to be compatible with the PEFT library for LoRA training. This function is not used in practice.
         pass
 
-    def prepare_input_embed(self, prompt, text, spk_emb=None, instruction=None, prompt_latent=None, prompt_text=None, use_zero_spk_emb=False, pronunciation=None):
+    def prepare_input_embed(self, prompt, text, spk_emb=None, instruction=None, prompt_latent=None, prompt_text=None, use_zero_spk_emb=False, pronunciation=None, durations_ms=None):
         """Build the input sequence and splice in the continuous features.
 
         The token layout comes from ``prompt_contract`` so that it stays in
@@ -315,6 +315,8 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         inputs_embeds = self.model.get_input_embeddings()(input_ids).to(self.device)
 
         # NOTE: This implementation currently assumes a batch size of 1.
+        if durations_ms is not None:
+            inputs_embeds = self.mda(inputs_embeds[0], self.tokenizer, layout, durations_ms)[None]
         if pronunciation:
             from pronunciation_adapter import inject
             inputs_embeds = inject(self,inputs_embeds[0],layout,pronunciation)[None]
@@ -373,6 +375,8 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         use_zero_spk_emb=False,
         prompt_latent=None,
         pronunciation=None,
+        durations_ms=None,
+        ar_control=None,
     ):
         # Prepare inputs
         if prompt_text is None:
@@ -387,6 +391,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
             instruction=instruction,
             prompt_latent=prompt_latent,
             pronunciation=pronunciation,
+            **({} if durations_ms is None else {"durations_ms": durations_ms}),
             prompt_text=prompt_text,
             use_zero_spk_emb=use_zero_spk_emb
         )
@@ -427,6 +432,7 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
                 )
             past_key_values = outputs.past_key_values
             z_diff = outputs.hidden_states[-1][:, -1:, :]
+            acoustic, stop_bias = (z_diff, 0.) if ar_control is None else ar_control(z_diff, step)
 
             # Initialize the latent_history for the first step
             if step == 0:
@@ -443,11 +449,14 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
                     
             # Predict the latent for the current timestep using the Flow Matching head, conditioned on the history and other inputs.
             sampled_token_latent = self.flowloss.sample(
-                z_diff, latent_history, cfg, self.patch_size, sigma=sigma, temperature=temperature
+                acoustic, latent_history, cfg, self.patch_size, sigma=sigma, temperature=temperature
             )
 
             # Check if the generation is complete.
-            if self.stop_head(z_diff)[0][0].softmax(dim=-1)[1] > 0.5 and step > 3:
+            stop_logits = self.stop_head(z_diff)[0][0]
+            if ar_control is not None:
+                stop_logits[1] += stop_bias
+            if stop_logits.softmax(dim=-1)[1] > 0.5 and step > 3:
                 yield sampled_token_latent, True
                 break
             else:
@@ -502,6 +511,8 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
         use_zero_spk_emb=False,
         prompt_latent=None,
         pronunciation=None,
+        durations_ms=None,
+        ar_control=None,
     ):
         sampled_tokens_list = []
         with torch.autocast(device_type='cuda', dtype=torch.bfloat16):
@@ -519,6 +530,8 @@ class BailingMMNativeForConditionalGeneration(PreTrainedModel):
                     use_zero_spk_emb=use_zero_spk_emb,
                     prompt_latent=prompt_latent,
                     pronunciation=pronunciation,
+                    **({} if durations_ms is None else {"durations_ms": durations_ms}),
+                    **({} if ar_control is None else {"ar_control": ar_control}),
             ):
                 sampled_tokens_list.append(sampled_tokens)
 

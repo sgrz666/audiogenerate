@@ -209,6 +209,8 @@ class MingTTS:
         pronunciation=None,
         pause_mode="hsk",
         exam_type=None,
+        durations_ms=None,
+        ar_control=None,
     ):
         """Synthesize ``text`` and return a ``(1, samples)`` waveform.
 
@@ -268,12 +270,18 @@ class MingTTS:
         chunks = []
         if pronunciation and (not raw_text or fragments != [text]):
             raise ValueError("Explicit pronunciation requires unchanged raw_text=True")
+        if durations_ms is not None and (not raw_text or fragments != [text]):
+            raise ValueError("Explicit durations require unchanged raw_text=True")
+        if ar_control is not None and (not raw_text or fragments != [text] or durations_ms is not None):
+            raise ValueError("AR progress requires a single unchanged raw text without MDA")
         use_hsk_pauses = pause_mode == "hsk" and len(fragments) > 1
         for index, fragment in enumerate(fragments):
             chunk = self.model.generate(
                 prompt=request["prompt"],
                 text=fragment,
                 pronunciation=pronunciation,
+                **({} if durations_ms is None else {"durations_ms": durations_ms}),
+                **({} if ar_control is None else {"ar_control": ar_control}),
                 spk_emb=None if spk_emb is None else [e.clone() for e in spk_emb],
                 instruction=request["instruction"],
                 prompt_latent=prompt_latent,
