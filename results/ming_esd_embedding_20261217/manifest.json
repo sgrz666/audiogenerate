@@ -1,0 +1,2160 @@
+{
+  "dataset": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset",
+  "annotation_file": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/0002.txt",
+  "annotation_sha256": "58ebcaf83b4c44ff7c459fad5536f21b7249d446d54aa4ad322df1b8b1487063",
+  "speaker": "0002",
+  "reference": {
+    "id": "0002_000190",
+    "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Neutral/0002_000190.wav",
+    "audio": "reference/ref.wav",
+    "speaker": "0002",
+    "dataset_label": "中立",
+    "original_text": "上海现在是下午四点三十六分。",
+    "input_text": "上海现在是下午四点三十六分。",
+    "transcript_status": "dataset annotation, matched by SenseVoice",
+    "start_s": 0,
+    "end_s": 4.494,
+    "source_sha256": "21ef4237bceb456c66248b69e281c2580fb30855266b116fa6a5212a02a023e7",
+    "selection_checks": [
+      {
+        "text": "上海现在是下午四点三十六分",
+        "emotion": "<|NEUTRAL|>",
+        "event": "<|Speech|>",
+        "cer": 0.0,
+        "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Neutral/0002_000190.wav",
+        "original_text": "上海现在是下午四点三十六分。"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "0002_000015",
+      "input_text": "我特别喜欢网球和登山。",
+      "gt": {
+        "Neutral": {
+          "id": "0002_000015",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Neutral/0002_000015.wav",
+          "audio": "0002_000015/neutral/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "中立",
+          "original_text": "我特别喜欢网球和登山。",
+          "input_text": "我特别喜欢网球和登山。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.55,
+          "source_sha256": "76f33c03954cc9d611ff6371db12f58d0a41d6283cdfa6d986d4fad2925286f8"
+        },
+        "Angry": {
+          "id": "0002_000365",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Angry/0002_000365.wav",
+          "audio": "0002_000015/angry/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "生气",
+          "original_text": "我特别喜欢网球和登山。",
+          "input_text": "我特别喜欢网球和登山。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 4.308,
+          "source_sha256": "0865ec5476db81fd5f412c245c00ee3a877acddf3af9cc3afb03efecbcf36ce6"
+        },
+        "Happy": {
+          "id": "0002_000715",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Happy/0002_000715.wav",
+          "audio": "0002_000015/happy/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "快乐",
+          "original_text": "我特别喜欢网球和登山。",
+          "input_text": "我特别喜欢网球和登山。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.139,
+          "source_sha256": "a2c04d15537b907be4da8ac86a52424112c129c6806c2b15601c81b353bcbe40"
+        },
+        "Sad": {
+          "id": "0002_001065",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Sad/0002_001065.wav",
+          "audio": "0002_000015/sad/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "伤心",
+          "original_text": "我特别喜欢网球和登山。",
+          "input_text": "我特别喜欢网球和登山。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 4.571,
+          "source_sha256": "a8ab9d378bcf19c680624b9202b682c7f53d87d712361ed84764da03dc96d40d"
+        },
+        "Surprise": {
+          "id": "0002_001415",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Surprise/0002_001415.wav",
+          "audio": "0002_000015/surprise/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "惊喜",
+          "original_text": "我特别喜欢网球和登山。",
+          "input_text": "我特别喜欢网球和登山。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.283,
+          "source_sha256": "950ca0b4e5470821a6c6066b5597e14b249a3cf8906b29eadc2df20ad5a90281"
+        }
+      }
+    },
+    {
+      "id": "0002_000022",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "gt": {
+        "Neutral": {
+          "id": "0002_000022",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Neutral/0002_000022.wav",
+          "audio": "0002_000022/neutral/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "中立",
+          "original_text": "我和我朋友刚从巴厘岛回来。",
+          "input_text": "我和我朋友刚从巴厘岛回来。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.7,
+          "source_sha256": "3d888387021a10f98774d051267f985eda7c53a2e7b91d36700f03a5d4785414"
+        },
+        "Angry": {
+          "id": "0002_000372",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Angry/0002_000372.wav",
+          "audio": "0002_000022/angry/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "生气",
+          "original_text": "我和我朋友刚从巴厘岛回来。",
+          "input_text": "我和我朋友刚从巴厘岛回来。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 5.127,
+          "source_sha256": "80935dd8b7470e9e632d4aaeced8dff6650d1d8f2006323f2b11c5a8416c8e84"
+        },
+        "Happy": {
+          "id": "0002_000722",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Happy/0002_000722.wav",
+          "audio": "0002_000022/happy/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "快乐",
+          "original_text": "我和我朋友刚从巴厘岛回来。",
+          "input_text": "我和我朋友刚从巴厘岛回来。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.402,
+          "source_sha256": "4bd8aa8d58b9517ebacb616b70aa0a3427047603c6d0f8232ced527f81d15af2"
+        },
+        "Sad": {
+          "id": "0002_001072",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Sad/0002_001072.wav",
+          "audio": "0002_000022/sad/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "伤心",
+          "original_text": "我和我朋友刚从巴厘岛回来。",
+          "input_text": "我和我朋友刚从巴厘岛回来。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 4.912,
+          "source_sha256": "c279a56faa29eef1c242748f5d39b9781e2052e37a39382ba0af520a1ded493d"
+        },
+        "Surprise": {
+          "id": "0002_001422",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Surprise/0002_001422.wav",
+          "audio": "0002_000022/surprise/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "惊喜",
+          "original_text": "我和我朋友刚从巴厘岛回来。",
+          "input_text": "我和我朋友刚从巴厘岛回来。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.808,
+          "source_sha256": "fa85c35546493a3fcac220836d3e6b5f7912f6fc994c5c84166a0b3901dd4962"
+        }
+      }
+    },
+    {
+      "id": "0002_000091",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "gt": {
+        "Neutral": {
+          "id": "0002_000091",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Neutral/0002_000091.wav",
+          "audio": "0002_000091/neutral/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "中立",
+          "original_text": "如果有我能帮忙的请告诉我。",
+          "input_text": "如果有我能帮忙的请告诉我。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 4.07,
+          "source_sha256": "fbfa5fe588fe628154146b5fbe5ae89622fa380f724faa195c35f7ed675db588"
+        },
+        "Angry": {
+          "id": "0002_000441",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Angry/0002_000441.wav",
+          "audio": "0002_000091/angry/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "生气",
+          "original_text": "如果有我能帮忙的请告诉我。",
+          "input_text": "如果有我能帮忙的请告诉我。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 4.05,
+          "source_sha256": "5a227d2ab63ee5622440eed1a9c4446ce8525749554d69bc4e0e0c6dba64032e"
+        },
+        "Happy": {
+          "id": "0002_000791",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Happy/0002_000791.wav",
+          "audio": "0002_000091/happy/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "快乐",
+          "original_text": "如果有我能帮忙的请告诉我。",
+          "input_text": "如果有我能帮忙的请告诉我。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.516,
+          "source_sha256": "65039c0d99e5d63657cc9d6efc37d35a08a07e24cb43ff0e424e0568b0557f82"
+        },
+        "Sad": {
+          "id": "0002_001141",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Sad/0002_001141.wav",
+          "audio": "0002_000091/sad/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "伤心",
+          "original_text": "如果有我能帮忙的请告诉我。",
+          "input_text": "如果有我能帮忙的请告诉我。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 6.163,
+          "source_sha256": "cee6adee4717f4c203922f82e0599a06c6c445922206d651342f00d18e6c1cf2"
+        },
+        "Surprise": {
+          "id": "0002_001491",
+          "source": "/data/shangguanrz/projectsss/speakgenerate/datasets/Emotion Speech Dataset/0002/Surprise/0002_001491.wav",
+          "audio": "0002_000091/surprise/gt.wav",
+          "speaker": "0002",
+          "dataset_label": "惊喜",
+          "original_text": "如果有我能帮忙的请告诉我。",
+          "input_text": "如果有我能帮忙的请告诉我。",
+          "transcript_status": "dataset annotation, unchanged",
+          "start_s": 0,
+          "end_s": 3.382,
+          "source_sha256": "96ba039089d2b9efecf64ee2e1764f4f446c88718cc97ee603fc743b18ca088b"
+        }
+      }
+    }
+  ],
+  "model": "Ming-3.0-tts-0.5b",
+  "model_dir": "/data/shangguanrz/projectsss/speakgenerate/wyr~sgrz/model/audio-model-origin/Ming-3.0-tts-0.5b",
+  "weights_sha256": "45c4d78d8ad6b1d942e3da86ba035fece02de569f7b2ca7e9d121dfaf18d674c",
+  "api_sha256": "8970134caa798550e36ffdd0d8ef74352109038a56fffa27f3dd1b31aa8ae7ba",
+  "task_contract_sha256": "3fa76192a01db340bb9f7ac23e2af4694022ebb166798131e9210a0b5bb55554",
+  "gpu": "NVIDIA RTX 6000D",
+  "torch": "2.8.0+cu128",
+  "sample_rate": 44100,
+  "seed": 42,
+  "synthesis": {
+    "language_id": "zh",
+    "use_spk_emb": true,
+    "raw_text": true,
+    "trim_silence": false,
+    "pause_mode": "none",
+    "cfg": 2.0,
+    "sigma": 0.25,
+    "temperature": 0.0,
+    "max_decode_steps": 1000
+  },
+  "outputs": [
+    {
+      "id": "0002_000091-neutral",
+      "case": "0002_000091",
+      "emotion": "Neutral",
+      "ming_label": "中性",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/neutral/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 3.12,
+      "sha256": "7577890da8a896647789e16dfcca5e865e707663675e929892ac95f8e26fe187",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-untagged",
+      "case": "0002_000091",
+      "emotion": null,
+      "ming_label": null,
+      "task": "TTS",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/untagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": null,
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.72,
+      "sha256": "2b54a412103be60e8439298fee96a696324be6f8e139cc9c04a2bf24c660f2a9",
+      "arm": "untagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-sad",
+      "case": "0002_000015",
+      "emotion": "Sad",
+      "ming_label": "悲伤",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/sad/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "b564f0cc2b83af1c8544901d99b1cbe9551c85e04f31b0848058ca66fd5d8f08",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-happy",
+      "case": "0002_000022",
+      "emotion": "Happy",
+      "ming_label": "高兴",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/happy/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "2c92d67519650b764c14761e1b6121f293aba64ceb542bc350949615e4e73f7e",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-surprise",
+      "case": "0002_000015",
+      "emotion": "Surprise",
+      "ming_label": "惊讶",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/surprise/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.88,
+      "sha256": "33a31dc944feb9de36a2617d73aadfa3148aa559b4775ee53fe7f53cef5b53d3",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-neutral",
+      "case": "0002_000022",
+      "emotion": "Neutral",
+      "ming_label": "中性",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/neutral/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "dd2a9bc091f53c635cd80318f30712e929d591b095704ed73698ec3b68de7df1",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-sad",
+      "case": "0002_000091",
+      "emotion": "Sad",
+      "ming_label": "悲伤",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/sad/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 3.2,
+      "sha256": "c8c068adb299c37873c78a0adb6c9972332323b8289094e3ce70d4df9ddc84c3",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-untagged",
+      "case": "0002_000022",
+      "emotion": null,
+      "ming_label": null,
+      "task": "TTS",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/untagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": null,
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "b244090b25b79fd160bc7f8ba620752406ad36fe016ac33b40e0d5308155e16e",
+      "arm": "untagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-sad",
+      "case": "0002_000022",
+      "emotion": "Sad",
+      "ming_label": "悲伤",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/sad/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 3.2,
+      "sha256": "1d8b0615c277305132d8af3bf3a4520ed55ac9121256cf2cf1064f36f4d6a572",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-happy",
+      "case": "0002_000091",
+      "emotion": "Happy",
+      "ming_label": "高兴",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/happy/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "fd7061d146fb421612ad7c2b8a96890112e8e720eff5e4611e77bd53ede84422",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-neutral",
+      "case": "0002_000015",
+      "emotion": "Neutral",
+      "ming_label": "中性",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/neutral/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.88,
+      "sha256": "39a6d00ea4cfc2b5ac8ecf3e40f217b7b94d27a2e946e5e13da1b68f8f8e4c03",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-surprise",
+      "case": "0002_000022",
+      "emotion": "Surprise",
+      "ming_label": "惊讶",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/surprise/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 3.12,
+      "sha256": "75b46ff1d81fc600f04db381ba9530e52e5035068693fa5da3626f0d6e8fe3ba",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-angry",
+      "case": "0002_000015",
+      "emotion": "Angry",
+      "ming_label": "愤怒",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/angry/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.8,
+      "sha256": "b7ba73d8e13e84a248450e29b04ec970f146f7d62e5840ee4b032186b13efec8",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-angry",
+      "case": "0002_000091",
+      "emotion": "Angry",
+      "ming_label": "愤怒",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/angry/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.88,
+      "sha256": "6b2e909e4b6144435204f11afa20267794b919b61da44380edcf16f0ce65eb27",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-surprise",
+      "case": "0002_000091",
+      "emotion": "Surprise",
+      "ming_label": "惊讶",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/surprise/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "fff17455fa0d0d9e05f668d67ee7e95a05f2dbce0c65d8aa77b81ea9656a3edf",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-angry",
+      "case": "0002_000022",
+      "emotion": "Angry",
+      "ming_label": "愤怒",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/angry/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "10607c6f31584b330ea1e7d0b3808bc94603f70706a79eb0725dcbcfb9439cab",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-untagged",
+      "case": "0002_000015",
+      "emotion": null,
+      "ming_label": null,
+      "task": "TTS",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/untagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": null,
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.64,
+      "sha256": "e35360e4478d83d8640c900fe79338702bc11eccb6cea97338b26f0f6533b795",
+      "arm": "untagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-happy",
+      "case": "0002_000015",
+      "emotion": "Happy",
+      "ming_label": "高兴",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/happy/tagged.wav",
+      "reference_id": "0002_000190",
+      "actual": [
+        {
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0
+        }
+      ],
+      "status": "ok",
+      "seconds": 2.88,
+      "sha256": "0efdcde642ab4ad43da68b22f18f8d454193e52399423990a4bade80780c0be2",
+      "arm": "tagged",
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-sad-freeform",
+      "case": "0002_000022",
+      "emotion": "Sad",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/sad/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.2,
+      "sha256": "7962d5e82f23d358729c73e6330208d2330869c50d69b02358c353ff134e4c84",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-sad-freeform",
+      "case": "0002_000091",
+      "emotion": "Sad",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/sad/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "c4b9b829209b9726256b952ec81bf0e6fe39196cf53f151815a6dd31ddac7186",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-happy-freeform",
+      "case": "0002_000022",
+      "emotion": "Happy",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/happy/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.12,
+      "sha256": "615a079195f81759375dfa745b369fc468b9263d32563204287cec80c6c827fa",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-angry-freeform",
+      "case": "0002_000022",
+      "emotion": "Angry",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/angry/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "b0c439888b443a513c20463f220803a4c3d02f1708cad70df650b1851f6f817f",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-surprise-freeform",
+      "case": "0002_000091",
+      "emotion": "Surprise",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/surprise/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "e55ad65edf02dceb29cae05c644451d02e9e1e5788cb2deeae7d8c5a24c80c86",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-happy-freeform",
+      "case": "0002_000091",
+      "emotion": "Happy",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/happy/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "4aa3453192089e6795c2d266b79c5f46be550dbe18582f09a6082ac1281e6472",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-neutral-freeform",
+      "case": "0002_000022",
+      "emotion": "Neutral",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/neutral/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.12,
+      "sha256": "0e2dd13d826647b03796d0fbc288bf6de4c03efeedd20e2c262005e36c894172",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-happy-freeform",
+      "case": "0002_000015",
+      "emotion": "Happy",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/happy/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "edee6ef6acf9c8ffdc10fd281f07845a658d07038b61c7e0db8c2d7a3dd456fd",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000022-surprise-freeform",
+      "case": "0002_000022",
+      "emotion": "Surprise",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "audio": "0002_000022/surprise/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "cb49def9ca4c4ed755fcba10dd4ae5e0b66aad3f3019a953a69e73abc8ef204b",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-sad-freeform",
+      "case": "0002_000015",
+      "emotion": "Sad",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/sad/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "9758d9e4b68f51d74cb0b0e6eb87d29cc783dcf8c63da82c77b9e77c3001c114",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-surprise-freeform",
+      "case": "0002_000015",
+      "emotion": "Surprise",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/surprise/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.88,
+      "sha256": "52d07f2ba9874650a516ffae1a8660e83301f218216a7e9e1e07b03f61e7d046",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-angry-freeform",
+      "case": "0002_000091",
+      "emotion": "Angry",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/angry/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "8e17d54132916ef5caab675a0cfba77eea4a204cdfa8f0240c691229d3dc122f",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-neutral-freeform",
+      "case": "0002_000015",
+      "emotion": "Neutral",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/neutral/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "4660ada16162e4d3549e9fadc8945cda5bdf7542a066b86c57db3ab7ef18edf5",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000015-angry-freeform",
+      "case": "0002_000015",
+      "emotion": "Angry",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "input_text": "我特别喜欢网球和登山。",
+      "audio": "0002_000015/angry/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 2.96,
+      "sha256": "65ceb06e571cb44aee80ed3197cdeb3d6b396ede92d2282e678ab23f8e7aa7bd",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "id": "0002_000091-neutral-freeform",
+      "case": "0002_000091",
+      "emotion": "Neutral",
+      "arm": "freeform",
+      "task": "FREEFORM",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "audio": "0002_000091/neutral/freeform.wav",
+      "reference_id": "0002_000190",
+      "status": "ok",
+      "seconds": 3.04,
+      "sha256": "47d42b23f82474d68943fea69725e7b6cb2c09c20009cbf30f4f56b5f1648e0f",
+      "actual": [
+        {
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "prompt_text": "上海现在是下午四点三十六分。",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false
+        }
+      ],
+      "speaker_condition": "acoustic_prefix_and_embedding"
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Surprise",
+      "task": "FREEFORM",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "id": "0002_000091-surprise-freeform-embedding",
+      "baseline_id": "0002_000091-surprise-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/surprise/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "3a89366695a2aac350098267ed344e3933d8df36e9dd6bcd26d2ad37feaa8ee1",
+      "seconds": 3.52,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Happy",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "高兴"
+      },
+      "id": "0002_000015-happy-embedding",
+      "baseline_id": "0002_000015-happy",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/happy/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "e096927e627c490ebdc7b2b311a5871125d38e0c2032aaf2210ccb868bf47e8e",
+      "seconds": 2.88,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Angry",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "愤怒"
+      },
+      "id": "0002_000015-angry-embedding",
+      "baseline_id": "0002_000015-angry",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/angry/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "f2a0c397b988fb45bb6568425d4a6d7d8755b7eecc18d95dbe86e2f039db6666",
+      "seconds": 2.72,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Angry",
+      "task": "FREEFORM",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "id": "0002_000091-angry-freeform-embedding",
+      "baseline_id": "0002_000091-angry-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/angry/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "9de9f7bec3103736b17b4dff99db25c7f1ef9c70722378c779a699f887921597",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Happy",
+      "task": "FREEFORM",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "id": "0002_000015-happy-freeform-embedding",
+      "baseline_id": "0002_000015-happy-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/happy/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "1b5a1c6f78c4763e186f08e5326bc0ea002b99308dcb73c797afb9acf2e07dd1",
+      "seconds": 2.88,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Sad",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "悲伤"
+      },
+      "id": "0002_000022-sad-embedding",
+      "baseline_id": "0002_000022-sad",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/sad/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "222f88db828313783445507c0595f25b3e6dee2a04581a6209ae31449ec3cf4e",
+      "seconds": 3.12,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Sad",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "悲伤"
+      },
+      "id": "0002_000091-sad-embedding",
+      "baseline_id": "0002_000091-sad",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/sad/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "b6b21632d2ba6e13d3ce974eaf727e4de4f0464a485c4dcfcfbab34230636383",
+      "seconds": 3.68,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Surprise",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "惊讶"
+      },
+      "id": "0002_000091-surprise-embedding",
+      "baseline_id": "0002_000091-surprise",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/surprise/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "e91ebf643cc09d65d17fc98032fec0ee6b0fc4ad13e0b26df38c6b7e08199a07",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Angry",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "愤怒"
+      },
+      "id": "0002_000091-angry-embedding",
+      "baseline_id": "0002_000091-angry",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/angry/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "72908df4aba7965c30ffe809430a4e315b72dc84209cf320a5f2417d764fa362",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Sad",
+      "task": "FREEFORM",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "id": "0002_000022-sad-freeform-embedding",
+      "baseline_id": "0002_000022-sad-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/sad/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "5dfb7231c06da4724a3150cb0206a0c0f76555c66b4df43792f6eb9f4de66c2b",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Surprise",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "惊讶"
+      },
+      "id": "0002_000022-surprise-embedding",
+      "baseline_id": "0002_000022-surprise",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/surprise/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "5c9e5f6dd79455913dd057906e07039509239e96bb8b4ec16c7ba01bf1a14a13",
+      "seconds": 3.28,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Surprise",
+      "task": "FREEFORM",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "id": "0002_000015-surprise-freeform-embedding",
+      "baseline_id": "0002_000015-surprise-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/surprise/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "d5ded654d240a022442cce96994b72c28a81ac1603cabd93bc87c99e3d56b63c",
+      "seconds": 2.96,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Neutral",
+      "task": "FREEFORM",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "id": "0002_000091-neutral-freeform-embedding",
+      "baseline_id": "0002_000091-neutral-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/neutral/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "fc826942aa743ae69b13f2d3fc155811bb950ed5da752b92ff3882299328ae79",
+      "seconds": 3.28,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Neutral",
+      "task": "FREEFORM",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "id": "0002_000022-neutral-freeform-embedding",
+      "baseline_id": "0002_000022-neutral-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/neutral/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "3b9590b0145c6b38a1fa1752076ee337c0f847c6af1f8efca5aca1efab3a9d5a",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Sad",
+      "task": "FREEFORM",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "id": "0002_000091-sad-freeform-embedding",
+      "baseline_id": "0002_000091-sad-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/sad/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "1ec762f2e6fa5ef5d2aa73802212cce209204b796acacf3e3b7c1cadd8be8c92",
+      "seconds": 3.28,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Neutral",
+      "task": "FREEFORM",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+      "id": "0002_000015-neutral-freeform-embedding",
+      "baseline_id": "0002_000015-neutral-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/neutral/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "a7e9c1767473dd0381266894a91975724b7362f5afc39d3f90cf2419fcab2d9e",
+      "seconds": 3.04,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Sad",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "悲伤"
+      },
+      "id": "0002_000015-sad-embedding",
+      "baseline_id": "0002_000015-sad",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/sad/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "3196dd8866b315ba4291e8b6c1874cd006d4badf447b3a086a44f5abbfafd3ce",
+      "seconds": 3.04,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"悲伤\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Angry",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "愤怒"
+      },
+      "id": "0002_000022-angry-embedding",
+      "baseline_id": "0002_000022-angry",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/angry/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "3f1c2d8ec5c74e29ac872aef798ae81a2a59a555106e19eb96ae5dd76e76a148",
+      "seconds": 3.04,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"愤怒\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Angry",
+      "task": "FREEFORM",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "id": "0002_000022-angry-freeform-embedding",
+      "baseline_id": "0002_000022-angry-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/angry/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "b28f505af7dcf6a6ae39bcbcbc7e7f8bce474f151f2e5d385d77b1eed70facaa",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Happy",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "高兴"
+      },
+      "id": "0002_000022-happy-embedding",
+      "baseline_id": "0002_000022-happy",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/happy/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "ebdf18d59a9cc3527ec3dc9e6d709d08feec40a65a48285093eec7d737f63dad",
+      "seconds": 2.96,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Happy",
+      "task": "FREEFORM",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "id": "0002_000022-happy-freeform-embedding",
+      "baseline_id": "0002_000022-happy-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/happy/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "056815c3c25cf529fa6c4ae850e13b07036fb99cd8c6ddbf184aabaa6c7d02fe",
+      "seconds": 3.36,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Angry",
+      "task": "FREEFORM",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+      "id": "0002_000015-angry-freeform-embedding",
+      "baseline_id": "0002_000015-angry-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/angry/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "af4a6868a3c3f8a5483ca84973ea3c4564dee6da2a90562c3f4c8733b2051796",
+      "seconds": 2.88,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Neutral",
+      "task": "EMOTION",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "中性"
+      },
+      "id": "0002_000022-neutral-embedding",
+      "baseline_id": "0002_000022-neutral",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/neutral/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "111dd4a4ca4fd63bba8356c9c838cb126b40fe381f44cbad8fb6f69331c6b2c6",
+      "seconds": 3.36,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Sad",
+      "task": "FREEFORM",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+      "id": "0002_000015-sad-freeform-embedding",
+      "baseline_id": "0002_000015-sad-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/sad/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "79c4b66fcb8f156ac4306565fe981d2e92da74033b17e312347d619d16eda9dc",
+      "seconds": 2.96,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Happy",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "高兴"
+      },
+      "id": "0002_000091-happy-embedding",
+      "baseline_id": "0002_000091-happy",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/happy/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "9c49da60aeaa146ea66549b9d4bd7ae2702d1e3c01ffceb3034cdef33a4a5409",
+      "seconds": 3.6,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"高兴\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Neutral",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "中性"
+      },
+      "id": "0002_000015-neutral-embedding",
+      "baseline_id": "0002_000015-neutral",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/neutral/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "b881b9e7f4e458e531f0f8f1edc87cf6a1817440a7d7a188436282a9567a5edf",
+      "seconds": 3.04,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000022",
+      "emotion": "Surprise",
+      "task": "FREEFORM",
+      "input_text": "我和我朋友刚从巴厘岛回来。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+      "id": "0002_000022-surprise-freeform-embedding",
+      "baseline_id": "0002_000022-surprise-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000022/surprise/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "b3389824723bfa67ef2ca0b256aa10e872aec3b544bda0752da809532b45094a",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我和我朋友刚从巴厘岛回来。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Neutral",
+      "task": "EMOTION",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "中性"
+      },
+      "id": "0002_000091-neutral-embedding",
+      "baseline_id": "0002_000091-neutral",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/neutral/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "ad2ce036cc088942c10b8488d78a9792cb52c04306c51f76ba499a1efb0c88fb",
+      "seconds": 3.44,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"中性\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000015",
+      "emotion": "Surprise",
+      "task": "EMOTION",
+      "input_text": "我特别喜欢网球和登山。",
+      "reference_id": "0002_000190",
+      "controls": {
+        "emotion": "惊讶"
+      },
+      "id": "0002_000015-surprise-embedding",
+      "baseline_id": "0002_000015-surprise",
+      "arm": "embedding_tagged",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000015/surprise/embedding_tagged.wav",
+      "status": "ok",
+      "sha256": "3d66192c32aea32b795726a923e82cbd54cbdf76d2b9c805136084478f18e1bf",
+      "seconds": 2.88,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "我特别喜欢网球和登山。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "{\"audio_sequence\": [{\"序号\": 1, \"说话人\": \"speaker_1\", \"方言\": null, \"风格\": null, \"语速\": null, \"基频\": null, \"音量\": null, \"情感\": \"惊讶\", \"BGM\": {\"Genre\": null, \"Mood\": null, \"Instrument\": null, \"Theme\": null, \"ENV\": null, \"SNR\": null}, \"IP\": null}]}",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    },
+    {
+      "case": "0002_000091",
+      "emotion": "Happy",
+      "task": "FREEFORM",
+      "input_text": "如果有我能帮忙的请告诉我。",
+      "reference_id": "0002_000190",
+      "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+      "id": "0002_000091-happy-freeform-embedding",
+      "baseline_id": "0002_000091-happy-freeform",
+      "arm": "embedding_freeform",
+      "speaker_condition": "embedding_only",
+      "audio": "0002_000091/happy/embedding_freeform.wav",
+      "status": "ok",
+      "sha256": "0b20c731a776bddfaa9d5f4a227ed700a076b9122ef64e5468dc6b1113f727a5",
+      "seconds": 3.2,
+      "actual": [
+        {
+          "prompt": "Please generate speech based on the following description.\nTarget language: Chinese.\n",
+          "text": "如果有我能帮忙的请告诉我。",
+          "cfg": 2.0,
+          "sigma": 0.25,
+          "temperature": 0.0,
+          "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+          "prompt_text": null,
+          "max_decode_steps": 1000,
+          "use_zero_spk_emb": false,
+          "has_prompt_latent": false,
+          "speaker_embedding_dim": 192
+        }
+      ]
+    }
+  ],
+  "freeform": {
+    "prior_archive": "/data/shangguanrz/projectsss/speakgenerate/ming-esd-20261217",
+    "prior_manifest_sha256": "56881d7506e56db3a824a034e702d570474e32e3ec65ff40dda3700599463948",
+    "instructions_file_sha256": "a9d3001f71d1851afaa7ea699ab70c4dc7245b8b601d6089ebf50b43683a8c37",
+    "instructions": {
+      "Neutral": {
+        "label": "中性",
+        "instruction": "保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。",
+        "basis": "真人中性版整体平稳，三句有效语速为 3.9–4.5 字/秒。模型盲听描述为语气平稳、停顿自然。"
+      },
+      "Angry": {
+        "label": "愤怒",
+        "instruction": "保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。",
+        "basis": "真人愤怒版比中性版平均响约 11.5 LU，三句均出现句内停顿，有效语速整体更慢。SenseVoice 判对三条，MiniCPM-o 将三条判为中性。克制和干脆是据此拟定的表演提示。"
+      },
+      "Happy": {
+        "label": "高兴",
+        "instruction": "保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。",
+        "basis": "真人高兴版三句基频中位数均高于同句中性版，有效语速为 4.7–5.2 字/秒，三句均无 120 毫秒以上的句内停顿。模型盲听指出语气轻快。"
+      },
+      "Sad": {
+        "label": "悲伤",
+        "instruction": "保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。",
+        "basis": "真人悲伤版最慢，三句有效语速为 2.3–3.0 字/秒，每句有 2–3 处 120 毫秒以上的句内停顿。模型盲听指出节奏慢、有哀伤感。用收声与停连表达悲伤。"
+      },
+      "Surprise": {
+        "label": "惊讶",
+        "instruction": "保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。",
+        "basis": "真人惊讶版在这批录音中基频中位数最高，有效语速为 4.3–5.1 字/秒。模型盲听有轻快、上扬的描述。用局部突升和后续回落与轻快连贯的高兴区分。"
+      }
+    },
+    "gpu": "NVIDIA RTX 6000D",
+    "torch": "2.8.0+cu128",
+    "voice_condition": "same cached neutral audio latents, transcript and CAMPPlus embedding",
+    "task": "FREEFORM"
+  },
+  "embedding_experiment": {
+    "prior_archive": "/home/shangguanrz/ming-esd-freeform-20261217",
+    "prior_manifest_sha256": "72a683fbef7a89c72166b2644cf2108eda7b5816a9a43bf3d5533bcfeeedcf73",
+    "reference_sha256": "21ef4237bceb456c66248b69e281c2580fb30855266b116fa6a5212a02a023e7",
+    "speaker_encoder_sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+    "condition": "CAMPPlus embedding from the same neutral WAV, no reference text or VAE latents",
+    "embedding_storage": "in memory, not archived",
+    "gpu": "NVIDIA RTX 6000D",
+    "torch": "2.8.0+cu128"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "gt": {
+    "active_seconds": 74.24,
+    "active_cps": 5.185883620689656,
+    "pause_seconds": 19.07
+  },
+  "base": {
+    "active_seconds": 72.14,
+    "active_cps": 5.33684502356529,
+    "pause_seconds": 5.95
+  }
+}

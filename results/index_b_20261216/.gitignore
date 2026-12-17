@@ -1,0 +1,7 @@
+# Keep voice adapters, test utterances and private per-record metadata local.
+**/*.pt
+**/listen/
+metadata/
+scores.csv
+summary.json
+index.html

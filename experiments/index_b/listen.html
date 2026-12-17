@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>女声 B · IndexTTS 2.5 听评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#142f32;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1020px;margin:auto;padding:30px 22px 70px}h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:6px 0 12px}header,nav,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}small{color:#466765}button,select{font:inherit;color:inherit;padding:7px 13px;background:white;border:1px solid #b6c8c3;border-radius:7px;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #ce702a}button:hover{background:#e7efea}#save{background:#175951;color:white}#case{font-weight:bold}article{border:1px solid #cedbd5;background:white;padding:16px;border-radius:12px}#anchors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}audio{display:block;width:100%;height:39px;margin-top:6px}summary{cursor:pointer}details{padding:10px 0}section{display:grid;grid-template-columns:1fr 2fr 1fr;gap:18px;align-items:center;padding:12px 0;border-top:1px solid #cad7d0}section b{font-size:17px}#ratings{margin:15px 0}#ratings select{width:100%}#tip{margin-left:auto}nav{padding:14px 0}#text{font-size:16px}#save{margin-left:auto}#prompt{margin:12px 0;color:#395954}#tag{font-size:12px;letter-spacing:2px;color:#396d69;font-weight:650}
+@media(max-width:670px){main{padding:18px 12px}#anchors,section{grid-template-columns:1fr;gap:6px}article{padding:11px}#tip{margin:0}section{padding:14px 0}}
+</style>
+<main><div id="tag">INDEXTTS 2.5　/　HSK</div>
+<header><h1>女声 B · 音色对照</h1><select id="case" aria-label="选择题目"></select></header>
+<div id="prompt">先听真人目标和克隆参考，再判断哪一条最接近真人。所有播放器均使用等响度试听副本。</div>
+<div id="anchors"></div>
+<details><summary>另听 B 声纹锚点 · HSK5-3 第 13 题（仅核对身份，未用作合成提示）</summary><audio aria-label="B 声纹锚点" controls preload="metadata" src="metadata/b_anchor_listen.wav"></audio></details>
+<details><summary>查看目标正文</summary><p id="text"></p></details>
+<nav><button id="reveal">揭晓模型与指标</button><button id="skip">跳到各条的最后 10 秒</button><button id="save">导出评分</button></nav>
+<small>每题顺序固定随机。切换录音会暂停上一条。离开前请导出评分，网页不会自动保存。</small>
+<div id="ratings"></div><small>指标为真人目标声纹余弦相似度与 ASR 字错率。五六级组仅使用高等级样本训练。低等级题可检查跨级表现。</small></main>
+<script>
+const cases=/*DATA*/;
+const $=id=>document.getElementById(id),votes={};let show=false;
+function player(parent,src,title){
+ const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=src;a.setAttribute('aria-label',title);
+ a.onplay=()=>document.querySelectorAll('audio').forEach(b=>{if(a!==b)b.pause()});parent.append(a);return a
+}
+function names(){
+ const c=cases[+$('case').value];
+ document.querySelectorAll('section').forEach((row,i)=>{
+  const r=c.variants[i];row.querySelector('b').textContent=show?r.label:'样本 '+String.fromCharCode(65+i);
+  row.querySelector('small').textContent=show?'声纹 '+r.gt.toFixed(3)+' · CER '+(100*r.cer).toFixed(2)+'%':'';
+ });$('reveal').textContent=show?'隐藏模型与指标':'揭晓模型与指标'
+}
+function render(){
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ const c=cases[+$('case').value];show=false;$('text').textContent=c.text;$('anchors').replaceChildren();$('ratings').replaceChildren();
+ for(const [label,key] of [['真人目标 · '+c.id,'gt'],['克隆参考 · '+c.refid,'ref']]){
+  let box=document.createElement('article');box.textContent=label;player(box,c[key],label);$('anchors').append(box)
+ }
+ c.variants.forEach((r,i)=>{
+  const row=document.createElement('section');row.innerHTML='<div><b></b><br><small></small></div>';const label='样本 '+String.fromCharCode(65+i);
+  player(row,r.path,label);const select=document.createElement('select');select.setAttribute('aria-label',label+' 音色相似度');
+  ['音色相似度','1 · 不像','2 · 较不像','3 · 一般','4 · 较像','5 · 很像'].forEach((v,k)=>select.add(new Option(v,k)));
+  select.value=String(votes[r.path]?.score||0);select.onchange=()=>votes[r.path]={id:c.id,label,model:r.label,score:Number(select.value)};
+  row.append(select);$('ratings').append(row)
+ });names()
+}
+cases.forEach((c,i)=>$('case').add(new Option(c.id,i)));
+$('case').onchange=render;$('reveal').onclick=()=>{show=!show;names()};
+$('skip').onclick=()=>document.querySelectorAll('audio').forEach(a=>{const seek=()=>a.currentTime=Math.max(0,a.duration-10);if(a.readyState)seek();else a.addEventListener('loadedmetadata',seek,{once:true})});
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(votes,null,2)],{type:'application/json'}));a.download='voice-b.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render()
+</script></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>听力内部演练</title>
+<style>body{max-width:850px;margin:auto;font:19px/1.9 system-ui;background:#f6f8fa;color:#16344b}header{position:sticky;top:0;background:white;padding:12px;border-bottom:3px solid #22877b}label{display:inline-block;padding:8px;margin:3px;border-radius:8px;background:white;cursor:pointer}label:has(:checked){background:#bce8df}article{padding:14px;border-bottom:1px solid #dae3eb}button{padding:10px}progress{width:100%}</style>
+<header><b>一级 · 内部演练</b>　每题两遍　<button id=start>开始播放</button> <button id=save>导出作答</button> <span id=statusText></span><progress id=bar></progress>
+<audio src="audio.wav" preload=metadata></audio></header>
+<p>图标为临时图示。选项相同的连续题共用一组图。</p><main></main>
+<script>
+const opts=[["\ud83c\udf5a", "\ud83d\udca7", "\ud83c\udf4e"], ["\ud83d\udcd6", "\ud83d\udcf1", "\u231a"], ["\ud83d\udc31", "\ud83d\udc31\ud83d\udc31", "\ud83d\udc31\ud83d\udc31\ud83d\udc31"], ["\u2600\ufe0f", "\ud83c\udf27\ufe0f", "\ud83c\udf19"], ["\ud83d\udcde", "\ud83d\udcfa", "\ud83d\udcf7"], ["\u661f\u671f\u5929  x\u012bng q\u012b ti\u0101n", "\u7c73\u996d  m\u01d0 f\u00e0n", "\u4e94\u70b9  w\u01d4 di\u01cen"], ["\u4e09\u4e2a\u4eba  s\u0101n ge r\u00e9n", "\u4e09\u5929  s\u0101n ti\u0101n", "\u4e09\u5757\u94b1  s\u0101n ku\u00e0i qi\u00e1n"], ["\u4e03\u70b9  q\u012b di\u01cen", "\u5b66\u6821  xu\u00e9 xi\u00e0o", "\u5b66\u751f  xu\u00e9 sheng"], ["\u5728\u5bb6  z\u00e0i ji\u0101", "\u660e\u5929  m\u00edng ti\u0101n", "\u738b\u5148\u751f  W\u00e1ng xi\u0101n sheng"], ["\u770b\u7535\u89c6  k\u00e0n di\u00e0n sh\u00ec", "\u5b66\u6821\u65c1\u8fb9  xu\u00e9 xi\u00e0o p\u00e1ng bi\u0101n", "\u5341\u5c81  sh\u00ed su\u00ec"], ["\ud83c\udf4e", "\ud83d\ude8c", "\ud83e\udd1d", "\ud83c\udf75", "\u270d\ufe0f", "\ud83d\udc08"], ["\ud83c\udf4e", "\ud83d\ude8c", "\ud83e\udd1d", "\ud83c\udf75", "\u270d\ufe0f", "\ud83d\udc08"], ["\ud83c\udf4e", "\ud83d\ude8c", "\ud83e\udd1d", "\ud83c\udf75", "\u270d\ufe0f", "\ud83d\udc08"], ["\ud83c\udf4e", "\ud83d\ude8c", "\ud83e\udd1d", "\ud83c\udf75", "\u270d\ufe0f", "\ud83d\udc08"], ["\ud83c\udf4e", "\ud83d\ude8c", "\ud83e\udd1d", "\ud83c\udf75", "\u270d\ufe0f", "\ud83d\udc08"], ["\u5b66\u6821  xu\u00e9 xi\u00e0o", "\u5546\u5e97  sh\u0101ng di\u00e0n", "\u5bb6\u91cc  ji\u0101 l\u01d0"], ["\u5341\u516b\u5c81  sh\u00ed b\u0101 su\u00ec", "\u5341\u5c81  sh\u00ed su\u00ec", "\u516b\u5c81  b\u0101 su\u00ec"], ["\u8336  ch\u00e1", "\u6c34  shu\u01d0", "\u725b\u5976  ni\u00fa n\u01cei"], ["\u4e0a\u5348  sh\u00e0ng w\u01d4", "\u665a\u4e0a  w\u01cen shang", "\u4e0b\u5348  xi\u00e0 w\u01d4"], ["\u4e00\u4e2a  y\u00ed ge", "\u4e24\u4e2a  li\u01ceng ge", "\u4e09\u4e2a  s\u0101n ge"]],code="R1216-3c8925867693f6f0",a=document.querySelector('audio'),answers={},events=[];
+function log(type,data={}){events.push({type,seconds:a.currentTime,wall:new Date().toISOString(),...data})}
+for(const t of ['playing','pause','seeking','ratechange','waiting','ended','error'])a.addEventListener(t,()=>log(t));
+a.ontimeupdate=()=>bar.value=a.currentTime/a.duration;
+a.onerror=()=>statusText.textContent='请解压后与 audio.wav 一起打开';
+start.onclick=async()=>{try{await a.play();start.disabled=true}catch{statusText.textContent='播放失败，请检查音频文件'}};
+opts.forEach((group,i)=>{
+ const row=document.createElement('article');row.textContent=(i+1)+'　';
+ group.forEach((s,j)=>{const k='ABCDEF'[j],l=document.createElement('label'),r=document.createElement('input');
+ r.type='radio';r.name='q'+i;r.onchange=()=>{answers[i+1]=k;log('choice',{n:i+1,k});statusText.textContent=Object.keys(answers).length+'/'+opts.length};
+ l.append(r,k+' '+s);row.append(l)});document.querySelector('main').append(row)});
+save.onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({code,answers,events,finished:a.ended||window.hskDone()})],{type:'application/json'}));link.download=code+'.json';link.click()};
+</script><script>
+(()=>{
+const low=!!document.querySelector('#start'),player=document.querySelector('audio'),btn=document.querySelector('#start,#toggle'),ans=low?answers:choices,id=low?code:model.value;
+const key='hsk-recovery-v1:'+id+':'+location.pathname;
+const note=document.createElement('div');note.setAttribute('role','status');document.querySelector('header').append(note);
+const radios=[...document.querySelectorAll('input[type=radio]')],groups=[...new Set(radios.map(r=>r.name))].map(name=>radios.filter(r=>r.name===name));
+let pending=null,last=-1,done=false,blocked=false;
+function lock(state){radios.forEach(r=>r.disabled=state)}
+function warn(){note.textContent='本机无法保存进度，请及时导出。'}
+function saveNow(){
+ if(blocked||pending||(!events.length&&!Object.keys(ans).length))return;
+ try{localStorage.setItem(key,JSON.stringify({id,ans,events,sec:player.currentTime,done:done||player.ended}));note.textContent='本机已保存 · 已答 '+Object.keys(ans).length+'/'+groups.length+(done?' · 已结束，请导出':'')}
+ catch{warn()}
+}
+function resume(){
+ if(!pending||!Number.isFinite(player.duration))return;
+ const p=pending;
+ if(p.id!==id||!Array.isArray(p.events)||!Number.isFinite(p.sec)||p.sec<0||p.sec>player.duration+.01||!p.ans||Object.entries(p.ans).some(([n,v])=>!/^\d+$/.test(n)||typeof v!=='string'||v.length!==1||!groups[n-1]?.['ABCDEF'.indexOf(v)])){
+ note.textContent='保存记录异常，不能恢复。';return}
+ for(const [n,v] of Object.entries(p.ans)){groups[n-1]['ABCDEF'.indexOf(v)].checked=true;ans[n]=v}
+ events.splice(0,events.length,...p.events);done=!!p.done;
+ if(!low){started=true;finished=done}
+ player.currentTime=Math.min(p.sec,player.duration);
+ events.push({type:'恢复本机存档',wall:new Date().toISOString(),seconds:p.sec});
+ pending=null;btn.disabled=done;btn.textContent=done?'播放已结束':'继续播放';lock(true);
+ note.textContent='已恢复 '+Object.keys(ans).length+' 题，位置 '+p.sec.toFixed(1)+' 秒。'+(done?'请导出记录':'请点击继续播放');
+}
+lock(true);
+if(low){
+ btn.onclick=async()=>{if(!player.paused)return player.pause();try{await player.play()}catch{note.textContent='播放失败，请检查音频文件'}};
+ player.addEventListener('playing',()=>{btn.textContent='暂停';lock(false)});
+ player.addEventListener('pause',()=>{btn.textContent='继续播放';lock(true)});
+}
+player.addEventListener('ended',()=>{done=true;lock(true);btn.disabled=true;saveNow()});
+player.addEventListener('error',()=>{lock(true);note.textContent='音频读取失败，请检查解压目录'});
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){
+ blocked=true;btn.disabled=true;
+ if(confirm('发现同一浏览器上次的作答记录。仅本人可恢复。确定恢复，取消则保留存档并暂停。')){
+ pending=JSON.parse(raw);blocked=false;player.addEventListener('loadedmetadata',resume,{once:true});resume()
+ }else if(confirm('确认清除旧存档并重新开始？尚未导出的记录会丢失。')){
+ localStorage.removeItem(key);blocked=false;btn.disabled=false
+ }else note.textContent='存档已保留，请刷新后恢复。'
+ }
+}catch{warn()}
+document.addEventListener('change',saveNow);
+player.addEventListener('timeupdate',()=>{if(!player.paused&&Math.floor(player.currentTime)!==last){last=Math.floor(player.currentTime);saveNow()}});
+player.addEventListener('pause',saveNow);window.addEventListener('pagehide',saveNow);
+if(low)window.hskDone=()=>done;
+})();
+</script>
+</html>

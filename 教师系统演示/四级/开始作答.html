@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>四级连续施考试用卷</title><style>body{max-width:840px;margin:2rem auto;padding:1rem;font:18px/1.6 system-ui;color:#213344}header{position:sticky;top:0;background:white;border-bottom:1px solid #bbb;padding:.6rem}button,select{font:inherit}fieldset{margin:1em 0}label{display:inline-block;margin-right:1em}</style><h1>四级连续施考试用卷</h1><p>一次播放整卷。请按录音提示作答。若现场需要暂停，可恢复播放，导出的记录会注明中断。离开或刷新前请先导出。</p><header><input type=hidden id="model" value="R1216-bb8132093cd1b396"> <button id="toggle">开始播放</button> <button id="download">导出记录</button> <span id="status" aria-live="polite"></span></header><audio id="audio" preload="metadata"></audio><main></main><script>const db={"R1216-bb8132093cd1b396": {"file": "audio.wav", "items": [{"n": 1, "options": ["等朋友", "换外套", "拿演出票", "找车票"]}, {"n": 2, "options": ["地点变了", "开始时间推迟了", "人数减少了", "换老师了"]}, {"n": 3, "options": ["颜色太深", "这双鞋有点窄", "鞋底太硬", "这双鞋太长"]}, {"n": 4, "options": ["地铁首班车太晚", "航班取消了", "机场搬远了", "行李超重了"]}, {"n": 5, "options": ["车站服务台", "小林的包里", "门卫那里", "房门上"]}, {"n": 6, "options": ["窗帘的颜色", "人站的位置", "拍照的日期", "相机的大小"]}, {"n": 7, "options": ["电话一直打不通", "车主忘带钥匙", "店员要去出差", "零件还没到"]}, {"n": 8, "options": ["门口的台阶上", "阳台中间", "窗台下面", "柜子后面"]}, {"n": 9, "options": ["饮料需要加热", "客人要早点上菜", "孩子想自己做饭", "孩子不能吃花生"]}, {"n": 10, "options": ["两张图", "午餐的预订", "会议时间的安排", "全部数字的核对"]}, {"n": 11, "options": ["可以少付钱", "不用自己选菜", "可以多拿一份饭", "能提前进店"]}, {"n": 12, "options": ["标签上的洗衣说明", "商店关门时间", "毛衣去年的价格", "衣柜的高度"]}, {"n": 13, "options": ["要先去接同事", "会场换到郊外", "会议提前开始", "原来的路需要绕行"]}, {"n": 14, "options": ["购书的小票", "作者的电话号码", "寄书的单号", "图书馆的钥匙"]}, {"n": 15, "options": ["从高处跳水", "快速转身", "扶着池边练习换气", "游到对岸"]}, {"n": 16, "options": ["先看家里的水果再决定买什么", "把冰箱搬到厨房外面", "只在周末吃水果", "换一家更近的商店"]}, {"n": 17, "options": ["参观了放电影的房间", "帮忙卖电影票", "看了一场新电影", "给工作人员上课"]}, {"n": 18, "options": ["只能在月底提意见", "纸条必须写姓名", "箱子挂得太高", "走进办公室提意见不方便"]}, {"n": 19, "options": ["替他写朋友的名字", "把手机声音调大", "把照片重新拍一遍", "画图圈出要按的位置"]}, {"n": 20, "options": ["下午的长椅晒得很热", "管理员不让大家下棋", "长椅被雨水弄坏了", "树下没有地方下棋"]}, {"n": 21, "options": ["在长椅上装一把大伞", "在小区外买一棵树", "请大家改在上午下棋", "观察阳光后移动长椅"]}, {"n": 22, "options": ["学生不喜欢面包的味道", "放学的学生常买不到面包", "学校要求她提早关门", "早上的面包价格太高"]}, {"n": 23, "options": ["请学生提前一天来取", "留一部分面团下午再烤", "每天从另一家店买来", "早上烤好后放进冰箱"]}, {"n": 24, "options": ["介绍每一位新朋友", "回答大家写的问题", "给别人分发纸片", "低头念准备好的稿子"]}, {"n": 25, "options": ["大家围绕问题交流了经历", "每个人都写了三页稿子", "大家决定取消自由发言", "只讨论了朋友的名字"]}, {"n": 26, "options": ["当司机", "在博物馆修衣服", "给展厅拍照片", "在车站卖早点"]}, {"n": 27, "options": ["老人还要穿它上班", "展厅规定只能展出新衣", "他们没有找到同色的布", "磨损能说明主人的工作经历"]}, {"n": 28, "options": ["把饺子排得整齐", "让每个饺子一样重", "一个人准备全部材料", "把饺子边捏紧"]}, {"n": 29, "options": ["第一次买到了便宜的锅", "自己包的饺子煮完都没破", "终于学会了做饺子汤", "朋友夸饺子大小一样"]}, {"n": 30, "options": ["晚上回家没有车", "许多人白天有事来不了", "学生只能在周三借书", "管理员常提前关门"]}, {"n": 31, "options": ["办理退休手续", "决定图书价格", "还书", "更改开门时间"]}, {"n": 32, "options": ["借得快的书不用再买", "先了解读者真正想看什么", "以后只买自己喜欢的小说", "种菜的书每次只能买一本"]}]}};
+const get=id=>document.getElementById(id),audio=get('audio'),model=get('model'),toggle=get('toggle'),statusBox=get('status');
+let started=false,finished=false,events=[],choices={};
+function record(type,extra={}){events.push({type,wall:new Date().toISOString(),seconds:audio.currentTime,...extra})}
+function draw(){audio.src=db[model.value].file;let main=document.querySelector('main');main.replaceChildren();for(const item of db[model.value].items){let f=document.createElement('fieldset'),title=document.createElement('legend');title.textContent='第 '+item.n+' 题';f.append(title);item.options.forEach((text,j)=>{let l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='q'+item.n;r.disabled=true;r.onchange=()=>{choices[item.n]='ABCD'[j];record('作答',{question:item.n,choice:choices[item.n]})};l.append(r,'ABCD'[j]+' '+text);f.append(l)});main.append(f)}}
+model.onchange=draw;draw();
+toggle.onclick=async()=>{if(!audio.paused){audio.pause();return}try{await audio.play()}catch{statusBox.textContent='播放失败，请检查同目录母带与输出设备。'}};
+audio.onplaying=()=>{record(started?'恢复播放':'开始播放');started=true;model.disabled=true;toggle.textContent='暂停';statusBox.textContent='播放中';document.querySelectorAll('input').forEach(r=>r.disabled=false)};
+audio.onwaiting=()=>{if(started&&!audio.paused)record('缓冲等待')};
+audio.onpause=()=>{if(started&&!audio.ended){record('暂停');toggle.textContent='继续播放';statusBox.textContent='已暂停';document.querySelectorAll('input').forEach(r=>r.disabled=true)}};
+audio.onseeking=()=>record('跳播');audio.onratechange=()=>record('倍速',{rate:audio.playbackRate});audio.onended=()=>{finished=true;record('播放结束');toggle.disabled=true;statusBox.textContent='全卷已播完，请导出记录';document.querySelectorAll('input').forEach(r=>r.disabled=true)};
+get('download').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({version:'R1216-bb8132093cd1b396',model:model.value,finished,answered:Object.keys(choices).length,choices,events},null,2)],{type:'application/json'}));a.href=u;a.download='四级连续施考记录_'+model.value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+</script><script>
+(()=>{
+const low=!!document.querySelector('#start'),player=document.querySelector('audio'),btn=document.querySelector('#start,#toggle'),ans=low?answers:choices,id=low?code:model.value;
+const key='hsk-recovery-v1:'+id+':'+location.pathname;
+const note=document.createElement('div');note.setAttribute('role','status');document.querySelector('header').append(note);
+const radios=[...document.querySelectorAll('input[type=radio]')],groups=[...new Set(radios.map(r=>r.name))].map(name=>radios.filter(r=>r.name===name));
+let pending=null,last=-1,done=false,blocked=false;
+function lock(state){radios.forEach(r=>r.disabled=state)}
+function warn(){note.textContent='本机无法保存进度，请及时导出。'}
+function saveNow(){
+ if(blocked||pending||(!events.length&&!Object.keys(ans).length))return;
+ try{localStorage.setItem(key,JSON.stringify({id,ans,events,sec:player.currentTime,done:done||player.ended}));note.textContent='本机已保存 · 已答 '+Object.keys(ans).length+'/'+groups.length+(done?' · 已结束，请导出':'')}
+ catch{warn()}
+}
+function resume(){
+ if(!pending||!Number.isFinite(player.duration))return;
+ const p=pending;
+ if(p.id!==id||!Array.isArray(p.events)||!Number.isFinite(p.sec)||p.sec<0||p.sec>player.duration+.01||!p.ans||Object.entries(p.ans).some(([n,v])=>!/^\d+$/.test(n)||typeof v!=='string'||v.length!==1||!groups[n-1]?.['ABCDEF'.indexOf(v)])){
+ note.textContent='保存记录异常，不能恢复。';return}
+ for(const [n,v] of Object.entries(p.ans)){groups[n-1]['ABCDEF'.indexOf(v)].checked=true;ans[n]=v}
+ events.splice(0,events.length,...p.events);done=!!p.done;
+ if(!low){started=true;finished=done}
+ player.currentTime=Math.min(p.sec,player.duration);
+ events.push({type:'恢复本机存档',wall:new Date().toISOString(),seconds:p.sec});
+ pending=null;btn.disabled=done;btn.textContent=done?'播放已结束':'继续播放';lock(true);
+ note.textContent='已恢复 '+Object.keys(ans).length+' 题，位置 '+p.sec.toFixed(1)+' 秒。'+(done?'请导出记录':'请点击继续播放');
+}
+lock(true);
+if(low){
+ btn.onclick=async()=>{if(!player.paused)return player.pause();try{await player.play()}catch{note.textContent='播放失败，请检查音频文件'}};
+ player.addEventListener('playing',()=>{btn.textContent='暂停';lock(false)});
+ player.addEventListener('pause',()=>{btn.textContent='继续播放';lock(true)});
+}
+player.addEventListener('ended',()=>{done=true;lock(true);btn.disabled=true;saveNow()});
+player.addEventListener('error',()=>{lock(true);note.textContent='音频读取失败，请检查解压目录'});
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){
+ blocked=true;btn.disabled=true;
+ if(confirm('发现同一浏览器上次的作答记录。仅本人可恢复。确定恢复，取消则保留存档并暂停。')){
+ pending=JSON.parse(raw);blocked=false;player.addEventListener('loadedmetadata',resume,{once:true});resume()
+ }else if(confirm('确认清除旧存档并重新开始？尚未导出的记录会丢失。')){
+ localStorage.removeItem(key);blocked=false;btn.disabled=false
+ }else note.textContent='存档已保留，请刷新后恢复。'
+ }
+}catch{warn()}
+document.addEventListener('change',saveNow);
+player.addEventListener('timeupdate',()=>{if(!player.paused&&Math.floor(player.currentTime)!==last){last=Math.floor(player.currentTime);saveNow()}});
+player.addEventListener('pause',saveNow);window.addEventListener('pagehide',saveNow);
+if(low)window.hskDone=()=>done;
+})();
+</script>
+</html>

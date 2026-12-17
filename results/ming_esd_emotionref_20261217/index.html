@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ming 情绪克隆 · 平静参考与对应情绪参考</title>
+<style>
+:root { color-scheme:light; --ink:#065a54; --muted:#4a585b; --border:#d5e0de;
+        --paper:#f7faf8; color:#202629; font:16px/1.55 "Microsoft YaHei",sans-serif; }
+body { margin:0; background:var(--paper); }
+main { max-width:1260px; margin:auto; padding:34px 20px; }
+header { border-top:6px solid var(--ink); padding-top:18px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(1.65rem,3.8vw,2.4rem); }
+h2 { font-size:1.24rem; }
+h3 { font-size:1.02rem; margin-bottom:7px; }
+h3 a { margin-left:8px; font-size:.84rem; font-weight:normal; }
+header p,details p,.refs-text { margin-top:7px; }
+a,summary { color:var(--ink); text-underline-offset:3px; }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+nav,.files { display:flex; flex-wrap:wrap; gap:7px 18px; margin:12px 0; }
+section { background:#fff; border:1px solid var(--border); border-radius:10px;
+           padding:17px; margin-top:16px; scroll-margin-top:14px; }
+table { width:min(100%,650px); border-collapse:collapse; font-size:.9rem; }
+caption { text-align:left; font-weight:bold; margin-bottom:4px; }
+td,th { padding:4px 8px; text-align:left; border-bottom:1px solid var(--border); }
+.references { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:9px; }
+.card { padding:8px 11px; border-radius:7px; min-width:0; background:#edf4f2; }
+.card.accent { outline:1px solid #87b7ad; background:#e3f1eb; }
+.label { display:flex; justify-content:space-between; gap:5px; }
+.meta { font-size:.79rem; color:var(--muted); overflow-wrap:anywhere; }
+audio { width:100%; display:block; margin-top:5px; }
+.emotion { padding-top:11px; margin-top:13px; border-top:1px solid var(--border); }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:start; }
+.pair { display:grid; gap:8px; min-width:0; }
+details { margin-top:7px; }
+summary { cursor:pointer; font-size:.9rem; }
+@media(max-width:1000px) { .references { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:780px) {
+ .grid { grid-template-columns:minmax(0,1fr); }
+ .pair,.references { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:540px) {
+ main { padding:20px 12px; }
+ section { padding:12px; }
+ .pair,.references { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+<main>
+<header>
+  <h1>Ming 情绪克隆 · 更换参考音频</h1>
+  <p>ESD 说话人 0002 · 同三句台词 · 五条独立于目标的克隆参考</p>
+  <p>每行播放真人、标签两版及自然语言两版。浅绿底为新合成，试听保留原始响度。</p>
+  <nav aria-label="选择台词"><a href="#0002_000015">我特别喜欢网球和登山。</a><a href="#0002_000022">我和我朋友刚从巴厘岛回来。</a><a href="#0002_000091">如果有我能帮忙的请告诉我。</a></nav>
+  <div class="files"><a href="README.md">结果与复现</a><a href="comparison.csv">逐条对照 CSV</a>
+  <a href="metrics.json">定量记录</a><a href="blind_review_offline.json">模型盲听</a>
+  <a href="manifest.json">推理与来源记录</a></div>
+</header>
+<section><table><caption>非中性目标识别命中</caption>
+      <thead><tr><th scope="col">条件</th><th scope="col">SenseVoice</th><th scope="col">模型盲听</th></tr></thead>
+      <tbody><tr><th scope='row'>平静参考 · 标签</th><td>0/12</td><td>0/12</td></tr><tr><th scope='row'>对应情绪参考 · 标签</th><td>8/12</td><td>5/12</td></tr><tr><th scope='row'>平静参考 · 自然语言</th><td>0/12</td><td>0/12</td></tr><tr><th scope='row'>对应情绪参考 · 自然语言</th><td>7/12</td><td>5/12</td></tr></tbody></table></section>
+<section aria-label="克隆参考"><h2>实际克隆参考</h2>
+  <p class="refs-text">上海现在是下午四点三十六分。 五条参考的台词完全相同。</p>
+  <div class="references"><div id="reference-Neutral"><div class="card">
+      <div class="label"><strong>中性参考</strong><a href="reference/ref.wav" aria-label="中性参考 WAV 0002_000190">WAV</a></div>
+      <div class="meta">0002_000190 · 4.49 秒 · SenseVoice 中性 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="reference/ref.wav" aria-label="中性参考 0002_000190"></audio>
+    </div></div><div id="reference-Angry"><div class="card">
+      <div class="label"><strong>愤怒参考</strong><a href="reference/angry.wav" aria-label="愤怒参考 WAV 0002_000540">WAV</a></div>
+      <div class="meta">0002_000540 · 4.83 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="reference/angry.wav" aria-label="愤怒参考 0002_000540"></audio>
+    </div></div><div id="reference-Happy"><div class="card">
+      <div class="label"><strong>高兴参考</strong><a href="reference/happy.wav" aria-label="高兴参考 WAV 0002_000890">WAV</a></div>
+      <div class="meta">0002_000890 · 3.71 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="reference/happy.wav" aria-label="高兴参考 0002_000890"></audio>
+    </div></div><div id="reference-Sad"><div class="card">
+      <div class="label"><strong>悲伤参考</strong><a href="reference/sad.wav" aria-label="悲伤参考 WAV 0002_001240">WAV</a></div>
+      <div class="meta">0002_001240 · 5.69 秒 · SenseVoice 悲伤 · 盲听 悲伤 · CER 0%</div>
+      <audio controls preload="none" src="reference/sad.wav" aria-label="悲伤参考 0002_001240"></audio>
+    </div></div><div id="reference-Surprise"><div class="card">
+      <div class="label"><strong>惊讶参考</strong><a href="reference/surprise.wav" aria-label="惊讶参考 WAV 0002_001590">WAV</a></div>
+      <div class="meta">0002_001590 · 3.83 秒 · SenseVoice 未判定 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="reference/surprise.wav" aria-label="惊讶参考 0002_001590"></audio>
+    </div></div></div>
+</section>
+<section id="0002_000015"><h2>我特别喜欢网球和登山。</h2><div class="emotion">
+              <h3>中性 <a href="#reference-Neutral">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/neutral/gt.wav" aria-label="真人原音 WAV 0002_000015">WAV</a></div>
+      <div class="meta">0002_000015 · 3.55 秒 · SenseVoice 中性 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/neutral/gt.wav" aria-label="真人原音 0002_000015"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000015/neutral/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000015-neutral">WAV</a></div>
+      <div class="meta">0002_000015-neutral · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.804 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/neutral/tagged.wav" aria-label="平静参考 · 标签 0002_000015-neutral"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000015/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000015-neutral-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-neutral-emotionref · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.804 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000015-neutral-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000015/neutral/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000015-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000015-neutral-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.822 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/neutral/freeform.wav" aria-label="平静参考 · 自然语言 0002_000015-neutral-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000015/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000015-neutral-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-neutral-freeform-emotionref · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.822 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000015-neutral-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒 <a href="#reference-Angry">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/angry/gt.wav" aria-label="真人原音 WAV 0002_000365">WAV</a></div>
+      <div class="meta">0002_000365 · 4.31 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/angry/gt.wav" aria-label="真人原音 0002_000365"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000015/angry/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000015-angry">WAV</a></div>
+      <div class="meta">0002_000015-angry · 2.80 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.769 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/angry/tagged.wav" aria-label="平静参考 · 标签 0002_000015-angry"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000015/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000015-angry-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-angry-emotionref · 2.80 秒 · SenseVoice 愤怒 · 盲听 无法判断 · 实际参考音色 0.799 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000015-angry-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000015/angry/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000015-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000015-angry-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.828 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/angry/freeform.wav" aria-label="平静参考 · 自然语言 0002_000015-angry-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000015/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000015-angry-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-angry-freeform-emotionref · 3.12 秒 · SenseVoice 愤怒 · 盲听 中性 · 实际参考音色 0.814 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000015-angry-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p></details>
+            </div><div class="emotion">
+              <h3>高兴 <a href="#reference-Happy">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/happy/gt.wav" aria-label="真人原音 WAV 0002_000715">WAV</a></div>
+      <div class="meta">0002_000715 · 3.14 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/happy/gt.wav" aria-label="真人原音 0002_000715"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000015/happy/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000015-happy">WAV</a></div>
+      <div class="meta">0002_000015-happy · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.796 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/happy/tagged.wav" aria-label="平静参考 · 标签 0002_000015-happy"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000015/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000015-happy-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-happy-emotionref · 2.88 秒 · SenseVoice 高兴 · 盲听 高兴 · 实际参考音色 0.543 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000015-happy-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000015/happy/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000015-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000015-happy-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.823 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/happy/freeform.wav" aria-label="平静参考 · 自然语言 0002_000015-happy-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000015/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000015-happy-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-happy-freeform-emotionref · 2.40 秒 · SenseVoice 高兴 · 盲听 高兴 · 实际参考音色 0.580 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000015-happy-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤 <a href="#reference-Sad">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/sad/gt.wav" aria-label="真人原音 WAV 0002_001065">WAV</a></div>
+      <div class="meta">0002_001065 · 4.57 秒 · SenseVoice 悲伤 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/sad/gt.wav" aria-label="真人原音 0002_001065"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000015/sad/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000015-sad">WAV</a></div>
+      <div class="meta">0002_000015-sad · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.792 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/sad/tagged.wav" aria-label="平静参考 · 标签 0002_000015-sad"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000015/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000015-sad-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-sad-emotionref · 3.44 秒 · SenseVoice 悲伤 · 盲听 高兴 · 实际参考音色 0.630 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000015-sad-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000015/sad/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000015-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000015-sad-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.824 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/sad/freeform.wav" aria-label="平静参考 · 自然语言 0002_000015-sad-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000015/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000015-sad-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-sad-freeform-emotionref · 3.20 秒 · SenseVoice 悲伤 · 盲听 悲伤 · 实际参考音色 0.710 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000015-sad-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶 <a href="#reference-Surprise">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/surprise/gt.wav" aria-label="真人原音 WAV 0002_001415">WAV</a></div>
+      <div class="meta">0002_001415 · 3.28 秒 · SenseVoice 惊讶 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/surprise/gt.wav" aria-label="真人原音 0002_001415"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000015/surprise/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000015-surprise">WAV</a></div>
+      <div class="meta">0002_000015-surprise · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.793 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/surprise/tagged.wav" aria-label="平静参考 · 标签 0002_000015-surprise"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000015/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000015-surprise-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-surprise-emotionref · 2.64 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.646 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000015-surprise-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000015/surprise/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000015-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000015-surprise-freeform · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.816 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/surprise/freeform.wav" aria-label="平静参考 · 自然语言 0002_000015-surprise-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000015/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000015-surprise-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000015-surprise-freeform-emotionref · 2.40 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.686 · CER 0%</div>
+      <audio controls preload="none" src="0002_000015/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000015-surprise-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p></details>
+            </div></section><section id="0002_000022"><h2>我和我朋友刚从巴厘岛回来。</h2><div class="emotion">
+              <h3>中性 <a href="#reference-Neutral">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/neutral/gt.wav" aria-label="真人原音 WAV 0002_000022">WAV</a></div>
+      <div class="meta">0002_000022 · 3.70 秒 · SenseVoice 中性 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/neutral/gt.wav" aria-label="真人原音 0002_000022"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000022/neutral/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000022-neutral">WAV</a></div>
+      <div class="meta">0002_000022-neutral · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.728 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/neutral/tagged.wav" aria-label="平静参考 · 标签 0002_000022-neutral"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000022/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000022-neutral-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-neutral-emotionref · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.728 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000022-neutral-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000022/neutral/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000022-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000022-neutral-freeform · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.729 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/neutral/freeform.wav" aria-label="平静参考 · 自然语言 0002_000022-neutral-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000022/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000022-neutral-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-neutral-freeform-emotionref · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.729 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000022-neutral-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒 <a href="#reference-Angry">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/angry/gt.wav" aria-label="真人原音 WAV 0002_000372">WAV</a></div>
+      <div class="meta">0002_000372 · 5.13 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/angry/gt.wav" aria-label="真人原音 0002_000372"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000022/angry/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000022-angry">WAV</a></div>
+      <div class="meta">0002_000022-angry · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.714 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/angry/tagged.wav" aria-label="平静参考 · 标签 0002_000022-angry"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000022/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000022-angry-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-angry-emotionref · 3.04 秒 · SenseVoice 愤怒 · 盲听 中性 · 实际参考音色 0.695 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000022-angry-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000022/angry/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000022-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000022-angry-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.707 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/angry/freeform.wav" aria-label="平静参考 · 自然语言 0002_000022-angry-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000022/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000022-angry-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-angry-freeform-emotionref · 3.20 秒 · SenseVoice 愤怒 · 盲听 中性 · 实际参考音色 0.650 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000022-angry-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p></details>
+            </div><div class="emotion">
+              <h3>高兴 <a href="#reference-Happy">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/happy/gt.wav" aria-label="真人原音 WAV 0002_000722">WAV</a></div>
+      <div class="meta">0002_000722 · 3.40 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/happy/gt.wav" aria-label="真人原音 0002_000722"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000022/happy/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000022-happy">WAV</a></div>
+      <div class="meta">0002_000022-happy · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.730 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/happy/tagged.wav" aria-label="平静参考 · 标签 0002_000022-happy"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000022/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000022-happy-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-happy-emotionref · 3.04 秒 · SenseVoice 高兴 · 盲听 高兴 · 实际参考音色 0.631 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000022-happy-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000022/happy/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000022-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000022-happy-freeform · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.716 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/happy/freeform.wav" aria-label="平静参考 · 自然语言 0002_000022-happy-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000022/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000022-happy-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-happy-freeform-emotionref · 2.64 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.483 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000022-happy-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤 <a href="#reference-Sad">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/sad/gt.wav" aria-label="真人原音 WAV 0002_001072">WAV</a></div>
+      <div class="meta">0002_001072 · 4.91 秒 · SenseVoice 悲伤 · 盲听 悲伤 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/sad/gt.wav" aria-label="真人原音 0002_001072"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000022/sad/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000022-sad">WAV</a></div>
+      <div class="meta">0002_000022-sad · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.721 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/sad/tagged.wav" aria-label="平静参考 · 标签 0002_000022-sad"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000022/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000022-sad-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-sad-emotionref · 3.68 秒 · SenseVoice 悲伤 · 盲听 悲伤 · 实际参考音色 0.584 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000022-sad-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000022/sad/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000022-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000022-sad-freeform · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.721 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/sad/freeform.wav" aria-label="平静参考 · 自然语言 0002_000022-sad-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000022/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000022-sad-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-sad-freeform-emotionref · 3.44 秒 · SenseVoice 悲伤 · 盲听 无法判断 · 实际参考音色 0.684 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000022-sad-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶 <a href="#reference-Surprise">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/surprise/gt.wav" aria-label="真人原音 WAV 0002_001422">WAV</a></div>
+      <div class="meta">0002_001422 · 3.81 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/surprise/gt.wav" aria-label="真人原音 0002_001422"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000022/surprise/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000022-surprise">WAV</a></div>
+      <div class="meta">0002_000022-surprise · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.696 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/surprise/tagged.wav" aria-label="平静参考 · 标签 0002_000022-surprise"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000022/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000022-surprise-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-surprise-emotionref · 3.20 秒 · SenseVoice 高兴 · 盲听 高兴 · 实际参考音色 0.550 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000022-surprise-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000022/surprise/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000022-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000022-surprise-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.715 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/surprise/freeform.wav" aria-label="平静参考 · 自然语言 0002_000022-surprise-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000022/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000022-surprise-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000022-surprise-freeform-emotionref · 2.72 秒 · SenseVoice 高兴 · 盲听 高兴 · 实际参考音色 0.604 · CER 0%</div>
+      <audio controls preload="none" src="0002_000022/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000022-surprise-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p></details>
+            </div></section><section id="0002_000091"><h2>如果有我能帮忙的请告诉我。</h2><div class="emotion">
+              <h3>中性 <a href="#reference-Neutral">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/neutral/gt.wav" aria-label="真人原音 WAV 0002_000091">WAV</a></div>
+      <div class="meta">0002_000091 · 4.07 秒 · SenseVoice 中性 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/neutral/gt.wav" aria-label="真人原音 0002_000091"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000091/neutral/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000091-neutral">WAV</a></div>
+      <div class="meta">0002_000091-neutral · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.750 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/neutral/tagged.wav" aria-label="平静参考 · 标签 0002_000091-neutral"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000091/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000091-neutral-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-neutral-emotionref · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.750 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/neutral/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000091-neutral-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000091/neutral/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000091-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000091-neutral-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.749 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/neutral/freeform.wav" aria-label="平静参考 · 自然语言 0002_000091-neutral-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000091/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000091-neutral-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-neutral-freeform-emotionref · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.749 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/neutral/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000091-neutral-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒 <a href="#reference-Angry">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/angry/gt.wav" aria-label="真人原音 WAV 0002_000441">WAV</a></div>
+      <div class="meta">0002_000441 · 4.05 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/angry/gt.wav" aria-label="真人原音 0002_000441"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000091/angry/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000091-angry">WAV</a></div>
+      <div class="meta">0002_000091-angry · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.688 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/angry/tagged.wav" aria-label="平静参考 · 标签 0002_000091-angry"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000091/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000091-angry-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-angry-emotionref · 3.12 秒 · SenseVoice 愤怒 · 盲听 中性 · 实际参考音色 0.743 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/angry/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000091-angry-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000091/angry/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000091-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000091-angry-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.735 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/angry/freeform.wav" aria-label="平静参考 · 自然语言 0002_000091-angry-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000091/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000091-angry-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-angry-freeform-emotionref · 3.04 秒 · SenseVoice 愤怒 · 盲听 中性 · 实际参考音色 0.706 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/angry/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000091-angry-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p></details>
+            </div><div class="emotion">
+              <h3>高兴 <a href="#reference-Happy">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/happy/gt.wav" aria-label="真人原音 WAV 0002_000791">WAV</a></div>
+      <div class="meta">0002_000791 · 3.52 秒 · SenseVoice 愤怒 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/happy/gt.wav" aria-label="真人原音 0002_000791"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000091/happy/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000091-happy">WAV</a></div>
+      <div class="meta">0002_000091-happy · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.729 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/happy/tagged.wav" aria-label="平静参考 · 标签 0002_000091-happy"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000091/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000091-happy-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-happy-emotionref · 2.88 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.569 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/happy/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000091-happy-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000091/happy/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000091-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000091-happy-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.747 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/happy/freeform.wav" aria-label="平静参考 · 自然语言 0002_000091-happy-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000091/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000091-happy-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-happy-freeform-emotionref · 3.04 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.583 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/happy/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000091-happy-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤 <a href="#reference-Sad">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/sad/gt.wav" aria-label="真人原音 WAV 0002_001141">WAV</a></div>
+      <div class="meta">0002_001141 · 6.16 秒 · SenseVoice 悲伤 · 盲听 悲伤 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/sad/gt.wav" aria-label="真人原音 0002_001141"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000091/sad/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000091-sad">WAV</a></div>
+      <div class="meta">0002_000091-sad · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.773 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/sad/tagged.wav" aria-label="平静参考 · 标签 0002_000091-sad"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000091/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000091-sad-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-sad-emotionref · 3.76 秒 · SenseVoice 悲伤 · 盲听 悲伤 · 实际参考音色 0.661 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/sad/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000091-sad-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000091/sad/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000091-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000091-sad-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.730 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/sad/freeform.wav" aria-label="平静参考 · 自然语言 0002_000091-sad-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000091/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000091-sad-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-sad-freeform-emotionref · 3.28 秒 · SenseVoice 悲伤 · 盲听 悲伤 · 实际参考音色 0.694 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/sad/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000091-sad-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶 <a href="#reference-Surprise">实际克隆参考</a></h3>
+              <div class="grid">
+                <div class="card">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/surprise/gt.wav" aria-label="真人原音 WAV 0002_001491">WAV</a></div>
+      <div class="meta">0002_001491 · 3.38 秒 · SenseVoice 愤怒 · 盲听 高兴 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/surprise/gt.wav" aria-label="真人原音 0002_001491"></audio>
+    </div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 标签</strong><a href="0002_000091/surprise/tagged.wav" aria-label="平静参考 · 标签 WAV 0002_000091-surprise">WAV</a></div>
+      <div class="meta">0002_000091-surprise · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.735 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/surprise/tagged.wav" aria-label="平静参考 · 标签 0002_000091-surprise"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 标签</strong><a href="0002_000091/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 WAV 0002_000091-surprise-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-surprise-emotionref · 3.36 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.707 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/surprise/emotionref_tagged.wav" aria-label="对应情绪参考 · 标签 0002_000091-surprise-emotionref"></audio>
+    </div></div><div class="pair"><div class="card">
+      <div class="label"><strong>平静参考 · 自然语言</strong><a href="0002_000091/surprise/freeform.wav" aria-label="平静参考 · 自然语言 WAV 0002_000091-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000091-surprise-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · 实际参考音色 0.750 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/surprise/freeform.wav" aria-label="平静参考 · 自然语言 0002_000091-surprise-freeform"></audio>
+    </div><div class="card accent">
+      <div class="label"><strong>对应情绪参考 · 自然语言</strong><a href="0002_000091/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 WAV 0002_000091-surprise-freeform-emotionref">WAV</a></div>
+      <div class="meta">0002_000091-surprise-freeform-emotionref · 2.56 秒 · SenseVoice 愤怒 · 盲听 高兴 · 实际参考音色 0.646 · CER 0%</div>
+      <audio controls preload="none" src="0002_000091/surprise/emotionref_freeform.wav" aria-label="对应情绪参考 · 自然语言 0002_000091-surprise-freeform-emotionref"></audio>
+    </div></div>
+              </div>
+              <details><summary>沿用的自然语言指令</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p></details>
+            </div></section>
+</main>
+<script>
+document.addEventListener("play", (event) => {
+  for (const audio of document.querySelectorAll("audio")) {
+    if (audio !== event.target) audio.pause();
+  }
+}, true);
+</script>
+</html>

@@ -1,0 +1,1117 @@
+{
+  "model": "/data/shangguanrz/projectsss/speakgenerate/model/MiniCPM-o-4_5",
+  "safetensors_index_sha256": "e578de05a95804bb15237a6fd7c236414e0160cd76751da82c9f7f0d134596e7",
+  "shuffle_seed": 61,
+  "system": "你是普通话语音试听评测员。完整听取一条短音频，每项判断独立。\n只按实际声音判断情绪，避免按台词含义、标点或音量单独猜测。情绪可选中性、高兴、愤怒、悲伤、惊讶、无法判断。\n中性包含有自然抑扬但无清楚情绪的朗读。缺陷只描述可听现象，尤其留意电流感、破音、异常抖动和机械拖尾。\n核对文本、漏读、重复、截断，以实际听见为准。每种可听缺陷定位到词或句首、句中、句尾。",
+  "format": "只输出 JSON，字段依次为\nemotion（从六个选项选择一项），emotion_evidence（不超过25字），\ncontent（实际听到的漏读、重复、截断或读错，无则写未闻明显），\nrate_pause（语速和停连简述），naturalness（自然度简述），\nartifact（可闻缺陷或未闻明显），每个描述不超过25字。",
+  "rows": [
+    {
+      "blind_id": "B01",
+      "id": "0002_000015-sad-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B02",
+      "id": "0002_000022-happy-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B03",
+      "id": "0002_000022-sad-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B04",
+      "id": "0002_001422",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，带有兴奋感\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，自然度高\",\"artifact\":\"无明显缺陷\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，带有兴奋感",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，自然度高",
+        "artifact": "无明显缺陷"
+      }
+    },
+    {
+      "blind_id": "B05",
+      "id": "0002_000022-happy",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B06",
+      "id": "0002_000091-angry-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达自然流畅\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达自然流畅",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B07",
+      "id": "0002_000091-surprise",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B08",
+      "id": "0002_000091-surprise-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B09",
+      "id": "0002_001065",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，自然度高\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，自然度高",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B10",
+      "id": "0002_000372",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏\",\"content\":\"未闻明显\",\"rate_pause\":\"语速正常，停顿自然\",\"naturalness\":\"表达流畅，自然度高\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏",
+        "content": "未闻明显",
+        "rate_pause": "语速正常，停顿自然",
+        "naturalness": "表达流畅，自然度高",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B11",
+      "id": "0002_000022-sad",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B12",
+      "id": "0002_000022-angry",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B13",
+      "id": "0002_000015-neutral-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B14",
+      "id": "0002_000091-sad",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B15",
+      "id": "0002_000015-angry-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B16",
+      "id": "0002_000015-sad-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B17",
+      "id": "0002_000022",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B18",
+      "id": "0002_000022-angry-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B19",
+      "id": "0002_000022-happy-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B20",
+      "id": "0002_000015-happy",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B21",
+      "id": "0002_000091-sad-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B22",
+      "id": "0002_000022-sad-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B23",
+      "id": "0002_000091-surprise-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B24",
+      "id": "0002_000791",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，带有请求的期待感\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，带有请求的期待感",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B25",
+      "id": "0002_000091-angry",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B26",
+      "id": "0002_000015-happy-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B27",
+      "id": "0002_000365",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏\",\"content\":\"未闻明显\",\"rate_pause\":\"语速正常，停顿自然\",\"naturalness\":\"表达流畅，自然度高\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏",
+        "content": "未闻明显",
+        "rate_pause": "语速正常，停顿自然",
+        "naturalness": "表达流畅，自然度高",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B28",
+      "id": "0002_000441",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏\",\"content\":\"未闻明显\",\"rate_pause\":\"语速正常，停顿自然\",\"naturalness\":\"表达清晰自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏",
+        "content": "未闻明显",
+        "rate_pause": "语速正常，停顿自然",
+        "naturalness": "表达清晰自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B29",
+      "id": "0002_000091-untagged",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B30",
+      "id": "0002_000015-surprise-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B31",
+      "id": "0002_001491",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，带有请求的期待感\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达自然，符合日常对话习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，带有请求的期待感",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达自然，符合日常对话习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B32",
+      "id": "0002_000091-sad-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B33",
+      "id": "0002_000091-neutral-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B34",
+      "id": "0002_000015-sad-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B35",
+      "id": "0002_000091-surprise-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B36",
+      "id": "0002_001141",
+      "status": "ok",
+      "raw": "{\"emotion\":\"悲伤\",\"emotion_evidence\":\"语气低沉，语调缓慢，带有哀伤感。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速较慢，停顿较多，显得忧郁。\",\"naturalness\":\"表达较为自然，符合悲伤情境。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "悲伤",
+        "emotion_evidence": "语气低沉，语调缓慢，带有哀伤感。",
+        "content": "未闻明显",
+        "rate_pause": "语速较慢，停顿较多，显得忧郁。",
+        "naturalness": "表达较为自然，符合悲伤情境。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B37",
+      "id": "0002_000091-happy-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B38",
+      "id": "0002_000015-neutral",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B39",
+      "id": "0002_000091-neutral",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B40",
+      "id": "0002_000022-sad-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停连自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停连自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B41",
+      "id": "0002_000015-surprise-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B42",
+      "id": "0002_000091-happy-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B43",
+      "id": "0002_000015-surprise",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B44",
+      "id": "0002_000015-angry",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B45",
+      "id": "0002_000015-happy-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B46",
+      "id": "0002_000091-neutral-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B47",
+      "id": "0002_000015-sad",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B48",
+      "id": "0002_000091-happy",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B49",
+      "id": "0002_000015-neutral-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B50",
+      "id": "0002_000022-angry-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B51",
+      "id": "0002_001072",
+      "status": "ok",
+      "raw": "{\"emotion\":\"悲伤\",\"emotion_evidence\":\"语气低沉，带有哀伤感\",\"content\":\"未闻明显\",\"rate_pause\":\"语速较慢，停顿自然\",\"naturalness\":\"表达较为自然，情感流露明显\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "悲伤",
+        "emotion_evidence": "语气低沉，带有哀伤感",
+        "content": "未闻明显",
+        "rate_pause": "语速较慢，停顿自然",
+        "naturalness": "表达较为自然，情感流露明显",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B52",
+      "id": "0002_000022-surprise-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B53",
+      "id": "0002_000015",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B54",
+      "id": "0002_000015-angry-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B55",
+      "id": "0002_000091",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达自然，符合日常交流习惯\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达自然，符合日常交流习惯",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B56",
+      "id": "0002_000091-neutral-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B57",
+      "id": "0002_001415",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，语调上扬，表达喜爱之情。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达自然，情感流露顺畅。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，语调上扬，表达喜爱之情。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达自然，情感流露顺畅。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B58",
+      "id": "0002_000015-surprise-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B59",
+      "id": "0002_000015-untagged",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B60",
+      "id": "0002_000091-angry-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B61",
+      "id": "0002_000190",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达清晰，自然度高\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达清晰，自然度高",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B62",
+      "id": "0002_000022-neutral-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B63",
+      "id": "0002_000091-happy-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B64",
+      "id": "0002_000022-neutral",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B65",
+      "id": "0002_000022-surprise-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B66",
+      "id": "0002_000022-surprise-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B67",
+      "id": "0002_000015-angry-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然，表达清晰。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然，表达清晰。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B68",
+      "id": "0002_000722",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，带有愉悦感\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，自然度高\",\"artifact\":\"无明显缺陷\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，带有愉悦感",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，自然度高",
+        "artifact": "无明显缺陷"
+      }
+    },
+    {
+      "blind_id": "B69",
+      "id": "0002_000022-happy-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B70",
+      "id": "0002_000091-angry-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪起伏。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪起伏。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B71",
+      "id": "0002_000022-neutral-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B72",
+      "id": "0002_000715",
+      "status": "ok",
+      "raw": "{\"emotion\":\"高兴\",\"emotion_evidence\":\"语气轻快，表达喜爱之情。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，听起来很自然。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "高兴",
+        "emotion_evidence": "语气轻快，表达喜爱之情。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，听起来很自然。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B73",
+      "id": "0002_000015-neutral-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B74",
+      "id": "0002_000022-angry-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B75",
+      "id": "0002_000015-happy-freeform",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述个人爱好，语气平稳自然。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达流畅，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述个人爱好，语气平稳自然。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达流畅，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    },
+    {
+      "blind_id": "B76",
+      "id": "0002_000022-surprise",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B77",
+      "id": "0002_000022-neutral-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停连自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停连自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B78",
+      "id": "0002_000022-untagged",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"陈述事实，语气平稳自然\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然\",\"naturalness\":\"表达流畅，听起来很自然\",\"artifact\":\"无明显可闻缺陷\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "陈述事实，语气平稳自然",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然",
+        "naturalness": "表达流畅，听起来很自然",
+        "artifact": "无明显可闻缺陷"
+      }
+    },
+    {
+      "blind_id": "B79",
+      "id": "0002_000091-sad-freeform-embedding",
+      "status": "ok",
+      "raw": "{\"emotion\":\"中性\",\"emotion_evidence\":\"语气平稳，无明显情绪波动。\",\"content\":\"未闻明显\",\"rate_pause\":\"语速适中，停顿自然。\",\"naturalness\":\"表达自然，符合日常交流习惯。\",\"artifact\":\"无明显可闻缺陷。\"}",
+      "parsed": {
+        "emotion": "中性",
+        "emotion_evidence": "语气平稳，无明显情绪波动。",
+        "content": "未闻明显",
+        "rate_pause": "语速适中，停顿自然。",
+        "naturalness": "表达自然，符合日常交流习惯。",
+        "artifact": "无明显可闻缺陷。"
+      }
+    }
+  ],
+  "transformers": "4.57.3",
+  "compatibility": "Whisper two-to-three output adapter and installed Qwen3 generation inputs"
+}

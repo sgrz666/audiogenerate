@@ -66,3 +66,6 @@ Thumbs.db
 /fa-zh/
 /results/ming_prosody_phase1/runs/
 /datasets/
+
+# 超过 GitHub 单文件 100 MiB 上限的演示音频
+/教师系统演示/三级/audio.wav

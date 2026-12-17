@@ -1,0 +1,135 @@
+{
+  "args": {
+    "task": "TTS",
+    "language_id": "Chinese",
+    "text": "众所周知，压力会对身心健康造成严重危害。近期，科学家对此又有了新发现。压力可能引起大脑中的炎症反应，并导致记忆力下降和抑郁。研究人员将小老鼠分为两组，其中一组加入具有攻击性的大老鼠，对其施加压力，然后通过迷宫测试评估小老鼠的记忆力。结果发现，有压力的小老鼠往往在迷宫中找不到出口，而没有压力的小老鼠却能记得。脑扫描发现，有压力的小老鼠大脑中出现小胶质细胞，说明免疫系统对外界压力做出了反应，从而引发了炎症反应，并阻碍新的脑细胞生长。这种影响是长期存在的。实验后的第四周，有压力的小老鼠仍蜷缩在角落，类似人类社交回避及抑郁的症状。当研究者给小老鼠使用抗炎药物后，大脑细胞损伤和社交回避行为没有改变，但小胶质细胞减少了，记忆力也恢复到正常水平。这说明记忆力下降与大脑炎症直接相关。该研究主要关注长期压力对大脑海马区的影响，该区域对情绪反应和记忆能力至关重要。研究人员认为，损伤大脑的是慢性压力，也许可以通过研究发现药物或行为治疗的新方法。",
+    "prompt_wav_path": "ref.wav",
+    "prompt_text": "一项最新研究发现，鲨鱼可以利用太阳光的角度做掩护来捕捉猎物。",
+    "use_spk_emb": true,
+    "raw_text": false,
+    "max_length": 42,
+    "trim_silence": true,
+    "pause_mode": "hsk",
+    "cfg": 2.0,
+    "sigma": 0.25,
+    "temperature": 0.0
+  },
+  "seed": 42,
+  "parts": [
+    "众所周知，压力会对身心健康造成严重危害。近期，科学家对此又有了新发现。",
+    "压力可能引起大脑中的炎症反应，并导致记忆力下降和抑郁。研究人员将小老鼠分为两组，",
+    "其中一组加入具有攻击性的大老鼠，对其施加压力，然后通过迷宫测试评估小老鼠的记忆力。",
+    "结果发现，有压力的小老鼠往往在迷宫中找不到出口，而没有压力的小老鼠却能记得。脑扫描发现，",
+    "有压力的小老鼠大脑中出现小胶质细胞，说明免疫系统对外界压力做出了反应，从而引发了炎症反应，",
+    "并阻碍新的脑细胞生长。这种影响是长期存在的。实验后的第四周，有压力的小老鼠仍蜷缩在角落，",
+    "类似人类社交回避及抑郁的症状。当研究者给小老鼠使用抗炎药物后，",
+    "大脑细胞损伤和社交回避行为没有改变，但小胶质细胞减少了，记忆力也恢复到正常水平。",
+    "这说明记忆力下降与大脑炎症直接相关。该研究主要关注长期压力对大脑海马区的影响，",
+    "该区域对情绪反应和记忆能力至关重要。研究人员认为，损伤大脑的是慢性压力，",
+    "也许可以通过研究发现药物或行为治疗的新方法。"
+  ],
+  "seconds": 80.26,
+  "adapter": "B_best.pt",
+  "sha256": "d8ae04dc2df63ce889d0a1eac0c4eb30c4802314f1a07ffb006079b868470a96",
+  "lora": {
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "r": 8,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "pairs": 96,
+  "heads": 245,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA RTX 6000D",
+  "checks": [
+    {
+      "file": "cfg2.0_01.wav",
+      "seconds": 6.96,
+      "peak": 0.5535611510276794,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_02.wav",
+      "seconds": 7.76,
+      "peak": 0.6276909112930298,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_03.wav",
+      "seconds": 7.84,
+      "peak": 0.7607733011245728,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_04.wav",
+      "seconds": 7.92,
+      "peak": 0.7147025465965271,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_05.wav",
+      "seconds": 8.24,
+      "peak": 0.6630824208259583,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_06.wav",
+      "seconds": 8.48,
+      "peak": 0.6587168574333191,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_07.wav",
+      "seconds": 5.92,
+      "peak": 0.7023062705993652,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_08.wav",
+      "seconds": 7.6,
+      "peak": 0.7395751476287842,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_09.wav",
+      "seconds": 7.52,
+      "peak": 0.5881484746932983,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_10.wav",
+      "seconds": 7.28,
+      "peak": 0.6658271551132202,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0_11.wav",
+      "seconds": 4.4,
+      "peak": 0.6469355225563049,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    },
+    {
+      "file": "cfg2.0.wav",
+      "seconds": 80.26,
+      "peak": 0.7607733011245728,
+      "samples_over_range": 0,
+      "subtype": "FLOAT"
+    }
+  ]
+}

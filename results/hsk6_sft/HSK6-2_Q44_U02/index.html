@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK 6 · 第 44 题试听</title>
+<style>
+body{max-width:820px;margin:3vh auto;background:#f6f5ef;color:#153432;font:16px/1.65 system-ui,sans-serif;padding:0 18px}
+h1{font-size:26px;line-height:1.3;margin:0}p{margin:8px 0 16px}a{color:#166960}
+section{padding:12px 0;border-top:1px solid #cedad7;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:10px;font-size:14px}
+b{display:block;font-size:17px}audio{width:100%;height:42px}
+article{background:white;border-radius:10px;padding:14px 18px;margin:8px 0 16px}button,select{padding:7px 10px;cursor:pointer;font:inherit;border:1px solid #a2b9b3;border-radius:6px;background:white;color:#153432}
+button:hover{background:#d3eae2}nav{display:flex;gap:8px;flex-wrap:wrap}#line{min-height:48px;margin-bottom:0}small{color:#47645e}
+@media(max-width:660px){section{grid-template-columns:1fr}b{display:inline}}
+section{grid-template-columns:1fr 1fr} h2{font-size:17px;margin:10px 0 0} @media(max-width:660px){section{grid-template-columns:1fr}}</style>
+<h1>HSK 6 · 女声 B 微调前后对照</h1>
+<p>女播音 · 科普短文 · 385 字　<small>播放器统一至 −21 LUFS，未变速或降噪。</small></p>
+<article><nav><button id="prev">上一段</button><select id="part" aria-label="对照位置"><option value="-1">播放全文</option></select><button id="next">下一段</button><button id="reset">从头播放本段</button></nav><p id="line"></p></article>
+<section><div><b>真人原音 · Q44</b>　93.75 秒<audio aria-label="真人原音 · Q44" controls preload="metadata" id="gt" src="gt_listen.wav"></audio></div><div><b>克隆参考 · Q37</b>　6.50 秒<audio aria-label="克隆参考 · Q37" controls preload="metadata" id="ref" src="ref_listen.wav"></audio></div></section><h2>TTS · CFG 0.5</h2><section><div><b>原始基座</b>　83.36 秒<audio aria-label="原始基座" controls preload="metadata" id="base_cfg0.5" src="base_cfg0.5_listen.wav"></audio></div><div><b>SFT · B_best</b>　84.90 秒<audio aria-label="SFT · B_best" controls preload="metadata" id="cfg0.5" src="cfg0.5_listen.wav"></audio></div></section><h2>TTS · CFG 2.0</h2><section><div><b>原始基座</b>　81.14 秒<audio aria-label="原始基座" controls preload="metadata" id="base_cfg2.0" src="base_cfg2.0_listen.wav"></audio></div><div><b>SFT · B_best</b>　80.26 秒<audio aria-label="SFT · B_best" controls preload="metadata" id="cfg2.0" src="cfg2.0_listen.wav"></audio></div></section><h2>FREEFORM · CFG 0.5</h2><section><div><b>原始基座</b>　81.84 秒<audio aria-label="原始基座" controls preload="metadata" id="base_freeform0.5" src="base_freeform0.5_listen.wav"></audio></div><div><b>SFT · B_best</b>　84.72 秒<audio aria-label="SFT · B_best" controls preload="metadata" id="freeform0.5" src="freeform0.5_listen.wav"></audio></div></section><p><small>选择段号后，逐条点播放即可比较同一段。克隆参考始终完整播放。定位点取自音频边界，可能包含少量停顿。</small></p>
+<details><summary>FREEFORM 指令与参考条件</summary><p>用标准普通话自然讲解这项研究，像六级听力考试中的女播音员。沿用参考音频的音色和语速，语气客观、平稳。讲实验时轻轻突出两组小老鼠的对比，讲结论时放稳语气。按意群停连，句尾清楚自然。
+</p>标准 TTS 全程使用第 37 题真人参考。Ming 原生 FREEFORM 从第二段起改用首段生成音频作为参考。</details>
+<script>
+const times={"gt": [0, 8.04, 17.24, 25.8, 35.72, 45.42, 55.25, 62.145, 70.9, 80.12, 88.78], "cfg2.0": [0, 7.05, 14.77, 22.7, 30.54, 38.86, 47.46, 53.38, 61.17, 68.69, 75.97], "cfg0.5": [0, 7.41, 15.77, 23.84, 32.72, 41.28, 50.36, 56.48, 64.59, 72.75, 80.51], "freeform0.5": [0, 7.41, 15.33, 23.64, 32.28, 40.84, 49.9, 56.24, 64.47, 72.91, 80.51], "base_cfg2.0": [0, 7.15, 14.89, 22.52, 31.12, 39.22, 47.76, 54.16, 62.11, 69.75, 77.01], "base_cfg0.5": [0, 7.43, 15.39, 23.38, 31.96, 40.54, 49.7, 55.82, 63.95, 71.83, 79.11], "base_freeform0.5": [0, 7.41, 15.15, 22.94, 31.08, 39.76, 48.54, 54.64, 62.41, 70.47, 77.75]},parts=["众所周知，压力会对身心健康造成严重危害。近期，科学家对此又有了新发现。", "压力可能引起大脑中的炎症反应，并导致记忆力下降和抑郁。研究人员将小老鼠分为两组，", "其中一组加入具有攻击性的大老鼠，对其施加压力，然后通过迷宫测试评估小老鼠的记忆力。", "结果发现，有压力的小老鼠往往在迷宫中找不到出口，而没有压力的小老鼠却能记得。脑扫描发现，", "有压力的小老鼠大脑中出现小胶质细胞，说明免疫系统对外界压力做出了反应，从而引发了炎症反应，", "并阻碍新的脑细胞生长。这种影响是长期存在的。实验后的第四周，有压力的小老鼠仍蜷缩在角落，", "类似人类社交回避及抑郁的症状。当研究者给小老鼠使用抗炎药物后，", "大脑细胞损伤和社交回避行为没有改变，但小胶质细胞减少了，记忆力也恢复到正常水平。", "这说明记忆力下降与大脑炎症直接相关。该研究主要关注长期压力对大脑海马区的影响，", "该区域对情绪反应和记忆能力至关重要。研究人员认为，损伤大脑的是慢性压力，", "也许可以通过研究发现药物或行为治疗的新方法。"],byId=id=>document.getElementById(id);
+const menu=byId('part'),all=[...document.querySelectorAll('audio')];
+parts.forEach((v,i)=>menu.add(new Option('第 '+(i+1)+' 段 / '+parts.length,i)));
+function jump(a){
+ const i=Number(menu.value);
+ if(a.readyState) a.currentTime=i<0||a.id==='ref'?0:times[a.id][i];
+}
+function select(i){
+ menu.value=String(i);byId('line').textContent=i<0?'建议先比较第 3 段和第 11 段的句尾，再听完整短文。':parts[i];
+ byId('prev').disabled=i<0;byId('next').disabled=i===parts.length-1;
+ all.forEach(a=>{a.pause();jump(a)});
+}
+all.forEach(a=>{
+ a.onloadedmetadata=()=>jump(a);
+ a.onplay=()=>{all.forEach(b=>{if(b!==a)b.pause()});const i=Number(menu.value);
+ if(i>=0&&times[a.id]&&(a.currentTime<times[a.id][i]-.05||a.currentTime>=times[a.id][i+1]))jump(a)};
+ a.ontimeupdate=()=>{const i=Number(menu.value);if(i>=0&&times[a.id]&&a.currentTime>=times[a.id][i+1])a.pause()};
+});
+menu.onchange=()=>select(Number(menu.value));byId('next').onclick=()=>select(Number(menu.value)+1);byId('prev').onclick=()=>select(Number(menu.value)-1);byId('reset').onclick=()=>select(Number(menu.value));select(-1);
+</script></html>

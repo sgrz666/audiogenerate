@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ming 情绪自然语言四方对照</title>
+<style>
+:root { color-scheme:light; --text:#202629; --muted:#4a585b; --ink:#065a54;
+        --border:#d5e0de; --paper:#f7faf8; font:16px/1.55 "Microsoft YaHei", sans-serif; }
+body { margin:0; color:var(--text); background:var(--paper); }
+main { max-width:1260px; margin:auto; padding:36px 20px; }
+header { border-top:6px solid var(--ink); padding-top:20px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size:1.27rem; }
+h3 { font-size:1.05rem; margin-bottom:9px; }
+header p, details p { margin-top:7px; }
+a { color:var(--ink); text-underline-offset:3px; }
+a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+nav,.files { display:flex; flex-wrap:wrap; gap:7px 18px; margin:12px 0; }
+section { background:#fff; border:1px solid var(--border); border-radius:10px;
+           padding:18px; margin-top:18px; scroll-margin-top:14px; }
+.player { padding:10px; border-radius:7px; min-width:0; background:#edf4f2; }
+.player:last-child { border-bottom:2px solid var(--ink); }
+.ref { max-width:480px; }
+.ref p { margin:0 0 8px; }
+.label { display:flex; justify-content:space-between; gap:6px; }
+.meta { font-size:.79rem; color:var(--muted); overflow-wrap:anywhere; }
+audio { margin:7px 0 1px; width:100%; display:block; }
+.emotion { padding-top:12px; margin-top:12px; border-top:1px solid var(--border); }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+details { margin-top:7px; }
+summary { cursor:pointer; color:var(--ink); font-size:.9rem; }
+@media(max-width:1000px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:425px) {
+ main { padding:20px 12px; }
+ section { padding:12px; }
+ .grid { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+<main>
+<header>
+  <h1>Ming 情绪四方对照</h1>
+  <p>ESD 说话人 0002 · 三句相同台词 · 五种情绪 · 共用一条平静参考</p>
+  <p>每行并排对照真人、无标签、标签和自然语言。音频保留原始响度，可以展开查看实际指令。</p>
+  <nav aria-label="选择台词"><a href="#0002_000015">我特别喜欢网球和登山。</a><a href="#0002_000022">我和我朋友刚从巴厘岛回来。</a><a href="#0002_000091">如果有我能帮忙的请告诉我。</a></nav>
+  <div class="files"><a href="README.md">实验结论和复现</a><a href="comparison.csv">四方逐条 CSV</a>
+  <a href="metrics.json">定量记录</a><a href="blind_review_offline.json">模型盲听</a>
+  <a href="manifest.json">推理记录</a></div>
+</header>
+<section class="ref" aria-label="平静参考"><p>上海现在是下午四点三十六分。</p><div class="player">
+      <div class="label"><strong>实际平静参考</strong><a href="reference/ref.wav" aria-label="实际平静参考 WAV 0002_000190">WAV</a></div>
+      <div class="meta">0002_000190 · 4.49 秒 · SenseVoice 中性 · 盲听 中性 · CER 0%</div>
+      <audio controls preload="none" src="reference/ref.wav" aria-label="实际平静参考 0002_000190"></audio>
+    </div></section>
+<section id="0002_000015"><h2>我特别喜欢网球和登山。</h2><div class="emotion">
+              <h3>中性</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/neutral/gt.wav" aria-label="真人原音 WAV 0002_000015">WAV</a></div>
+      <div class="meta">0002_000015 · 3.55 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.528</div>
+      <audio controls preload="none" src="0002_000015/neutral/gt.wav" aria-label="真人原音 0002_000015"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000015-untagged">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.808</div>
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000015/neutral/tagged.wav" aria-label="Ming · 标签 WAV 0002_000015-neutral">WAV</a></div>
+      <div class="meta">0002_000015-neutral · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.804</div>
+      <audio controls preload="none" src="0002_000015/neutral/tagged.wav" aria-label="Ming · 标签 0002_000015-neutral"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000015/neutral/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000015-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000015-neutral-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.822</div>
+      <audio controls preload="none" src="0002_000015/neutral/freeform.wav" aria-label="Ming · 自然语言 0002_000015-neutral-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p><p class="meta">真人中性版整体平稳，三句有效语速为 3.9–4.5 字/秒。模型盲听描述为语气平稳、停顿自然。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/angry/gt.wav" aria-label="真人原音 WAV 0002_000365">WAV</a></div>
+      <div class="meta">0002_000365 · 4.31 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0% · 音色 0.381</div>
+      <audio controls preload="none" src="0002_000015/angry/gt.wav" aria-label="真人原音 0002_000365"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000015-untagged">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.808</div>
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000015/angry/tagged.wav" aria-label="Ming · 标签 WAV 0002_000015-angry">WAV</a></div>
+      <div class="meta">0002_000015-angry · 2.80 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.769</div>
+      <audio controls preload="none" src="0002_000015/angry/tagged.wav" aria-label="Ming · 标签 0002_000015-angry"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000015/angry/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000015-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000015-angry-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.828</div>
+      <audio controls preload="none" src="0002_000015/angry/freeform.wav" aria-label="Ming · 自然语言 0002_000015-angry-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p><p class="meta">真人愤怒版比中性版平均响约 11.5 LU，三句均出现句内停顿，有效语速整体更慢。SenseVoice 判对三条，MiniCPM-o 将三条判为中性。克制和干脆是据此拟定的表演提示。</p></details>
+            </div><div class="emotion">
+              <h3>高兴</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/happy/gt.wav" aria-label="真人原音 WAV 0002_000715">WAV</a></div>
+      <div class="meta">0002_000715 · 3.14 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0% · 音色 0.317</div>
+      <audio controls preload="none" src="0002_000015/happy/gt.wav" aria-label="真人原音 0002_000715"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000015-untagged">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.808</div>
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000015/happy/tagged.wav" aria-label="Ming · 标签 WAV 0002_000015-happy">WAV</a></div>
+      <div class="meta">0002_000015-happy · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.796</div>
+      <audio controls preload="none" src="0002_000015/happy/tagged.wav" aria-label="Ming · 标签 0002_000015-happy"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000015/happy/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000015-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000015-happy-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.823</div>
+      <audio controls preload="none" src="0002_000015/happy/freeform.wav" aria-label="Ming · 自然语言 0002_000015-happy-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p><p class="meta">真人高兴版三句基频中位数均高于同句中性版，有效语速为 4.7–5.2 字/秒，三句均无 120 毫秒以上的句内停顿。模型盲听指出语气轻快。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/sad/gt.wav" aria-label="真人原音 WAV 0002_001065">WAV</a></div>
+      <div class="meta">0002_001065 · 4.57 秒 · SenseVoice 悲伤 · 盲听 中性 · CER 0% · 音色 0.455</div>
+      <audio controls preload="none" src="0002_000015/sad/gt.wav" aria-label="真人原音 0002_001065"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000015-untagged">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.808</div>
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000015/sad/tagged.wav" aria-label="Ming · 标签 WAV 0002_000015-sad">WAV</a></div>
+      <div class="meta">0002_000015-sad · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.792</div>
+      <audio controls preload="none" src="0002_000015/sad/tagged.wav" aria-label="Ming · 标签 0002_000015-sad"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000015/sad/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000015-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000015-sad-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.824</div>
+      <audio controls preload="none" src="0002_000015/sad/freeform.wav" aria-label="Ming · 自然语言 0002_000015-sad-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p><p class="meta">真人悲伤版最慢，三句有效语速为 2.3–3.0 字/秒，每句有 2–3 处 120 毫秒以上的句内停顿。模型盲听指出节奏慢、有哀伤感。用收声与停连表达悲伤。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/surprise/gt.wav" aria-label="真人原音 WAV 0002_001415">WAV</a></div>
+      <div class="meta">0002_001415 · 3.28 秒 · SenseVoice 惊讶 · 盲听 高兴 · CER 0% · 音色 0.188</div>
+      <audio controls preload="none" src="0002_000015/surprise/gt.wav" aria-label="真人原音 0002_001415"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000015-untagged">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.808</div>
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000015/surprise/tagged.wav" aria-label="Ming · 标签 WAV 0002_000015-surprise">WAV</a></div>
+      <div class="meta">0002_000015-surprise · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.793</div>
+      <audio controls preload="none" src="0002_000015/surprise/tagged.wav" aria-label="Ming · 标签 0002_000015-surprise"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000015/surprise/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000015-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000015-surprise-freeform · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.816</div>
+      <audio controls preload="none" src="0002_000015/surprise/freeform.wav" aria-label="Ming · 自然语言 0002_000015-surprise-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p><p class="meta">真人惊讶版在这批录音中基频中位数最高，有效语速为 4.3–5.1 字/秒。模型盲听有轻快、上扬的描述。用局部突升和后续回落与轻快连贯的高兴区分。</p></details>
+            </div></section><section id="0002_000022"><h2>我和我朋友刚从巴厘岛回来。</h2><div class="emotion">
+              <h3>中性</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/neutral/gt.wav" aria-label="真人原音 WAV 0002_000022">WAV</a></div>
+      <div class="meta">0002_000022 · 3.70 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.460</div>
+      <audio controls preload="none" src="0002_000022/neutral/gt.wav" aria-label="真人原音 0002_000022"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000022-untagged">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.746</div>
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000022/neutral/tagged.wav" aria-label="Ming · 标签 WAV 0002_000022-neutral">WAV</a></div>
+      <div class="meta">0002_000022-neutral · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.728</div>
+      <audio controls preload="none" src="0002_000022/neutral/tagged.wav" aria-label="Ming · 标签 0002_000022-neutral"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000022/neutral/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000022-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000022-neutral-freeform · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.729</div>
+      <audio controls preload="none" src="0002_000022/neutral/freeform.wav" aria-label="Ming · 自然语言 0002_000022-neutral-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p><p class="meta">真人中性版整体平稳，三句有效语速为 3.9–4.5 字/秒。模型盲听描述为语气平稳、停顿自然。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/angry/gt.wav" aria-label="真人原音 WAV 0002_000372">WAV</a></div>
+      <div class="meta">0002_000372 · 5.13 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0% · 音色 0.407</div>
+      <audio controls preload="none" src="0002_000022/angry/gt.wav" aria-label="真人原音 0002_000372"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000022-untagged">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.746</div>
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000022/angry/tagged.wav" aria-label="Ming · 标签 WAV 0002_000022-angry">WAV</a></div>
+      <div class="meta">0002_000022-angry · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.714</div>
+      <audio controls preload="none" src="0002_000022/angry/tagged.wav" aria-label="Ming · 标签 0002_000022-angry"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000022/angry/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000022-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000022-angry-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.707</div>
+      <audio controls preload="none" src="0002_000022/angry/freeform.wav" aria-label="Ming · 自然语言 0002_000022-angry-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p><p class="meta">真人愤怒版比中性版平均响约 11.5 LU，三句均出现句内停顿，有效语速整体更慢。SenseVoice 判对三条，MiniCPM-o 将三条判为中性。克制和干脆是据此拟定的表演提示。</p></details>
+            </div><div class="emotion">
+              <h3>高兴</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/happy/gt.wav" aria-label="真人原音 WAV 0002_000722">WAV</a></div>
+      <div class="meta">0002_000722 · 3.40 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0% · 音色 0.103</div>
+      <audio controls preload="none" src="0002_000022/happy/gt.wav" aria-label="真人原音 0002_000722"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000022-untagged">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.746</div>
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000022/happy/tagged.wav" aria-label="Ming · 标签 WAV 0002_000022-happy">WAV</a></div>
+      <div class="meta">0002_000022-happy · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.730</div>
+      <audio controls preload="none" src="0002_000022/happy/tagged.wav" aria-label="Ming · 标签 0002_000022-happy"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000022/happy/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000022-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000022-happy-freeform · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.716</div>
+      <audio controls preload="none" src="0002_000022/happy/freeform.wav" aria-label="Ming · 自然语言 0002_000022-happy-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p><p class="meta">真人高兴版三句基频中位数均高于同句中性版，有效语速为 4.7–5.2 字/秒，三句均无 120 毫秒以上的句内停顿。模型盲听指出语气轻快。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/sad/gt.wav" aria-label="真人原音 WAV 0002_001072">WAV</a></div>
+      <div class="meta">0002_001072 · 4.91 秒 · SenseVoice 悲伤 · 盲听 悲伤 · CER 0% · 音色 0.385</div>
+      <audio controls preload="none" src="0002_000022/sad/gt.wav" aria-label="真人原音 0002_001072"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000022-untagged">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.746</div>
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000022/sad/tagged.wav" aria-label="Ming · 标签 WAV 0002_000022-sad">WAV</a></div>
+      <div class="meta">0002_000022-sad · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.721</div>
+      <audio controls preload="none" src="0002_000022/sad/tagged.wav" aria-label="Ming · 标签 0002_000022-sad"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000022/sad/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000022-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000022-sad-freeform · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.721</div>
+      <audio controls preload="none" src="0002_000022/sad/freeform.wav" aria-label="Ming · 自然语言 0002_000022-sad-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p><p class="meta">真人悲伤版最慢，三句有效语速为 2.3–3.0 字/秒，每句有 2–3 处 120 毫秒以上的句内停顿。模型盲听指出节奏慢、有哀伤感。用收声与停连表达悲伤。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/surprise/gt.wav" aria-label="真人原音 WAV 0002_001422">WAV</a></div>
+      <div class="meta">0002_001422 · 3.81 秒 · SenseVoice 高兴 · 盲听 高兴 · CER 0% · 音色 0.051</div>
+      <audio controls preload="none" src="0002_000022/surprise/gt.wav" aria-label="真人原音 0002_001422"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000022-untagged">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.746</div>
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000022/surprise/tagged.wav" aria-label="Ming · 标签 WAV 0002_000022-surprise">WAV</a></div>
+      <div class="meta">0002_000022-surprise · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.696</div>
+      <audio controls preload="none" src="0002_000022/surprise/tagged.wav" aria-label="Ming · 标签 0002_000022-surprise"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000022/surprise/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000022-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000022-surprise-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.715</div>
+      <audio controls preload="none" src="0002_000022/surprise/freeform.wav" aria-label="Ming · 自然语言 0002_000022-surprise-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p><p class="meta">真人惊讶版在这批录音中基频中位数最高，有效语速为 4.3–5.1 字/秒。模型盲听有轻快、上扬的描述。用局部突升和后续回落与轻快连贯的高兴区分。</p></details>
+            </div></section><section id="0002_000091"><h2>如果有我能帮忙的请告诉我。</h2><div class="emotion">
+              <h3>中性</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/neutral/gt.wav" aria-label="真人原音 WAV 0002_000091">WAV</a></div>
+      <div class="meta">0002_000091 · 4.07 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.721</div>
+      <audio controls preload="none" src="0002_000091/neutral/gt.wav" aria-label="真人原音 0002_000091"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000091-untagged">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.740</div>
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000091/neutral/tagged.wav" aria-label="Ming · 标签 WAV 0002_000091-neutral">WAV</a></div>
+      <div class="meta">0002_000091-neutral · 3.12 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.750</div>
+      <audio controls preload="none" src="0002_000091/neutral/tagged.wav" aria-label="Ming · 标签 0002_000091-neutral"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000091/neutral/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000091-neutral-freeform">WAV</a></div>
+      <div class="meta">0002_000091-neutral-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.749</div>
+      <audio controls preload="none" src="0002_000091/neutral/freeform.wav" aria-label="Ming · 自然语言 0002_000091-neutral-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像平静地跟人说一件日常的事，按平常的速度连贯说完。重音放轻，让音高随句子自然起伏，末尾稳稳收住。</p><p class="meta">真人中性版整体平稳，三句有效语速为 3.9–4.5 字/秒。模型盲听描述为语气平稳、停顿自然。</p></details>
+            </div><div class="emotion">
+              <h3>愤怒</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/angry/gt.wav" aria-label="真人原音 WAV 0002_000441">WAV</a></div>
+      <div class="meta">0002_000441 · 4.05 秒 · SenseVoice 愤怒 · 盲听 中性 · CER 0% · 音色 0.200</div>
+      <audio controls preload="none" src="0002_000091/angry/gt.wav" aria-label="真人原音 0002_000441"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000091-untagged">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.740</div>
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000091/angry/tagged.wav" aria-label="Ming · 标签 WAV 0002_000091-angry">WAV</a></div>
+      <div class="meta">0002_000091-angry · 2.88 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.688</div>
+      <audio controls preload="none" src="0002_000091/angry/tagged.wav" aria-label="Ming · 标签 0002_000091-angry"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000091/angry/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000091-angry-freeform">WAV</a></div>
+      <div class="meta">0002_000091-angry-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.735</div>
+      <audio controls preload="none" src="0002_000091/angry/freeform.wav" aria-label="Ming · 自然语言 0002_000091-angry-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在克制怒气，吐字更有力，把重点词读得硬一些。语速稍放慢，在意思转过去的地方顿一下，最后几个字干脆地说完。</p><p class="meta">真人愤怒版比中性版平均响约 11.5 LU，三句均出现句内停顿，有效语速整体更慢。SenseVoice 判对三条，MiniCPM-o 将三条判为中性。克制和干脆是据此拟定的表演提示。</p></details>
+            </div><div class="emotion">
+              <h3>高兴</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/happy/gt.wav" aria-label="真人原音 WAV 0002_000791">WAV</a></div>
+      <div class="meta">0002_000791 · 3.52 秒 · SenseVoice 愤怒 · 盲听 高兴 · CER 0% · 音色 0.369</div>
+      <audio controls preload="none" src="0002_000091/happy/gt.wav" aria-label="真人原音 0002_000791"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000091-untagged">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.740</div>
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000091/happy/tagged.wav" aria-label="Ming · 标签 WAV 0002_000091-happy">WAV</a></div>
+      <div class="meta">0002_000091-happy · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.729</div>
+      <audio controls preload="none" src="0002_000091/happy/tagged.wav" aria-label="Ming · 标签 0002_000091-happy"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000091/happy/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000091-happy-freeform">WAV</a></div>
+      <div class="meta">0002_000091-happy-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.747</div>
+      <audio controls preload="none" src="0002_000091/happy/freeform.wav" aria-label="Ming · 自然语言 0002_000091-happy-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像跟熟人分享一件开心的事，声音明亮，带一点笑意。说得轻快连贯，重点词自然抬起来，最后轻松地把话说完。</p><p class="meta">真人高兴版三句基频中位数均高于同句中性版，有效语速为 4.7–5.2 字/秒，三句均无 120 毫秒以上的句内停顿。模型盲听指出语气轻快。</p></details>
+            </div><div class="emotion">
+              <h3>悲伤</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/sad/gt.wav" aria-label="真人原音 WAV 0002_001141">WAV</a></div>
+      <div class="meta">0002_001141 · 6.16 秒 · SenseVoice 悲伤 · 盲听 悲伤 · CER 0% · 音色 0.330</div>
+      <audio controls preload="none" src="0002_000091/sad/gt.wav" aria-label="真人原音 0002_001141"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000091-untagged">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.740</div>
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000091/sad/tagged.wav" aria-label="Ming · 标签 WAV 0002_000091-sad">WAV</a></div>
+      <div class="meta">0002_000091-sad · 3.20 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.773</div>
+      <audio controls preload="none" src="0002_000091/sad/tagged.wav" aria-label="Ming · 标签 0002_000091-sad"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000091/sad/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000091-sad-freeform">WAV</a></div>
+      <div class="meta">0002_000091-sad-freeform · 3.04 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.730</div>
+      <audio controls preload="none" src="0002_000091/sad/freeform.wav" aria-label="Ming · 自然语言 0002_000091-sad-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像在忍着难过，语气收着一点，把话说慢。在说完一小层意思后留片刻空白，后半句徐徐接上，句尾渐渐放轻。</p><p class="meta">真人悲伤版最慢，三句有效语速为 2.3–3.0 字/秒，每句有 2–3 处 120 毫秒以上的句内停顿。模型盲听指出节奏慢、有哀伤感。用收声与停连表达悲伤。</p></details>
+            </div><div class="emotion">
+              <h3>惊讶</h3>
+              <div class="grid"><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/surprise/gt.wav" aria-label="真人原音 WAV 0002_001491">WAV</a></div>
+      <div class="meta">0002_001491 · 3.38 秒 · SenseVoice 愤怒 · 盲听 高兴 · CER 0% · 音色 0.231</div>
+      <audio controls preload="none" src="0002_000091/surprise/gt.wav" aria-label="真人原音 0002_001491"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav" aria-label="Ming · 无标签 WAV 0002_000091-untagged">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.740</div>
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 标签</strong><a href="0002_000091/surprise/tagged.wav" aria-label="Ming · 标签 WAV 0002_000091-surprise">WAV</a></div>
+      <div class="meta">0002_000091-surprise · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.735</div>
+      <audio controls preload="none" src="0002_000091/surprise/tagged.wav" aria-label="Ming · 标签 0002_000091-surprise"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 自然语言</strong><a href="0002_000091/surprise/freeform.wav" aria-label="Ming · 自然语言 WAV 0002_000091-surprise-freeform">WAV</a></div>
+      <div class="meta">0002_000091-surprise-freeform · 2.96 秒 · SenseVoice 中性 · 盲听 中性 · CER 0% · 音色 0.750</div>
+      <audio controls preload="none" src="0002_000091/surprise/freeform.wav" aria-label="Ming · 自然语言 0002_000091-surprise-freeform"></audio>
+    </div></div>
+              <details><summary>实际指令和拟定依据</summary><p>保留参考录音里的说话人音色。像突然听见一件没料到的事，在最出乎意料的词上让音高突然提起来，把那个词说清楚。很快接着把后半句说完，末尾让语气回落。</p><p class="meta">真人惊讶版在这批录音中基频中位数最高，有效语速为 4.3–5.1 字/秒。模型盲听有轻快、上扬的描述。用局部突升和后续回落与轻快连贯的高兴区分。</p></details>
+            </div></section>
+</main>
+<script>
+document.addEventListener("play", (event) => {
+  for (const player of document.querySelectorAll("audio")) {
+    if (player !== event.target) player.pause();
+  }
+}, true);
+</script>
+</html>

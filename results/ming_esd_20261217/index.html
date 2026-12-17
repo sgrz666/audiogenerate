@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ming 情绪标签对照试听</title>
+<style>
+:root { color-scheme: light; --text:#202629; --muted:#4a585b; --ink:#065a54;
+        --border:#d5e0de; --paper:#f7faf8; font: 16px/1.55 "Microsoft YaHei", sans-serif; }
+body { margin:0; color:var(--text); background:var(--paper); }
+main { max-width:960px; margin:auto; padding:40px 20px; }
+header { border-top:6px solid var(--ink); padding-top:22px; }
+h1,h2,h3,p { margin:0; }
+h1 { font-size:clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size:1.28rem; margin-bottom:12px; }
+h3 { font-size:1rem; padding-top:12px; }
+header p { margin-top:10px; color:var(--muted); }
+a { color:var(--ink); text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+nav,.files { display:flex; flex-wrap:wrap; gap:8px 20px; margin:14px 0; }
+section { background:white; border:1px solid var(--border); border-radius:10px;
+           padding:20px; margin-top:20px; scroll-margin-top:16px; }
+.player { padding:10px 12px; border-radius:7px; min-width:0; background:#edf4f2; }
+.player p { margin-top:4px; }
+.label { display:flex; justify-content:space-between; gap:8px; }
+.meta { font-size:.83rem; color:var(--muted); overflow-wrap:anywhere; }
+audio { margin:7px 0 1px; width:100%; display:block; }
+.emotion { display:grid; grid-template-columns:4.2em repeat(2,minmax(0,1fr)); gap:12px;
+            padding-top:14px; margin-top:14px; border-top:1px solid var(--border); }
+@media(max-width:640px) {
+ main { padding:22px 12px; }
+ section { padding:14px; }
+ .emotion { grid-template-columns:minmax(0,1fr); gap:8px; }
+ h3 { padding-top:0; }
+}
+</style>
+<main>
+<header>
+  <h1>Ming 情绪标签对照试听</h1>
+  <p>ESD 说话人 0002 · 3 句台词 · 5 种情绪 · 共用一条中性参考</p>
+  <p>每句先播放无标签版，再对照各情绪的真人原音和有标签版。WAV 为原始归档，保留音量差异。</p>
+  <nav aria-label="选择台词"><a href="#0002_000015">我特别喜欢网球和登山。</a><a href="#0002_000022">我和我朋友刚从巴厘岛回来。</a><a href="#0002_000091">如果有我能帮忙的请告诉我。</a></nav>
+  <div class="files"><a href="README.md">实验结论与复现</a><a href="metrics.csv">逐条指标 CSV</a>
+    <a href="metrics.json">逐条指标 JSON</a><a href="manifest.json">推理和选样记录</a>
+    <a href="blind_review_offline.json">模型盲听记录</a></div>
+</header>
+<section aria-label="平静参考"><div class="player">
+      <div class="label"><strong>实际中性克隆参考</strong><a href="reference/ref.wav">WAV</a></div>
+      <div class="meta">0002_000190 · 4.49 秒 · SenseVoice 判为中性 · CER 0%</div>
+      <p>上海现在是下午四点三十六分。</p>
+      <audio controls preload="none" src="reference/ref.wav" aria-label="实际中性克隆参考 0002_000190"></audio>
+    </div></section>
+<section id="0002_000015"><h2>我特别喜欢网球和登山。</h2><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000015/untagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-untagged · 2.64 秒 · SenseVoice 判为中性 · 参考音色 0.808 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/untagged.wav" aria-label="Ming · 无标签 0002_000015-untagged"></audio>
+    </div><div class="emotion"><h3>中性</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/neutral/gt.wav">WAV</a></div>
+      <div class="meta">0002_000015 · 3.55 秒 · SenseVoice 判为中性 · 参考音色 0.528 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/neutral/gt.wav" aria-label="真人原音 0002_000015"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000015/neutral/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-neutral · 2.88 秒 · SenseVoice 判为中性 · 参考音色 0.804 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/neutral/tagged.wav" aria-label="Ming · 有标签 0002_000015-neutral"></audio>
+    </div></div><div class="emotion"><h3>愤怒</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/angry/gt.wav">WAV</a></div>
+      <div class="meta">0002_000365 · 4.31 秒 · SenseVoice 判为愤怒 · 参考音色 0.381 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/angry/gt.wav" aria-label="真人原音 0002_000365"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000015/angry/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-angry · 2.80 秒 · SenseVoice 判为中性 · 参考音色 0.769 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/angry/tagged.wav" aria-label="Ming · 有标签 0002_000015-angry"></audio>
+    </div></div><div class="emotion"><h3>高兴</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/happy/gt.wav">WAV</a></div>
+      <div class="meta">0002_000715 · 3.14 秒 · SenseVoice 判为高兴 · 参考音色 0.317 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/happy/gt.wav" aria-label="真人原音 0002_000715"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000015/happy/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-happy · 2.88 秒 · SenseVoice 判为中性 · 参考音色 0.796 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/happy/tagged.wav" aria-label="Ming · 有标签 0002_000015-happy"></audio>
+    </div></div><div class="emotion"><h3>悲伤</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/sad/gt.wav">WAV</a></div>
+      <div class="meta">0002_001065 · 4.57 秒 · SenseVoice 判为悲伤 · 参考音色 0.455 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/sad/gt.wav" aria-label="真人原音 0002_001065"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000015/sad/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-sad · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.792 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/sad/tagged.wav" aria-label="Ming · 有标签 0002_000015-sad"></audio>
+    </div></div><div class="emotion"><h3>惊讶</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000015/surprise/gt.wav">WAV</a></div>
+      <div class="meta">0002_001415 · 3.28 秒 · SenseVoice 判为惊讶 · 参考音色 0.188 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/surprise/gt.wav" aria-label="真人原音 0002_001415"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000015/surprise/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000015-surprise · 2.88 秒 · SenseVoice 判为中性 · 参考音色 0.793 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000015/surprise/tagged.wav" aria-label="Ming · 有标签 0002_000015-surprise"></audio>
+    </div></div></section><section id="0002_000022"><h2>我和我朋友刚从巴厘岛回来。</h2><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000022/untagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-untagged · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.746 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/untagged.wav" aria-label="Ming · 无标签 0002_000022-untagged"></audio>
+    </div><div class="emotion"><h3>中性</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/neutral/gt.wav">WAV</a></div>
+      <div class="meta">0002_000022 · 3.70 秒 · SenseVoice 判为中性 · 参考音色 0.460 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/neutral/gt.wav" aria-label="真人原音 0002_000022"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000022/neutral/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-neutral · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.728 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/neutral/tagged.wav" aria-label="Ming · 有标签 0002_000022-neutral"></audio>
+    </div></div><div class="emotion"><h3>愤怒</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/angry/gt.wav">WAV</a></div>
+      <div class="meta">0002_000372 · 5.13 秒 · SenseVoice 判为愤怒 · 参考音色 0.407 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/angry/gt.wav" aria-label="真人原音 0002_000372"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000022/angry/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-angry · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.714 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/angry/tagged.wav" aria-label="Ming · 有标签 0002_000022-angry"></audio>
+    </div></div><div class="emotion"><h3>高兴</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/happy/gt.wav">WAV</a></div>
+      <div class="meta">0002_000722 · 3.40 秒 · SenseVoice 判为高兴 · 参考音色 0.103 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/happy/gt.wav" aria-label="真人原音 0002_000722"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000022/happy/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-happy · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.730 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/happy/tagged.wav" aria-label="Ming · 有标签 0002_000022-happy"></audio>
+    </div></div><div class="emotion"><h3>悲伤</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/sad/gt.wav">WAV</a></div>
+      <div class="meta">0002_001072 · 4.91 秒 · SenseVoice 判为悲伤 · 参考音色 0.385 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/sad/gt.wav" aria-label="真人原音 0002_001072"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000022/sad/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-sad · 3.20 秒 · SenseVoice 判为中性 · 参考音色 0.721 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/sad/tagged.wav" aria-label="Ming · 有标签 0002_000022-sad"></audio>
+    </div></div><div class="emotion"><h3>惊讶</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000022/surprise/gt.wav">WAV</a></div>
+      <div class="meta">0002_001422 · 3.81 秒 · SenseVoice 判为高兴 · 参考音色 0.051 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/surprise/gt.wav" aria-label="真人原音 0002_001422"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000022/surprise/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000022-surprise · 3.12 秒 · SenseVoice 判为中性 · 参考音色 0.696 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000022/surprise/tagged.wav" aria-label="Ming · 有标签 0002_000022-surprise"></audio>
+    </div></div></section><section id="0002_000091"><h2>如果有我能帮忙的请告诉我。</h2><div class="player">
+      <div class="label"><strong>Ming · 无标签</strong><a href="0002_000091/untagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-untagged · 2.72 秒 · SenseVoice 判为中性 · 参考音色 0.740 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/untagged.wav" aria-label="Ming · 无标签 0002_000091-untagged"></audio>
+    </div><div class="emotion"><h3>中性</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/neutral/gt.wav">WAV</a></div>
+      <div class="meta">0002_000091 · 4.07 秒 · SenseVoice 判为中性 · 参考音色 0.721 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/neutral/gt.wav" aria-label="真人原音 0002_000091"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000091/neutral/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-neutral · 3.12 秒 · SenseVoice 判为中性 · 参考音色 0.750 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/neutral/tagged.wav" aria-label="Ming · 有标签 0002_000091-neutral"></audio>
+    </div></div><div class="emotion"><h3>愤怒</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/angry/gt.wav">WAV</a></div>
+      <div class="meta">0002_000441 · 4.05 秒 · SenseVoice 判为愤怒 · 参考音色 0.200 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/angry/gt.wav" aria-label="真人原音 0002_000441"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000091/angry/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-angry · 2.88 秒 · SenseVoice 判为中性 · 参考音色 0.688 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/angry/tagged.wav" aria-label="Ming · 有标签 0002_000091-angry"></audio>
+    </div></div><div class="emotion"><h3>高兴</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/happy/gt.wav">WAV</a></div>
+      <div class="meta">0002_000791 · 3.52 秒 · SenseVoice 判为愤怒 · 参考音色 0.369 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/happy/gt.wav" aria-label="真人原音 0002_000791"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000091/happy/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-happy · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.729 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/happy/tagged.wav" aria-label="Ming · 有标签 0002_000091-happy"></audio>
+    </div></div><div class="emotion"><h3>悲伤</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/sad/gt.wav">WAV</a></div>
+      <div class="meta">0002_001141 · 6.16 秒 · SenseVoice 判为悲伤 · 参考音色 0.330 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/sad/gt.wav" aria-label="真人原音 0002_001141"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000091/sad/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-sad · 3.20 秒 · SenseVoice 判为中性 · 参考音色 0.773 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/sad/tagged.wav" aria-label="Ming · 有标签 0002_000091-sad"></audio>
+    </div></div><div class="emotion"><h3>惊讶</h3><div class="player">
+      <div class="label"><strong>真人原音</strong><a href="0002_000091/surprise/gt.wav">WAV</a></div>
+      <div class="meta">0002_001491 · 3.38 秒 · SenseVoice 判为愤怒 · 参考音色 0.231 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/surprise/gt.wav" aria-label="真人原音 0002_001491"></audio>
+    </div><div class="player">
+      <div class="label"><strong>Ming · 有标签</strong><a href="0002_000091/surprise/tagged.wav">WAV</a></div>
+      <div class="meta">0002_000091-surprise · 2.96 秒 · SenseVoice 判为中性 · 参考音色 0.735 · CER 0%</div>
+      
+      <audio controls preload="none" src="0002_000091/surprise/tagged.wav" aria-label="Ming · 有标签 0002_000091-surprise"></audio>
+    </div></div></section>
+</main>
+<script>
+document.addEventListener("play", (event) => {
+  for (const player of document.querySelectorAll("audio")) {
+    if (player !== event.target) player.pause();
+  }
+}, true);
+</script>
+</html>
